@@ -50,9 +50,11 @@ const envSchema = z.object({
   UNDERPAY_MIN_RATIO: num(0.5, 0, 1),
   OVERPAY_MAX_RATIO: num(1.1, 1, 10),
   SESSION_RATE_LIMIT_PER_MINUTE: int(30, 1, 100_000),
+  SESSION_MAX_OPEN_PER_MERCHANT: int(50, 1, 1_000_000),
 
   MERCHANT_REGISTRATION_ENABLED: bool(true),
   MERCHANT_REGISTRATION_RATE_LIMIT_PER_HOUR: int(5, 1, 100_000),
+  MERCHANT_REGISTRATION_GLOBAL_LIMIT_PER_HOUR: int(20, 1, 1_000_000),
   FREE_PLAN_MONTHLY_ORDERS: int(20, 0, 1_000_000),
   BILLING_MERCHANT_ID: str('basepay-billing'),
   PRO_PRICE_USD: num(12, 0.01, 100_000),
@@ -132,6 +134,13 @@ export interface Config {
      */
     overpayMaxRatio: number;
     rateLimitPerMinute: number;
+    /**
+     * Open (pending or confirming) sessions one merchant may hold at once. Every
+     * open session pins one of its wallet's amount slots, and the per-IP limit
+     * cannot tell callers apart behind Cloudflare, so this is what stops one
+     * caller from filling a shop's slots.
+     */
+    maxOpenPerMerchant: number;
     expirySweepIntervalMs: number;
   };
   billing: {
@@ -143,6 +152,8 @@ export interface Config {
   merchants: {
     registrationEnabled: boolean;
     registrationRateLimitPerHour: number;
+    /** Registrations across all callers per hour: the per-IP limit alone was bypassed. */
+    registrationGlobalLimitPerHour: number;
     freePlanMonthlyOrders: number;
   };
   price: {
@@ -282,6 +293,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): Config {
       underpayMinRatio: env.UNDERPAY_MIN_RATIO,
       overpayMaxRatio: env.OVERPAY_MAX_RATIO,
       rateLimitPerMinute: env.SESSION_RATE_LIMIT_PER_MINUTE,
+      maxOpenPerMerchant: env.SESSION_MAX_OPEN_PER_MERCHANT,
       expirySweepIntervalMs: env.EXPIRY_SWEEP_INTERVAL_MS,
     },
     billing: {
@@ -292,6 +304,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): Config {
     merchants: {
       registrationEnabled: env.MERCHANT_REGISTRATION_ENABLED,
       registrationRateLimitPerHour: env.MERCHANT_REGISTRATION_RATE_LIMIT_PER_HOUR,
+      registrationGlobalLimitPerHour: env.MERCHANT_REGISTRATION_GLOBAL_LIMIT_PER_HOUR,
       /** Paid orders per calendar month on the free plan; 0 lifts the cap. */
       freePlanMonthlyOrders: env.FREE_PLAN_MONTHLY_ORDERS,
     },

@@ -87,6 +87,33 @@ export function rateLimitByIp(limit: number, windowMs: number, code: string, mes
   };
 }
 
+/**
+ * Fixed-window limiter across every caller. Behind Cloudflare and Railway,
+ * `req.ip` is a proxy address that changes from request to request, so the
+ * per-IP limiters above cannot tell one caller from another: on 2026-11-05 one
+ * caller registered 49 merchants in an hour against a limit of 5 per IP. A
+ * global ceiling holds regardless of where requests appear to come from, at
+ * the cost of turning away genuine registrations while someone is flooding.
+ */
+export function rateLimitGlobal(limit: number, windowMs: number, code: string, message: string): RequestHandler {
+  let count = 0;
+  let resetAt = 0;
+  return (_req, res, next) => {
+    const now = Date.now();
+    if (resetAt <= now) {
+      count = 0;
+      resetAt = now + windowMs;
+    }
+    count += 1;
+    if (count > limit) {
+      res.setHeader('retry-after', Math.ceil((resetAt - now) / 1000));
+      next(new AppError(code, 429, message));
+      return;
+    }
+    next();
+  };
+}
+
 export function errorHandler(): (err: unknown, req: Request, res: Response, next: NextFunction) => void {
   return (err, req, res, next) => {
     if (res.headersSent) {

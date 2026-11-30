@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type pg from 'pg';
 import type { Activity } from '../activity.js';
 import type { Config } from '../config.js';
+import { assertResolvesToPublic } from '../merchants/verifyWebhook.js';
 import { listActivePaymentsForSession } from '../db/payments.js';
 import type { Queryable } from '../db/pool.js';
 import type { Merchant, Session, WebhookDelivery, WebhookEventType } from '../db/types.js';
@@ -103,7 +104,13 @@ export async function attemptDelivery(
   db: Queryable,
   delivery: WebhookDelivery,
   secret: string,
-  options: { timeoutMs: number; maxAttempts: number; backoffBaseSeconds: number },
+  options: {
+    timeoutMs: number;
+    maxAttempts: number;
+    backoffBaseSeconds: number;
+    /** Throws when the URL must not be called, e.g. it now resolves to a private address. */
+    checkUrl?: (url: string) => Promise<void>;
+  },
 ): Promise<DeliveryResult> {
   const rawBody = JSON.stringify(delivery.payload);
   const timestamp = Math.floor(Date.now() / 1000);
@@ -112,6 +119,9 @@ export async function attemptDelivery(
   let failure: string | null = null;
 
   try {
+    // Checked on every attempt, not only at registration: the merchant controls
+    // the name and can repoint it at an internal address later.
+    await options.checkUrl?.(delivery.url);
     const response = await fetch(delivery.url, {
       method: 'POST',
       headers: {
@@ -120,6 +130,8 @@ export async function attemptDelivery(
         'user-agent': 'BasePay-Webhooks/1',
       },
       body: rawBody,
+      // A redirect would send the signed payload to a URL nobody checked.
+      redirect: 'manual',
       signal: AbortSignal.timeout(options.timeoutMs),
     });
     statusCode = response.status;
@@ -208,6 +220,7 @@ export class WebhookWorker {
           timeoutMs: this.config.webhooks.timeoutMs,
           maxAttempts: this.config.webhooks.maxAttempts,
           backoffBaseSeconds: this.config.webhooks.backoffBaseSeconds,
+          ...(this.config.nodeEnv === 'production' ? { checkUrl: (url: string) => assertResolvesToPublic(url) } : {}),
         });
         results.push(result);
         const log = result.outcome === 'delivered' ? logger.info.bind(logger) : logger.warn.bind(logger);

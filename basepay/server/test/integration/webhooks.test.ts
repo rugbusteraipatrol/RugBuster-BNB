@@ -7,7 +7,7 @@ import { getMerchant } from '../../src/db/merchants.js';
 import { listDeadLetters, listDeliveriesForSession } from '../../src/db/webhookDeliveries.js';
 import { SessionService } from '../../src/sessions/sessionService.js';
 import { Settlement } from '../../src/watcher/settlement.js';
-import { backoffSeconds, WebhookWorker } from '../../src/webhooks/dispatcher.js';
+import { attemptDelivery, backoffSeconds, WebhookWorker } from '../../src/webhooks/dispatcher.js';
 import { verifySignature } from '../../src/webhooks/signature.js';
 import { createTestPool, hasDatabase, resetDatabase } from '../helpers/db.js';
 import { fixedPriceService, MERCHANT_ADDRESS, seedMerchant, testConfig, transfer } from '../helpers/fixtures.js';
@@ -212,6 +212,53 @@ describe.skipIf(!hasDatabase)('webhook delivery', () => {
     await settlement.advanceConfirmations(102n);
 
     expect(await listDeliveriesForSession(pool, session.sessionId)).toHaveLength(0);
+  });
+
+  it('does not follow a redirect to a URL nobody checked', async () => {
+    const target = await startReceiver(() => 200);
+    const redirector = createServer((_req, res) => {
+      res.writeHead(307, { location: target.url }).end();
+    });
+    await new Promise<void>((resolve) => redirector.listen(0, '127.0.0.1', resolve));
+    const { port } = redirector.address() as AddressInfo;
+
+    try {
+      const config = testConfig();
+      await settleSession(config, `http://127.0.0.1:${port}/hooks`);
+
+      const results = await worker(config).tick();
+      expect(results[0]?.outcome).toBe('retry');
+      expect(results[0]?.statusCode).toBe(307);
+      expect(target.received).toHaveLength(0);
+    } finally {
+      await new Promise<void>((resolve) => redirector.close(() => resolve()));
+      await target.close();
+    }
+  });
+
+  it('sends nothing when the URL check refuses the address', async () => {
+    const receiver = await startReceiver(() => 200);
+    try {
+      const config = testConfig();
+      const sessionId = await settleSession(config, receiver.url);
+      const [delivery] = await listDeliveriesForSession(pool, sessionId);
+      if (!delivery) throw new Error('expected a queued delivery');
+
+      const result = await attemptDelivery(pool, delivery, SECRET, {
+        timeoutMs: 2_000,
+        maxAttempts: 3,
+        backoffBaseSeconds: 1,
+        checkUrl: async () => {
+          throw new Error('webhookUrl must be publicly reachable');
+        },
+      });
+
+      expect(result.outcome).toBe('retry');
+      expect(result.error).toContain('publicly reachable');
+      expect(receiver.received).toHaveLength(0);
+    } finally {
+      await receiver.close();
+    }
   });
 });
 

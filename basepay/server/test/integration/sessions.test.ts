@@ -42,6 +42,23 @@ describe.skipIf(!hasDatabase)('session creation and amount reservation', () => {
     expect(ttlMs).toBeLessThanOrEqual(905_000);
   });
 
+  it('refuses a new session once a merchant holds its cap of open ones', async () => {
+    const capped = service({ SESSION_MAX_OPEN_PER_MERCHANT: '2' });
+    const first = await capped.createSession({ merchantId: 'demo', amountUsd: '10.00' });
+    await capped.createSession({ merchantId: 'demo', amountUsd: '10.00' });
+
+    await expect(capped.createSession({ merchantId: 'demo', amountUsd: '10.00' })).rejects.toMatchObject({
+      code: 'TOO_MANY_OPEN_SESSIONS',
+      statusCode: 429,
+    });
+
+    // Room comes back as soon as one is no longer open.
+    await pool.query(`UPDATE sessions SET status = 'expired' WHERE id = $1`, [first.sessionId]);
+    await expect(capped.createSession({ merchantId: 'demo', amountUsd: '10.00' })).resolves.toMatchObject({
+      status: 'pending',
+    });
+  });
+
   it('gives concurrent sessions for the same price distinct amounts', async () => {
     const sessions = service();
     const views = await Promise.all(

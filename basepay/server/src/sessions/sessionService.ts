@@ -9,6 +9,7 @@ import { listActivePaymentsForSession } from '../db/payments.js';
 import { isUniqueViolation } from '../db/pool.js';
 import {
   countBillableSessions,
+  countOpenSessions,
   expirePendingSessions,
   getSession,
   insertSession,
@@ -91,6 +92,7 @@ export class SessionService {
     }
 
     await this.assertWithinPlan(merchant);
+    await this.assertOpenSessionRoom(merchant);
 
     let amountUsdCents: bigint;
     try {
@@ -164,6 +166,23 @@ export class SessionService {
       'AMOUNT_SLOTS_CONTENDED',
       'Could not reserve a unique payment amount after several attempts. Please retry.',
     );
+  }
+
+  /**
+   * Caps the sessions one merchant holds open at once. Anyone can open a
+   * checkout for any merchant, and each open session pins an amount slot on the
+   * merchant's wallet until it expires, so without a cap one caller could fill
+   * the slots for a price and turn real buyers away. A concurrent burst can
+   * overshoot by a few, which is harmless: the point is to bound it, not to be
+   * exact.
+   */
+  private async assertOpenSessionRoom(merchant: Merchant): Promise<void> {
+    const cap = this.config.sessions.maxOpenPerMerchant;
+    if ((await countOpenSessions(this.pool, merchant.id)) >= cap) {
+      throw new AppError('TOO_MANY_OPEN_SESSIONS', 429, 'This store has too many checkouts open right now. Please retry in a few minutes.', {
+        maxOpen: cap,
+      });
+    }
   }
 
   /**

@@ -12,9 +12,14 @@ import { badRequest, notFound, unauthorized } from '../../errors.js';
 import { logger } from '../../logger.js';
 import { proOrderRef } from '../../merchants/billing.js';
 import { effectivePlan, merchantIdFor, monthStart } from '../../merchants/plans.js';
-import { assertPublicWebhookUrl, verifyWebhookEndpoint, type FetchLike } from '../../merchants/verifyWebhook.js';
+import {
+  assertPublicWebhookUrl,
+  assertResolvesToPublic,
+  verifyWebhookEndpoint,
+  type FetchLike,
+} from '../../merchants/verifyWebhook.js';
 import { randomToken, safeEqual, sha256Hex } from '../../secrets.js';
-import { asyncRoute, rateLimitByIp } from '../middleware.js';
+import { asyncRoute, rateLimitByIp, rateLimitGlobal } from '../middleware.js';
 
 const webhookSecretSchema = z.string().min(32).max(256);
 
@@ -73,6 +78,12 @@ export function merchantRoutes(config: Config, pool: pg.Pool, options: MerchantR
       'RATE_LIMITED',
       'Too many registrations from this address. Try again in an hour.',
     ),
+    rateLimitGlobal(
+      config.merchants.registrationGlobalLimitPerHour,
+      3_600_000,
+      'RATE_LIMITED',
+      'Registration is busy right now. Try again in an hour.',
+    ),
     asyncRoute(async (req, res) => {
       if (!config.merchants.registrationEnabled) {
         throw notFound('REGISTRATION_DISABLED', 'Self-registration is not enabled on this service');
@@ -85,6 +96,7 @@ export function merchantRoutes(config: Config, pool: pg.Pool, options: MerchantR
       let webhookUrl: string | null = null;
       if (input.webhookUrl !== undefined && input.webhookSecret !== undefined) {
         webhookUrl = assertPublicWebhookUrl(input.webhookUrl, production).toString();
+        if (production) await assertResolvesToPublic(webhookUrl);
         await verifyWebhookEndpoint(webhookUrl, input.webhookSecret, fetchImpl);
       }
 
@@ -148,6 +160,7 @@ export function merchantRoutes(config: Config, pool: pg.Pool, options: MerchantR
       }
       if (input.webhookUrl !== undefined && input.webhookSecret !== undefined) {
         const url = assertPublicWebhookUrl(input.webhookUrl, production).toString();
+        if (production) await assertResolvesToPublic(url);
         await verifyWebhookEndpoint(url, input.webhookSecret, fetchImpl);
         update.webhook = { url, secret: input.webhookSecret };
       }
