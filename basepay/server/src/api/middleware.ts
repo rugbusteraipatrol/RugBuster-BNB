@@ -126,10 +126,64 @@ export function errorHandler(): (err: unknown, req: Request, res: Response, next
       });
       return;
     }
+    const client = clientError(err);
+    if (client) {
+      logger.warn({ path: req.path, method: req.method, code: client.code }, 'rejected malformed request');
+      res.status(client.status).json({ error: { code: client.code, message: client.message } });
+      return;
+    }
     logger.error({ err, path: req.path, method: req.method }, 'unhandled request error');
     res.status(500).json({
       error: { code: 'INTERNAL_ERROR', message: 'Something went wrong. Please try again.' },
     });
+  };
+}
+
+/**
+ * Bad input that slipped past validation must not read as a server fault. The
+ * December probe got 500s from malformed JSON (`1,5`, `NaN`), a NUL byte in a
+ * merchant id, and amounts too big for a bigint column.
+ */
+export function clientError(err: unknown): { status: number; code: string; message: string } | null {
+  if (!err || typeof err !== 'object') return null;
+  const e = err as { type?: unknown; status?: unknown; statusCode?: unknown; code?: unknown };
+  // body-parser marks its own errors with `type` and a 4xx status.
+  const status = typeof e.status === 'number' ? e.status : typeof e.statusCode === 'number' ? e.statusCode : null;
+  if (typeof e.type === 'string' && status !== null && status >= 400 && status < 500) {
+    if (status === 413) return { status, code: 'PAYLOAD_TOO_LARGE', message: 'Request body is too large' };
+    return { status: 400, code: 'INVALID_JSON', message: 'Request body is not valid JSON' };
+  }
+  // Postgres data errors: 22021 bad encoding (NUL byte), 22003 out of range,
+  // 22P02 invalid text representation, 22001 string too long.
+  if (typeof e.code === 'string' && ['22021', '22003', '22P02', '22001'].includes(e.code)) {
+    return { status: 400, code: 'INVALID_REQUEST', message: 'Request contains a value the service cannot accept' };
+  }
+  return null;
+}
+
+function hasNul(value: unknown, depth = 0): boolean {
+  if (typeof value === 'string') return value.includes('\u0000');
+  if (depth > 20 || value === null || typeof value !== 'object') return false;
+  for (const v of Object.values(value as Record<string, unknown>)) {
+    if (hasNul(v, depth + 1)) return true;
+  }
+  return false;
+}
+
+/** Postgres text cannot hold NUL, so refuse it before any handler reaches the database. */
+export function rejectNulBytes(): RequestHandler {
+  return (req, res, next) => {
+    let path = req.path;
+    try {
+      path = decodeURIComponent(req.originalUrl);
+    } catch {
+      // A malformed escape is left to the router, which answers 400 or 404 itself.
+    }
+    if (path.includes('\u0000') || hasNul(req.body) || hasNul(req.query)) {
+      res.status(400).json({ error: { code: 'INVALID_REQUEST', message: 'Request contains a NUL byte' } });
+      return;
+    }
+    next();
   };
 }
 

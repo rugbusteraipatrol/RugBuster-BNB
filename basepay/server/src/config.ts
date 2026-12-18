@@ -51,6 +51,7 @@ const envSchema = z.object({
   OVERPAY_MAX_RATIO: num(1.1, 1, 10),
   SESSION_RATE_LIMIT_PER_MINUTE: int(30, 1, 100_000),
   SESSION_MAX_OPEN_PER_MERCHANT: int(50, 1, 1_000_000),
+  SESSION_MAX_AMOUNT_USD: int(100_000, 1, 100_000_000),
 
   MERCHANT_REGISTRATION_ENABLED: bool(true),
   MERCHANT_REGISTRATION_RATE_LIMIT_PER_HOUR: int(5, 1, 100_000),
@@ -141,6 +142,11 @@ export interface Config {
      * caller from filling a shop's slots.
      */
     maxOpenPerMerchant: number;
+    /**
+     * Largest checkout one session may ask for, in cents. Without it a caller
+     * could ask for amounts that overflow the bigint columns (December probe).
+     */
+    maxAmountUsdCents: bigint;
     expirySweepIntervalMs: number;
   };
   billing: {
@@ -294,6 +300,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): Config {
       overpayMaxRatio: env.OVERPAY_MAX_RATIO,
       rateLimitPerMinute: env.SESSION_RATE_LIMIT_PER_MINUTE,
       maxOpenPerMerchant: env.SESSION_MAX_OPEN_PER_MERCHANT,
+      maxAmountUsdCents: BigInt(env.SESSION_MAX_AMOUNT_USD) * 100n,
       expirySweepIntervalMs: env.EXPIRY_SWEEP_INTERVAL_MS,
     },
     billing: {

@@ -100,6 +100,12 @@ export class SessionService {
     } catch (err) {
       throw conflict('INVALID_AMOUNT', (err as Error).message);
     }
+    if (amountUsdCents > this.config.sessions.maxAmountUsdCents) {
+      throw conflict(
+        'INVALID_AMOUNT',
+        `Amount is above the ${(this.config.sessions.maxAmountUsdCents / 100n).toString()} USD limit for one checkout`,
+      );
+    }
 
     // Throws PRICE_UNAVAILABLE when the feed has been down too long to quote safely.
     const quote = await this.priceService.getQuote();

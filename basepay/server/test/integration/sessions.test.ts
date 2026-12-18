@@ -208,6 +208,19 @@ describe.skipIf(!hasDatabase)('session creation and amount reservation', () => {
     });
   });
 
+  it('refuses an amount above the per-checkout limit', async () => {
+    const sessions = service({ SESSION_MAX_AMOUNT_USD: '1000' });
+    await expect(sessions.createSession({ merchantId: 'demo', amountUsd: '1000.01' })).rejects.toMatchObject({
+      code: 'INVALID_AMOUNT',
+    });
+    // The December probe sent 22-digit amounts that overflowed bigint into a 500.
+    await expect(
+      sessions.createSession({ merchantId: 'demo', amountUsd: '1000343117689367453036' }),
+    ).rejects.toMatchObject({ code: 'INVALID_AMOUNT' });
+    const ok = await sessions.createSession({ merchantId: 'demo', amountUsd: '1000.00' });
+    expect(ok.amountUsd).toBe('1000.00');
+  });
+
   it('quotes above the USD amount when USDC trades below a dollar', async () => {
     const view = await service({}, fixedPriceService('0.99900000')).createSession({
       merchantId: 'demo',

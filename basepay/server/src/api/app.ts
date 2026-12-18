@@ -8,7 +8,7 @@ import type { Config } from '../config.js';
 import type { PriceService } from '../price/priceService.js';
 import type { SessionService } from '../sessions/sessionService.js';
 import type { Watcher } from '../watcher/watcher.js';
-import { errorHandler, notFoundHandler } from './middleware.js';
+import { errorHandler, notFoundHandler, rejectNulBytes } from './middleware.js';
 import { adminRoutes } from './routes/admin.js';
 import { healthRoutes } from './routes/health.js';
 import { merchantRoutes, type MerchantRoutesOptions } from './routes/merchants.js';
@@ -46,6 +46,7 @@ export function createApp(deps: AppDependencies): Express {
   );
 
   app.use(express.json({ limit: '32kb' }));
+  app.use(rejectNulBytes());
   app.disable('x-powered-by');
   // Behind a single reverse proxy in the Docker/Railway setups; needed for req.ip.
   app.set('trust proxy', 1);
