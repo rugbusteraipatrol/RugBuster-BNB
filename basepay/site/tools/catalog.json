@@ -9,6 +9,18 @@
   },
   "products": [
     {
+      "id": "shopflow-webflow-shopify-sync",
+      "title": "ShopFlow Sync: Shopify to Webflow CMS",
+      "platform": "shopify",
+      "category": "Shopify & Webflow",
+      "status": "Live Beta",
+      "pricing": "Free staging (25 items) · $19/mo · $49/mo Agency (5 sites)",
+      "summary": "Real-time Shopify to Webflow CMS v2 sync with a Smart Image CDN pipeline (<4 MB resize, dedup & Direct Shopify CDN mode), native Meta Description & Google Tag fields, Subscribe & Save Selling Plans, and a zero-CSS headless cart with drop-in sf-* compatibility.",
+      "outputs": ["Smart Image CDN", "Meta Description & Google Tag", "Zero-CSS Cart", "Subscribe & Save", "Drop-in sf-* Migration"],
+      "url": "https://www.stablecart.org/shopify-webflow-sync/",
+      "createdAt": "2026-12-22"
+    },
+    {
       "id": "meta-ads-library-scraper",
       "title": "Meta & Facebook Ads Library Scraper",
       "platform": "apify",
