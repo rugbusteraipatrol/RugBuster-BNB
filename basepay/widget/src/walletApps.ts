@@ -40,9 +40,10 @@ export function walletApps(
     { name: 'Coinbase Wallet', href: `https://go.cb-w.com/dapp?cb_url=${encoded}` },
     { name: 'OKX Wallet', href: `https://web3.okx.com/download?deeplink=${okx}` },
   ];
-  // Trust Wallet has no in-app browser on iOS.
+  // Trust Wallet has no in-app browser on iOS. Its https link host now redirects
+  // everything to the home page, so only the app's own scheme opens the wallet.
   if (!isIos(ua, touchPoints)) {
-    apps.push({ name: 'Trust Wallet', href: `https://link.trustwallet.com/open_url?coin_id=60&url=${encoded}` });
+    apps.push({ name: 'Trust Wallet', href: `trust://open_url?coin_id=60&url=${encoded}` });
   }
   return apps;
 }

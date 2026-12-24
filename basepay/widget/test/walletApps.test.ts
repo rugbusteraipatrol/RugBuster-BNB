@@ -31,7 +31,7 @@ describe('wallet links', () => {
     const href = Object.fromEntries(walletApps(page, ANDROID, 5).map((a) => [a.name, a.href]));
     expect(href['MetaMask']).toBe(`https://link.metamask.io/dapp/${page.slice('https://'.length)}`);
     expect(new URL(href['Coinbase Wallet'] ?? '').searchParams.get('cb_url')).toBe(page);
-    expect(new URL(href['Trust Wallet'] ?? '').searchParams.get('url')).toBe(page);
+    expect(href['Trust Wallet']).toBe(`trust://open_url?coin_id=60&url=${encodeURIComponent(page)}`);
     const okx = new URL(href['OKX Wallet'] ?? '').searchParams.get('deeplink') ?? '';
     expect(new URL(okx).searchParams.get('dappUrl')).toBe(page);
   });
