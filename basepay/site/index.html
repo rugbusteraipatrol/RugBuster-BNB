@@ -77,7 +77,16 @@
       .pill.primary:hover { background: #3f5ee6; text-decoration: none; }
       .pill.ghost { color: var(--accent); }
       .pill.big { padding: 13px 24px; font-size: 17px; }
-      @media (max-width: 760px) { nav.links { display: none; } }
+      @media (max-width: 760px) {
+        header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 0; row-gap: 0; }
+        nav.links {
+          display: flex; order: 3; flex: 1 0 100%; gap: 20px;
+          overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+          white-space: nowrap; padding: 9px 0 10px; margin-top: 8px;
+          border-top: 1px solid rgba(210, 210, 215, .55); font-size: 13px;
+        }
+        nav.links::-webkit-scrollbar { display: none; }
+      }
 
       /* hero */
       .hero { padding: 72px 0 40px; text-align: center; position: relative; }
@@ -278,9 +287,9 @@
       <div class="wrap">
         <a class="brand wordmark" href="/" aria-label="StableCart home">stablecart<i></i></a>
         <nav class="links" aria-label="Main">
-          <a href="#how">How it works</a>
+          <a href="/tools/" style="color:var(--accent);font-weight:600;opacity:1">Apps &amp; Tools</a>
           <a href="/links/">Payment links</a>
-          <a href="/tools/">Apps &amp; Tools</a>
+          <a href="#how">How it works</a>
           <a href="#custody">Custody</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
