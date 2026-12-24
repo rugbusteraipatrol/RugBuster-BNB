@@ -31,6 +31,8 @@ export const WIDGET_CSS = `
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* A class that sets display would otherwise win, and leave a paid QR code on screen. */
+[hidden] { display: none !important; }
 
 .card {
   background: var(--bp-bg);
