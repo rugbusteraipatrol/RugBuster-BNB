@@ -63,6 +63,7 @@ export interface Messages {
   payWithWallet: (amountUsdc: string) => string;
   openWalletApp: string;
   noBrowserWallet: string;
+  chooseWallet: string;
   noCrypto: (label: string) => string;
   confirmInWallet: string;
   sentTitle: string;
@@ -122,6 +123,7 @@ const en: Messages = {
   payWithWallet: (amountUsdc) => `Pay ${amountUsdc} USDC`,
   openWalletApp: 'Open your wallet app',
   noBrowserWallet: 'No browser wallet detected. Scan the QR code with your wallet app instead.',
+  chooseWallet: 'Pick a wallet and this payment opens inside it. For any other wallet, copy the address and the exact amount below.',
   noCrypto: (label) => `No crypto? ${label}`,
   confirmInWallet: 'Confirm in your wallet…',
   sentTitle: 'Payment sent',
@@ -194,6 +196,7 @@ const sr: Messages = {
   payWithWallet: (amountUsdc) => `Plati ${amountUsdc} USDC`,
   openWalletApp: 'Otvori aplikaciju novčanika',
   noBrowserWallet: 'Nema novčanika u pregledaču. Skeniraj QR kod aplikacijom novčanika.',
+  chooseWallet: 'Izaberi novčanik i ovo plaćanje će se otvoriti u njemu. Za bilo koji drugi novčanik kopiraj adresu i tačan iznos ispod.',
   noCrypto: (label) => `Nemaš kripto? ${label}`,
   confirmInWallet: 'Potvrdi u novčaniku…',
   sentTitle: 'Uplata poslata',

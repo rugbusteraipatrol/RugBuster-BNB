@@ -99,6 +99,9 @@ button:hover:not(:disabled) { background: #f4f6fa; }
 button:disabled { cursor: not-allowed; opacity: 0.55; }
 
 .actions { display: grid; gap: 10px; margin-top: 18px; }
+.actions:empty { display: none; }
+.hint { margin: 0; font-size: 13px; color: var(--bp-muted); text-align: center; }
+.wallets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .primary {
   background: var(--bp-accent); color: var(--bp-accent-fg);
   border-color: var(--bp-accent); font-weight: 600; padding: 13px 16px;

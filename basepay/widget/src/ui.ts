@@ -2,9 +2,11 @@ import { BasePayApiError, createSession, getSession } from './api.js';
 import { formatCountdown, truncateAddress, truncateHash, trimUsdc } from './format.js';
 import { messagesFor, type Messages } from './i18n.js';
 import { renderQrSvg } from './qr.js';
+import { findOpenSession, rememberSession } from './resume.js';
 import { WIDGET_CSS } from './styles.js';
 import type { SessionStatus, SessionView, WidgetOptions } from './types.js';
 import { detectProvider, payWithWallet, WalletError } from './wallet.js';
+import { isPhone, urlWithSession, walletApps } from './walletApps.js';
 
 interface StatusCopy {
   title: string;
@@ -61,6 +63,12 @@ function errorCopy(err: unknown, t: Messages): StatusCopy {
   }
 }
 
+/**
+ * How long the pay button stays locked on an unanswered wallet prompt. Some
+ * phone wallets never report a dismissed prompt, so it cannot wait forever.
+ */
+const WALLET_PROMPT_TIMEOUT_MS = 120_000;
+
 const TERMINAL: readonly SessionStatus[] = ['paid', 'underpaid', 'expired'];
 
 export class PaymentWidget {
@@ -70,6 +78,15 @@ export class PaymentWidget {
   private pollTimer: number | null = null;
   private countdownTimer: number | null = null;
   private destroyed = false;
+  /** `sent` is not undone while the session is pending: a second tap would pay twice. */
+  private payState: 'idle' | 'waiting' | 'sent' = 'idle';
+  /** Counts pay attempts, so an answer to an abandoned one is recognised. */
+  private attempt = 0;
+  /** What the last pay attempt had to say; outlives polls while the session is pending. */
+  private notice: StatusCopy | null = null;
+  private walletListOpen = false;
+  /** What the action buttons were last drawn from. Redrawing them mid-tap loses the tap. */
+  private actionsKey = '';
   private readonly t: Messages;
 
   private els: {
@@ -98,16 +115,28 @@ export class PaymentWidget {
     this.options.target.appendChild(this.host);
   }
 
-  async mount(): Promise<void> {
+  async mount(fresh = false): Promise<void> {
+    this.payState = 'idle';
+    this.attempt += 1;
+    this.notice = null;
+    this.walletListOpen = false;
+    this.actionsKey = '';
     this.renderShell();
     this.setStatus({ title: this.t.preparing, detail: '', tone: 'idle' });
 
     try {
-      const session = await createSession(this.options.apiBaseUrl, {
-        merchantId: this.options.merchantId,
-        amountUsd: this.options.amountUsd,
-        orderRef: this.options.orderRef,
-      });
+      const resumed = fresh
+        ? null
+        : await findOpenSession(this.options, (id) => getSession(this.options.apiBaseUrl, id));
+      const session =
+        resumed ??
+        (await createSession(this.options.apiBaseUrl, {
+          merchantId: this.options.merchantId,
+          amountUsd: this.options.amountUsd,
+          orderRef: this.options.orderRef,
+        }));
+      if (this.destroyed) return;
+      rememberSession(this.options, session.sessionId);
       this.applySession(session);
       this.startPolling();
       this.startCountdown();
@@ -196,6 +225,9 @@ export class PaymentWidget {
       footnote: pick('footnote'),
     };
 
+    // The QR code is no use on the phone that shows it; the wallet button is.
+    if (isPhone()) pick('qrWrap').before(pick('actions'));
+
     card.addEventListener('click', (event) => {
       const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-action]');
       if (!target) return;
@@ -232,7 +264,8 @@ export class PaymentWidget {
     els.address.title = session.payToAddress;
     els.amountValue.textContent = `${session.amountUsdc} USDC`;
 
-    this.setStatus(statusCopy(session, this.t));
+    if (session.status !== 'pending') this.notice = null;
+    this.setStatus(this.notice ?? statusCopy(session, this.t));
     this.renderActions(session);
     this.renderTransactions(session);
     this.renderFootnote(session);
@@ -242,26 +275,36 @@ export class PaymentWidget {
   private renderActions(session: SessionView): void {
     const els = this.els;
     if (!els) return;
+    const hasWallet = detectProvider() !== null;
+    const key = [session.sessionId, session.status, hasWallet, this.payState, this.walletListOpen].join('|');
+    if (key === this.actionsKey) return;
+    this.actionsKey = key;
     els.actions.replaceChildren();
 
-    if (session.status === 'paid' || session.status === 'underpaid') return;
+    // Once a transfer has been seen there is nothing left to pay.
+    if (session.status !== 'pending' && session.status !== 'expired') return;
 
     if (session.status === 'expired') {
       els.actions.appendChild(this.button(this.t.startNew, 'restart', true));
       return;
     }
 
-    const hasWallet = detectProvider() !== null;
-    const payButton = this.button(
-      hasWallet ? this.t.payWithWallet(trimUsdc(session.amountUsdc)) : this.t.openWalletApp,
-      'pay',
-      true,
-    );
-    if (!hasWallet) {
-      payButton.disabled = true;
-      payButton.title = this.t.noBrowserWallet;
+    if (hasWallet) {
+      const label = {
+        idle: this.t.payWithWallet(trimUsdc(session.amountUsdc)),
+        waiting: this.t.confirmInWallet,
+        sent: this.t.sentTitle,
+      }[this.payState];
+      const payButton = this.button(label, 'pay', true);
+      payButton.disabled = this.payState !== 'idle';
+      els.actions.appendChild(payButton);
+    } else if (!isPhone()) {
+      els.actions.appendChild(this.hint(this.t.noBrowserWallet));
+    } else if (!this.walletListOpen) {
+      els.actions.appendChild(this.button(this.t.openWalletApp, 'choose-wallet', true));
+    } else {
+      els.actions.append(this.hint(this.t.chooseWallet), this.walletList(session));
     }
-    els.actions.appendChild(payButton);
 
     if (session.onramp) {
       // A real anchor, styled to look like a button: it opens a new tab, so the
@@ -337,6 +380,28 @@ export class PaymentWidget {
     return button;
   }
 
+  private hint(text: string): HTMLElement {
+    const p = document.createElement('p');
+    p.className = 'hint';
+    p.textContent = text;
+    return p;
+  }
+
+  private walletList(session: SessionView): HTMLElement {
+    const list = document.createElement('div');
+    list.className = 'wallets';
+    for (const app of walletApps(urlWithSession(window.location.href, session.sessionId))) {
+      // Same tab: iOS and Android hand a tapped link to the installed app.
+      const link = document.createElement('a');
+      link.className = 'secondary';
+      link.href = app.href;
+      link.rel = 'noopener';
+      link.textContent = app.name;
+      list.appendChild(link);
+    }
+    return list;
+  }
+
   private toggle(name: string, visible: boolean): void {
     const el = this.root.querySelector<HTMLElement>(`[data-el="${name}"]`);
     if (el) el.hidden = !visible;
@@ -356,10 +421,14 @@ export class PaymentWidget {
       case 'restart':
         this.stopTimers();
         this.session = null;
-        await this.mount();
+        await this.mount(true);
         return;
       case 'pay':
-        if (session) await this.pay(session, trigger as HTMLButtonElement);
+        if (session) await this.pay(session);
+        return;
+      case 'choose-wallet':
+        this.walletListOpen = true;
+        if (session) this.renderActions(session);
         return;
       default:
         return;
@@ -379,27 +448,42 @@ export class PaymentWidget {
     }, 1600);
   }
 
-  private async pay(session: SessionView, button: HTMLButtonElement): Promise<void> {
-    const original = button.textContent ?? '';
-    button.disabled = true;
-    button.textContent = this.t.confirmInWallet;
+  private async pay(session: SessionView): Promise<void> {
+    if (this.payState !== 'idle') return;
+    this.attempt += 1;
+    const attempt = this.attempt;
+    this.updatePay('waiting', null);
+    const unlock = window.setTimeout(() => {
+      if (attempt === this.attempt && this.payState === 'waiting') this.updatePay('idle', null);
+    }, WALLET_PROMPT_TIMEOUT_MS);
+
     try {
       await payWithWallet(session);
-      // The transaction is signed, but it is only paid when the backend sees it
-      // confirmed on-chain. Polling continues to decide that.
-      this.setStatus({
-        title: this.t.sentTitle,
-        detail: this.t.sentDetail,
-        tone: 'idle',
-      });
-      void this.poll();
+      // Signed, but only paid when the backend sees it confirmed on-chain.
+      // Polling continues to decide that. A late answer counts just as much:
+      // money is on its way for this session.
+      if (this.session?.sessionId === session.sessionId) {
+        this.updatePay('sent', { title: this.t.sentTitle, detail: this.t.sentDetail, tone: 'idle' });
+        void this.poll();
+      }
     } catch (err) {
-      const message = err instanceof WalletError ? this.t.wallet[err.reason] : this.t.walletUnknownError;
-      this.setStatus({ title: this.t.notSentTitle, detail: message, tone: 'err' });
+      // An earlier prompt may have been approved meanwhile; do not unlock then.
+      if (attempt !== this.attempt || this.paymentSent()) return;
+      const detail = err instanceof WalletError ? this.t.wallet[err.reason] : this.t.walletUnknownError;
+      this.updatePay('idle', { title: this.t.notSentTitle, detail, tone: 'err' });
     } finally {
-      button.disabled = false;
-      button.textContent = original;
+      window.clearTimeout(unlock);
     }
+  }
+
+  private paymentSent(): boolean {
+    return this.payState === 'sent';
+  }
+
+  private updatePay(state: 'idle' | 'waiting' | 'sent', notice: StatusCopy | null): void {
+    this.payState = state;
+    this.notice = notice;
+    if (this.session && !this.destroyed) this.applySession(this.session);
   }
 
   // ------------------------------------------------------------------ polling
