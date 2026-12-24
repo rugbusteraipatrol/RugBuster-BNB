@@ -11,6 +11,10 @@
  * rounded to its own precision. Those paths only ever fire when exactly one open
  * session could plausibly be meant. Ambiguity is never guessed — an ambiguous
  * transfer is recorded unmatched and surfaced to the operator instead.
+ *
+ * A buyer may also type a rounded amount: 27 USDC for a 27.010561 quote. That is
+ * a payment, not an underpayment, so a transfer within `roundingTolerance` of
+ * its quote settles the session.
  */
 
 /** Ratios are held as integers scaled by RATIO_SCALE so no float touches an amount. */
@@ -30,6 +34,8 @@ export interface MatchableSession {
 }
 
 export interface MatchOptions {
+  /** Whether a transfer short by no more than `roundingTolerance` settles in full. */
+  acceptRounded: boolean;
   /** A transfer below the quote attributes only if value >= quote * this. */
   underpayMinRatioScaled: bigint;
   /** A transfer above the quote attributes only if value <= quote * this. */
@@ -38,6 +44,7 @@ export interface MatchOptions {
 
 export type MatchResult<S extends MatchableSession> =
   | { kind: 'exact'; session: S }
+  | { kind: 'rounded'; session: S; shortfall: bigint }
   | { kind: 'underpaid'; session: S; shortfall: bigint }
   | { kind: 'overpaid'; session: S; excess: bigint }
   | { kind: 'unmatched'; reason: 'no-candidates' | 'ambiguous'; candidateIds: string[] };
@@ -45,6 +52,25 @@ export type MatchResult<S extends MatchableSession> =
 export function ratioToScaled(ratio: number): bigint {
   if (!Number.isFinite(ratio) || ratio < 0) throw new Error('ratio must be a non-negative finite number');
   return BigInt(Math.round(ratio * Number(RATIO_SCALE)));
+}
+
+const ONE_CENT = 10_000n;
+const ONE_USDC = 1_000_000n;
+
+/**
+ * How far below its quote (micro-USDC) a transfer may fall and still count as
+ * paid: 0.1% of the quote, which covers the gap between a dollar price and its
+ * USDC quote. At least a cent so small orders work, but never above 1% of the
+ * quote, so a tiny order cannot be had for nothing, and never above 1 USDC.
+ */
+export function roundingTolerance(quote: bigint): bigint {
+  const wanted = max(quote / 1000n, ONE_CENT);
+  return min(min(wanted, quote / 100n), ONE_USDC);
+}
+
+/** Whether `received` pays `quote` in full, allowing for rounding when enabled. */
+export function coversQuote(received: bigint, quote: bigint, acceptRounded: boolean): boolean {
+  return received >= quote - (acceptRounded ? roundingTolerance(quote) : 0n);
 }
 
 /**
@@ -88,14 +114,23 @@ export function matchTransfer<S extends MatchableSession>(
   if (tolerated.length === 0) {
     return { kind: 'unmatched', reason: 'no-candidates', candidateIds: [] };
   }
-  if (tolerated.length > 1) {
-    return { kind: 'unmatched', reason: 'ambiguous', candidateIds: tolerated.map((c) => c.id) };
+  // A transfer a hair away from one quote is meant for it, even while a very
+  // different checkout is open. Both directions count, so a transfer that falls
+  // between two neighbouring quotes stays ambiguous.
+  const close = options.acceptRounded
+    ? tolerated.filter((c) => distance(value, c.amountUsdc) <= roundingTolerance(c.amountUsdc))
+    : [];
+  const meant = close.length > 0 ? close : tolerated;
+  if (meant.length > 1) {
+    return { kind: 'unmatched', reason: 'ambiguous', candidateIds: meant.map((c) => c.id) };
   }
 
-  const session = tolerated[0] as S;
-  return value < session.amountUsdc
-    ? { kind: 'underpaid', session, shortfall: session.amountUsdc - value }
-    : { kind: 'overpaid', session, excess: value - session.amountUsdc };
+  const session = meant[0] as S;
+  if (value > session.amountUsdc) return { kind: 'overpaid', session, excess: value - session.amountUsdc };
+  const shortfall = session.amountUsdc - value;
+  return coversQuote(value, session.amountUsdc, options.acceptRounded)
+    ? { kind: 'rounded', session, shortfall }
+    : { kind: 'underpaid', session, shortfall };
 }
 
 function withinTolerance(value: bigint, quote: bigint, options: MatchOptions): boolean {
@@ -107,6 +142,10 @@ function withinTolerance(value: bigint, quote: bigint, options: MatchOptions): b
   if (options.overpayMaxRatioScaled <= RATIO_SCALE) return false;
   return value * RATIO_SCALE <= quote * options.overpayMaxRatioScaled;
 }
+
+const min = (a: bigint, b: bigint): bigint => (a < b ? a : b);
+const max = (a: bigint, b: bigint): bigint => (a > b ? a : b);
+const distance = (a: bigint, b: bigint): bigint => (a > b ? a - b : b - a);
 
 function ceilDiv(a: bigint, b: bigint): bigint {
   return (a + b - 1n) / b;

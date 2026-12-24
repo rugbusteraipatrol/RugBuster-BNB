@@ -150,17 +150,23 @@ merchant's window and deny checkout to real buyers.
 
 ### Near-miss amounts
 
-Exact matching is the primary path and the only one a wallet payment uses. Fiat
+Exact matching is the primary path and what a wallet payment normally uses. Fiat
 on-ramps cannot deliver an exact amount — they take fees and round to their own
-precision — so the matcher has two bounded tolerance paths:
+precision — so the matcher has a few bounded tolerance paths:
 
 | Case | Condition | Result |
 | --- | --- | --- |
 | Exact | `value == quote` | Session settles |
-| Underpaid | `quote * UNDERPAY_MIN_RATIO <= value < quote` | Session marked `underpaid` |
+| Rounded | short by at most 0.1% of the quote (see below) | Session settles |
+| Underpaid | `quote * UNDERPAY_MIN_RATIO <= value`, short by more than that | Session marked `underpaid` |
 | Overpaid | `quote < value <= quote * OVERPAY_MAX_RATIO` | Session settles; the excess is recorded |
 | Ambiguous | more than one open session fits | Recorded `unmatched`, no session touched |
 | Unrelated | nothing fits | Recorded `unmatched` |
+
+The rounded case is for a buyer who types `27` when asked for `27.010561`. The
+allowance is 0.1% of the quote, at least a cent, but never more than 1% of the
+quote or 1 USDC. `ACCEPT_ROUNDED_PAYMENTS=false` turns it off. If one open quote
+is that close to the transfer, it wins over other open sessions further away.
 
 Tolerance only ever applies when **exactly one** open session could be meant, and
 only to sessions still in `pending`. Ambiguity is never guessed. Unattributed

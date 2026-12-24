@@ -49,6 +49,7 @@ const envSchema = z.object({
   AMOUNT_OFFSET_MAX: int(1000, 1, 1_000_000),
   UNDERPAY_MIN_RATIO: num(0.5, 0, 1),
   OVERPAY_MAX_RATIO: num(1.1, 1, 10),
+  ACCEPT_ROUNDED_PAYMENTS: bool(true),
   SESSION_RATE_LIMIT_PER_MINUTE: int(30, 1, 100_000),
   SESSION_MAX_OPEN_PER_MERCHANT: int(50, 1, 1_000_000),
   SESSION_MAX_AMOUNT_USD: int(100_000, 1, 100_000_000),
@@ -134,6 +135,11 @@ export interface Config {
      * an exact amount. Both tolerance paths require an unambiguous candidate.
      */
     overpayMaxRatio: number;
+    /**
+     * Treat a transfer short by a rounding error (about 0.1%, see
+     * `roundingTolerance`) as paid: a buyer sent 27 USDC for a 27.010561 quote.
+     */
+    acceptRounded: boolean;
     rateLimitPerMinute: number;
     /**
      * Open (pending or confirming) sessions one merchant may hold at once. Every
@@ -298,6 +304,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): Config {
       offsetMax: env.AMOUNT_OFFSET_MAX,
       underpayMinRatio: env.UNDERPAY_MIN_RATIO,
       overpayMaxRatio: env.OVERPAY_MAX_RATIO,
+      acceptRounded: env.ACCEPT_ROUNDED_PAYMENTS,
       rateLimitPerMinute: env.SESSION_RATE_LIMIT_PER_MINUTE,
       maxOpenPerMerchant: env.SESSION_MAX_OPEN_PER_MERCHANT,
       maxAmountUsdCents: BigInt(env.SESSION_MAX_AMOUNT_USD) * 100n,

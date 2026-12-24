@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
+  coversQuote,
   matchTransfer,
   quoteWindow,
   ratioToScaled,
+  roundingTolerance,
   type MatchableSession,
   type MatchOptions,
 } from '../../src/sessions/matching.js';
 
 const OPTIONS: MatchOptions = {
+  acceptRounded: true,
   underpayMinRatioScaled: ratioToScaled(0.5),
   overpayMaxRatioScaled: ratioToScaled(1.1),
 };
@@ -98,10 +101,52 @@ describe('matchTransfer', () => {
   });
 
   it('disables both tolerance paths when the ratios say so', () => {
-    const strict: MatchOptions = { underpayMinRatioScaled: ratioToScaled(1), overpayMaxRatioScaled: ratioToScaled(1) };
+    const strict: MatchOptions = { acceptRounded: true, underpayMinRatioScaled: ratioToScaled(1), overpayMaxRatioScaled: ratioToScaled(1) };
     expect(matchTransfer(QUOTE, [session('a', QUOTE)], strict).kind).toBe('exact');
     expect(matchTransfer(QUOTE - 1n, [session('a', QUOTE)], strict).kind).toBe('unmatched');
     expect(matchTransfer(QUOTE + 1n, [session('a', QUOTE)], strict).kind).toBe('unmatched');
+  });
+});
+
+describe('rounded payments', () => {
+  // The real case: a $27 order quoted 27.010561, the buyer sent 27.
+  const REAL_QUOTE = 27_010_561n;
+
+  it('accepts 27 USDC for a 27.010561 quote', () => {
+    const result = matchTransfer(27_000_000n, [session('a', REAL_QUOTE)], OPTIONS);
+    expect(result).toMatchObject({ kind: 'rounded', shortfall: 10_561n });
+  });
+
+  it('draws the line at 0.1% of the quote', () => {
+    const limit = roundingTolerance(REAL_QUOTE);
+    expect(limit).toBe(27_010n);
+    expect(matchTransfer(REAL_QUOTE - limit, [session('a', REAL_QUOTE)], OPTIONS).kind).toBe('rounded');
+    expect(matchTransfer(REAL_QUOTE - limit - 1n, [session('a', REAL_QUOTE)], OPTIONS).kind).toBe('underpaid');
+  });
+
+  it('keeps the allowance small for tiny and for huge orders', () => {
+    expect(roundingTolerance(10_000n)).toBe(100n); // $0.01: 1% of it
+    expect(roundingTolerance(5_000_000n)).toBe(10_000n); // $5: a cent
+    expect(roundingTolerance(100_000_000_000n)).toBe(1_000_000n); // $100,000: 1 USDC
+  });
+
+  it('picks the close quote while a very different checkout is open', () => {
+    const result = matchTransfer(27_000_000n, [session('other', 40_000_000n), session('a', REAL_QUOTE)], OPTIONS);
+    expect(result.kind === 'rounded' && result.session.id).toBe('a');
+  });
+
+  it('does not guess between two close quotes, on either side', () => {
+    const above = [session('a', REAL_QUOTE), session('b', REAL_QUOTE + 1n)];
+    expect(matchTransfer(27_000_000n, above, OPTIONS)).toMatchObject({ kind: 'unmatched', reason: 'ambiguous' });
+    const around = [session('a', REAL_QUOTE), session('b', 27_005_000n)];
+    expect(matchTransfer(27_008_000n, around, OPTIONS)).toMatchObject({ kind: 'unmatched', reason: 'ambiguous' });
+  });
+
+  it('can be switched off', () => {
+    const off = { ...OPTIONS, acceptRounded: false };
+    expect(matchTransfer(27_000_000n, [session('a', REAL_QUOTE)], off).kind).toBe('underpaid');
+    expect(coversQuote(27_000_000n, REAL_QUOTE, false)).toBe(false);
+    expect(coversQuote(27_000_000n, REAL_QUOTE, true)).toBe(true);
   });
 });
 

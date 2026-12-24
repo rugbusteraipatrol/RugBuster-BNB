@@ -163,6 +163,22 @@ describe.skipIf(!hasDatabase)('settlement state machine', () => {
     });
   });
 
+  it('settles a payment short by a rounding error, after the usual confirmations', async () => {
+    const session = await open();
+    const arrived = BigInt(session.amountUsdcMicro) - 10_561n;
+
+    expect((await settlement.applyTransfer(transfer({ to: MERCHANT_ADDRESS, value: arrived }))).kind).toBe('confirming');
+    await settlement.advanceConfirmations(101n);
+    expect(await status(session.sessionId)).toBe('confirming');
+    await settlement.advanceConfirmations(102n);
+
+    const record = await getSession(pool, session.sessionId);
+    expect(record?.status).toBe('paid');
+    expect(record?.receivedUsdc).toBe(arrived);
+    const deliveries = await listDeliveriesForSession(pool, session.sessionId);
+    expect(deliveries.map((d) => d.eventType)).toEqual(['payment.paid']);
+  });
+
   it('settles an overpayment inside the tolerance, which is how the on-ramp path lands', async () => {
     const session = await open();
     const arrived = BigInt(session.amountUsdcMicro) + 1_230_000n;

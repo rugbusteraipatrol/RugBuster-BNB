@@ -24,7 +24,7 @@ import type { PaymentMatchKind, Session, WebhookEventType } from '../db/types.js
 import { logger } from '../logger.js';
 import { applyProPayment } from '../merchants/billing.js';
 import { formatUsdc } from '../sessions/amounts.js';
-import { matchTransfer, quoteWindow, ratioToScaled, type MatchOptions } from '../sessions/matching.js';
+import { coversQuote, matchTransfer, quoteWindow, ratioToScaled, type MatchOptions } from '../sessions/matching.js';
 import { sourcesFor } from '../sessions/stateMachine.js';
 import { enqueueSessionWebhook } from '../webhooks/dispatcher.js';
 
@@ -62,6 +62,7 @@ export class Settlement {
     private readonly config: Config,
   ) {
     this.matchOptions = {
+      acceptRounded: config.sessions.acceptRounded,
       underpayMinRatioScaled: ratioToScaled(config.sessions.underpayMinRatio),
       overpayMaxRatioScaled: ratioToScaled(config.sessions.overpayMaxRatio),
     };
@@ -93,7 +94,9 @@ export class Settlement {
         this.matchOptions,
       );
 
-      const matchKind: PaymentMatchKind = result.kind === 'unmatched' ? 'unmatched' : result.kind;
+      // The payments row states the fact, that less than the quote arrived. The
+      // session's status is what says it was accepted.
+      const matchKind: PaymentMatchKind = result.kind === 'rounded' ? 'underpaid' : result.kind;
       const sessionId = result.kind === 'unmatched' ? null : result.session.id;
 
       const { payment, inserted } = await recordPayment(tx, {
@@ -155,7 +158,7 @@ export class Settlement {
 
       const received = await sumActivePayments(tx, sessionId);
 
-      if (result.kind === 'exact' || result.kind === 'overpaid') {
+      if (result.kind !== 'underpaid') {
         // Only `pending`: reviving an expired session is the late sweep's job, with its own checks.
         const updated = await updateSessionStatus(tx, sessionId, ['pending'], 'confirming', {
           receivedUsdc: received,
@@ -276,7 +279,7 @@ export class Settlement {
       const received = payments.reduce((sum, p) => sum + p.amountUsdc, 0n);
       const confirmations = headBlock >= latestBlock ? Number(headBlock - latestBlock + 1n) : 0;
 
-      if (confirmations >= required && received >= session.amountUsdc) {
+      if (confirmations >= required && coversQuote(received, session.amountUsdc, this.config.sessions.acceptRounded)) {
         await this.markPaid(session.id, received, confirmations);
       } else {
         await updateConfirmations(this.pool, session.id, confirmations);
