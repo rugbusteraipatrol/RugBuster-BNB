@@ -18,19 +18,21 @@
     if (platform === 'apify') return 'Apify Scraper';
     if (platform === 'shopify') return 'Shopify App';
     if (platform === 'n8n') return 'Free n8n';
+    if (platform === 'wordpress') return 'WordPress Plugin';
     return platform;
   }
 
   function ctaLabel(item) {
     if (item.platform === 'apify') return 'Open on Apify Store';
     if (item.platform === 'n8n') return 'Get free JSON templates';
+    if (item.platform === 'wordpress') return 'Install from WordPress.org';
     if (item.url && item.url.includes('youtu')) return 'Watch demo video';
     return 'View app details';
   }
 
   function renderFilters(categories) {
     const el = document.getElementById('filters');
-    const items = ['All', 'Apify', 'Shopify', 'Free n8n', ...categories];
+    const items = ['All', 'WordPress', 'Apify', 'Shopify', 'Free n8n', ...categories];
     el.innerHTML = items.map((label) => (
       `<button type="button" class="pill${state.filter === label ? ' active' : ''}" data-filter="${escapeHtml(label)}">${escapeHtml(label)}</button>`
     )).join('');
@@ -43,7 +45,8 @@
       if (state.filter === 'Apify' && item.platform !== 'apify') return false;
       if (state.filter === 'Shopify' && item.platform !== 'shopify') return false;
       if (state.filter === 'Free n8n' && item.platform !== 'n8n') return false;
-      if (!['All', 'Apify', 'Shopify', 'Free n8n'].includes(state.filter) && item.category !== state.filter) return false;
+      if (state.filter === 'WordPress' && item.platform !== 'wordpress') return false;
+      if (!['All', 'WordPress', 'Apify', 'Shopify', 'Free n8n'].includes(state.filter) && item.category !== state.filter) return false;
       if (!q) return true;
       const hay = [item.title, item.category, item.platform, item.summary, item.pricing, ...(item.outputs || [])].join(' ').toLowerCase();
       return hay.includes(q);
