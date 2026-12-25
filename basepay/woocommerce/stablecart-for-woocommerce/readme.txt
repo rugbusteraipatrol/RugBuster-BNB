@@ -2,7 +2,7 @@
 Contributors: ffurduj
 Tags: crypto, usdc, stablecoin, payment gateway, base
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.3.0
 License: GPLv2 or later
@@ -113,6 +113,7 @@ Yes, both the classic shortcode checkout and the block-based checkout are suppor
 
 = 0.3.0 =
 * New Business plan, and monthly sales limits on Free and Pro. The settings page shows sales this month, and WooCommerce screens warn before a limit is reached.
+* Tested with WordPress 7.2 and WooCommerce 11.4.
 
 = 0.2.3 =
 * Corrected the ExchangeRate-API privacy policy link.
