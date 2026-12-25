@@ -9,12 +9,30 @@
                },
     "products":  [
                      {
+                         "id":  "ai-shopping-readiness-audit",
+                         "title":  "Free AI Search \u0026 ChatGPT Shopping Readiness Checker",
+                         "platform":  "n8n",
+                         "category":  "AI \u0026 SEO",
+                         "status":  "Free Live Tool",
+                         "pricing":  "Free · Instant Live Scan (No Signup)",
+                         "summary":  "Check in 5 seconds if any store blocks OAI-SearchBot, GPTBot, ClaudeBot, or PerplexityBot, inspect /llms.txt and Product JSON-LD price/stock fields for ChatGPT Shopping, and auto-generate a ready-to-paste /llms.txt.",
+                         "outputs":  [
+                                         "0–100 AI Readiness Score",
+                                         "AI Bot robots.txt Check",
+                                         "Product JSON-LD Audit",
+                                         "Auto /llms.txt Generator",
+                                         "Shareable Report URL"
+                                     ],
+                         "url":  "https://www.stablecart.org/ai-audit/",
+                         "createdAt":  "2026-12-25"
+                     },
+                     {
                          "id":  "ffurduj-order-blacklist-for-woocommerce",
                          "title":  "Order Blacklist \u0026 Allowlist for WooCommerce",
                          "platform":  "wordpress",
                          "category":  "WooCommerce",
                          "status":  "Live on WordPress.org",
-                         "pricing":  "Free · $9/mo or $49/yr Pro (14-day trial)",
+                         "pricing":  "Free Â· $9/mo or $49/yr Pro (14-day trial)",
                          "summary":  "Fail-safe WooCommerce order blacklist \u0026 allowlist for email, domain, phone, and IPv4/IPv6. Starts in log-only mode with 1-click Emergency Pause, HPOS \u0026 Block Checkout support, and Pro CIDR/regex/country rules.",
                          "outputs":  [
                                          "Log-Only Safe Mode",
@@ -32,7 +50,7 @@
                          "platform":  "wordpress",
                          "category":  "WooCommerce",
                          "status":  "Live on WordPress.org",
-                         "pricing":  "Free · Pro (14-day trial, no card)",
+                         "pricing":  "Free Â· Pro (14-day trial, no card)",
                          "summary":  "Hide WooCommerce products, categories, prices, and payment/shipping methods by user role or guest status. Fast indexed SQL table, zero admin nag banners, built-in Rule Tester, HPOS \u0026 Store API ready.",
                          "outputs":  [
                                          "Role \u0026 Guest Visibility",
@@ -49,8 +67,8 @@
                          "title":  "ShopFlow Sync: Shopify to Webflow CMS",
                          "platform":  "shopify",
                          "category":  "Shopify \u0026 Webflow",
-                         "status":  "Live · In Webflow Review",
-                         "pricing":  "Free staging (25 items) Â· $19/mo Â· $49/mo Agency (5 sites)",
+                         "status":  "Live Â· In Webflow Review",
+                         "pricing":  "Free staging (25 items) Ã‚Â· $19/mo Ã‚Â· $49/mo Agency (5 sites)",
                          "summary":  "Real-time Shopify to Webflow CMS v2 sync with a Smart Image CDN pipeline (\u003c4 MB resize, dedup \u0026 Direct Shopify CDN mode), native Meta Description \u0026 Google Tag fields, Subscribe \u0026 Save Selling Plans, and a zero-CSS headless cart with drop-in sf-* compatibility.",
                          "outputs":  [
                                          "Smart Image CDN",
@@ -68,8 +86,8 @@
                          "platform":  "apify",
                          "category":  "Ad Intelligence",
                          "status":  "Live \u0026 Listed",
-                         "pricing":  "$0.50 / 1K ads Â· $0 on empty",
-                         "summary":  "Extract active Facebook \u0026 Instagram ads from Meta Ad Library with creatives, carousel cards, video/image URLs, start dates, and EU DSA reach â€” optimized with CDN proxy bypass.",
+                         "pricing":  "$0.50 / 1K ads Ã‚Â· $0 on empty",
+                         "summary":  "Extract active Facebook \u0026 Instagram ads from Meta Ad Library with creatives, carousel cards, video/image URLs, start dates, and EU DSA reach Ã¢â‚¬â€ optimized with CDN proxy bypass.",
                          "outputs":  [
                                          "adArchiveId",
                                          "pageName",
@@ -86,7 +104,7 @@
                          "platform":  "apify",
                          "category":  "Ad Intelligence",
                          "status":  "Live \u0026 Listed",
-                         "pricing":  "$0.50 / 1K ads Â· $0.50 / 1K EU details",
+                         "pricing":  "$0.50 / 1K ads Ã‚Â· $0.50 / 1K EU details",
                          "summary":  "Pure HTTP + Cheerio LinkedIn Ad Library scraper (256 MB RAM, no browser) capturing B2B ad copy, paid-by entity, destination URLs, EU impression ranges, and country splits.",
                          "outputs":  [
                                          "adId",
@@ -104,7 +122,7 @@
                          "platform":  "apify",
                          "category":  "Ad Intelligence",
                          "status":  "Live \u0026 Listed",
-                         "pricing":  "$1.00 / 1K ads Â· $2.00 / 1K EU details",
+                         "pricing":  "$1.00 / 1K ads Ã‚Â· $2.00 / 1K EU details",
                          "summary":  "Monitor competitor Google Search, Display, and YouTube ads by domain or advertiser ID with creative previews, ad formats, active date windows, and EU DSA targeting signals.",
                          "outputs":  [
                                          "advertiserId",
@@ -122,7 +140,7 @@
                          "platform":  "apify",
                          "category":  "E-commerce",
                          "status":  "Live \u0026 Listed",
-                         "pricing":  "$0.75 / 1K apps Â· $0.50 / 1K reviews",
+                         "pricing":  "$0.75 / 1K apps Ã‚Â· $0.50 / 1K reviews",
                          "summary":  "Fast pure-HTTP extractor (256 MB RAM, no browser) for Shopify App Store search, categories, normalized USD pricing plans, Built for Shopify badges, rating histograms, and merchant reviews.",
                          "outputs":  [
                                          "pricingPlans",
@@ -140,7 +158,7 @@
                          "platform":  "n8n",
                          "category":  "Automation",
                          "status":  "Free Open Source",
-                         "pricing":  "Free (MIT Â· Ready to import)",
+                         "pricing":  "Free (MIT Ã‚Â· Ready to import)",
                          "summary":  "Three ready-to-import n8n workflows: weekly Meta Ads monitor, parallel LinkedIn + Google Ads competitor audit, and Shopify App Store niche opportunity finder.",
                          "outputs":  [
                                          "Meta Ads Weekly",
@@ -157,7 +175,7 @@
                          "platform":  "shopify",
                          "category":  "Shopify B2B",
                          "status":  "Ready for Shopify Review",
-                         "pricing":  "Free tier Â· $19/mo Pro (14-day trial)",
+                         "pricing":  "Free tier Ã‚Â· $19/mo Pro (14-day trial)",
                          "summary":  "Native Shopify Online Store 2.0 dual incl./excl. VAT price display, live EU VIES VAT ID verification with automatic cross-border reverse charge exemption, CSV audit log, and checkout MOQ validation via Shopify Functions.",
                          "outputs":  [
                                          "Dual VAT Price Block",
@@ -174,7 +192,7 @@
                          "platform":  "shopify",
                          "category":  "Shopify B2B",
                          "status":  "Live Beta",
-                         "pricing":  "Free (15/mo) Â· $19/mo Pro (14-day trial)",
+                         "pricing":  "Free (15/mo) Ã‚Â· $19/mo Pro (14-day trial)",
                          "summary":  "Sequential EU VAT-compliant A4 Unicode PDF invoices for Shopify B2B \u0026 B2C stores with automatic cross-border Reverse Charge clause, live VIES checks, accountant CSV register export, and zero-PII database architecture.",
                          "outputs":  [
                                          "A4 Unicode PDF",
@@ -192,7 +210,7 @@
                          "category":  "Shopify E-commerce",
                          "status":  "In Shopify Review",
                          "pricing":  "$19/mo",
-                         "summary":  "Automated daily storefront search monitor for Shopify merchants â€” catches broken search queries, zero-result keywords, and missing top products before you lose sales.",
+                         "summary":  "Automated daily storefront search monitor for Shopify merchants Ã¢â‚¬â€ catches broken search queries, zero-result keywords, and missing top products before you lose sales.",
                          "outputs":  [
                                          "Daily Search Checks",
                                          "Zero-Result Alerts",

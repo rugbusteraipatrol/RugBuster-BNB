@@ -1,0 +1,20 @@
+# StableCart & Fantom Studio
+
+> Non-custodial USDC checkout for WooCommerce (StableCart) plus production e-commerce apps, pay-per-event Apify data scrapers, Webflow ↔ Shopify CMS sync, and free AI Search & n8n tools built by Fantom Studio.
+
+## Key Pages
+- [StableCart for WooCommerce](https://www.stablecart.org/): Accept USDC on Base straight to your own wallet with 0% sales fees (Free up to 20 orders/month).
+- [All Fantom Studio Apps & Tools](https://www.stablecart.org/tools/): Full catalog of 12 WordPress plugins, Shopify B2B apps, Apify Actors, and free open-source tools.
+- [Free AI Search & ChatGPT Shopping Audit](https://www.stablecart.org/ai-audit/): Live 0–100 score checking OAI-SearchBot/GPTBot/ClaudeBot/PerplexityBot access, /llms.txt, Product JSON-LD, SEO metadata, and starter /llms.txt generation.
+- [ShopFlow Sync — Shopify to Webflow CMS](https://www.stablecart.org/shopify-webflow-sync/): Real-time Shopify to Webflow CMS sync, Smart Image CDN (<4 MB WebP), SEO & Google Tag fields, Subscribe & Save SellingPlan, and Zero-CSS cart.
+- [Shopify EU VAT & B2B Apps](https://www.stablecart.org/shopify-eu-vat-b2b/): EuroB2B (dual VAT price toggle, EU VIES reverse charge, checkout MOQ) and EuroInvoice (A4 Unicode EU VAT PDF invoices).
+- [AdSpy Alternative (Pay-Per-Event Scrapers)](https://www.stablecart.org/adspy-alternative/): Meta, LinkedIn, and Google Ads Transparency Apify Actors starting at $0.50/1K ads ($0 on empty runs).
+
+## Live WordPress.org Plugins
+- [StableCart for WooCommerce](https://wordpress.org/plugins/stablecart-for-woocommerce/)
+- [Ffurduj Order Blacklist for WooCommerce](https://wordpress.org/plugins/ffurduj-order-blacklist-for-woocommerce/)
+- [Ffurduj Catalog Controls by Role for WooCommerce](https://wordpress.org/plugins/ffurduj-catalog-controls-by-role-for-woocommerce/)
+
+## Support & Contact
+- Email: fedja@rugbuster.io
+- Support Discord: https://discord.gg/Fu7YccfRK
