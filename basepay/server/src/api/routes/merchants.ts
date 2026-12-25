@@ -10,8 +10,9 @@ import { countBillableSessions } from '../../db/sessions.js';
 import type { Merchant } from '../../db/types.js';
 import { badRequest, notFound, unauthorized } from '../../errors.js';
 import { logger } from '../../logger.js';
-import { proOrderRef } from '../../merchants/billing.js';
+import { planOrderRef, type PaidPlan } from '../../merchants/billing.js';
 import { effectivePlan, merchantIdFor, monthStart } from '../../merchants/plans.js';
+import { getVolumeStatus } from '../../merchants/volume.js';
 import {
   assertPublicWebhookUrl,
   assertResolvesToPublic,
@@ -196,21 +197,38 @@ export function merchantRoutes(config: Config, pool: pg.Pool, options: MerchantR
     const cap = config.merchants.freePlanMonthlyOrders;
     const plan = effectivePlan(merchant);
     const used = await countBillableSessions(pool, merchant.id, monthStart());
+    const volume = await getVolumeStatus(pool, config, merchant);
+    const upgradeUrl = `${(config.http.publicBaseUrl ?? '').replace(/\/$/, '')}/pro/?merchant=${encodeURIComponent(merchant.id)}`;
+    const usd = (cents: number | bigint): string => (Number(cents) / 100).toFixed(2);
+    const offer = (paid: PaidPlan, priceCents: number, url: string) => ({
+      priceUsd: usd(priceCents),
+      periodDays: config.billing.proPeriodDays,
+      url,
+      billingMerchantId: config.billing.merchantId,
+      orderRef: planOrderRef(paid, merchant.id),
+    });
     return {
       plan,
       planExpiresAt: merchant.planExpiresAt ? merchant.planExpiresAt.toISOString() : null,
       upgrade: {
-        priceUsd: (config.billing.proPriceUsdCents / 100).toFixed(2),
-        periodDays: config.billing.proPeriodDays,
-        url: `${(config.http.publicBaseUrl ?? '').replace(/\/$/, '')}/pro/?merchant=${encodeURIComponent(merchant.id)}`,
-        billingMerchantId: config.billing.merchantId,
-        orderRef: proOrderRef(merchant.id),
+        // The top level is Pro: plugins from before Business read it there.
+        ...offer('pro', config.billing.proPriceUsdCents, upgradeUrl),
+        volumeLimitUsd: usd(config.merchants.volumeCapCents.pro),
+        business: offer('business', config.billing.businessPriceUsdCents, `${upgradeUrl}&plan=business`),
       },
       usage: {
         periodStart: monthStart().toISOString(),
         paidOrders: used,
         // null = unlimited
         limit: plan === 'free' && cap > 0 ? cap : null,
+        // null = no volume limit
+        volume: volume && {
+          usedUsd: usd(volume.usedCents),
+          limitUsd: usd(volume.capCents),
+          state: volume.state,
+          pausesAt: volume.pausesAt ? volume.pausesAt.toISOString() : null,
+          limitsFrom: config.merchants.volumeLimitsFrom?.toISOString() ?? null,
+        },
       },
     };
   }

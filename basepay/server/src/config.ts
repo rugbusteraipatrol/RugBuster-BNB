@@ -36,6 +36,14 @@ const optionalStr = z
   .optional()
   .transform((v) => (v === undefined || v === '' ? undefined : v));
 
+/** A calendar day such as 2027-01-25, read as midnight UTC; empty means unset. */
+const optionalDay = z
+  .string()
+  .optional()
+  .transform((v) => (v === undefined || v === '' ? null : v))
+  .pipe(z.string().date().nullable())
+  .transform((v) => (v === null ? null : new Date(`${v}T00:00:00Z`)));
+
 const envSchema = z.object({
   NODE_ENV: str('development'),
   PORT: int(8080, 1, 65535),
@@ -58,8 +66,13 @@ const envSchema = z.object({
   MERCHANT_REGISTRATION_RATE_LIMIT_PER_HOUR: int(5, 1, 100_000),
   MERCHANT_REGISTRATION_GLOBAL_LIMIT_PER_HOUR: int(20, 1, 1_000_000),
   FREE_PLAN_MONTHLY_ORDERS: int(20, 0, 1_000_000),
+  FREE_PLAN_MONTHLY_VOLUME_USD: int(1000, 0, 1_000_000_000),
+  PRO_PLAN_MONTHLY_VOLUME_USD: int(25_000, 0, 1_000_000_000),
+  VOLUME_LIMITS_FROM: optionalDay,
+  VOLUME_GRACE_DAYS: int(7, 0, 365),
   BILLING_MERCHANT_ID: str('basepay-billing'),
   PRO_PRICE_USD: num(12, 0.01, 100_000),
+  BUSINESS_PRICE_USD: num(99, 0.01, 100_000),
   PRO_PERIOD_DAYS: int(30, 1, 3660),
 
   PRICE_CACHE_TTL_SECONDS: int(60, 1, 3600),
@@ -156,9 +169,11 @@ export interface Config {
     expirySweepIntervalMs: number;
   };
   billing: {
-    /** The merchant Pro payments are made to (the operator's own wallet). */
+    /** The merchant plan payments are made to (the operator's own wallet). */
     merchantId: string;
     proPriceUsdCents: number;
+    businessPriceUsdCents: number;
+    /** Length of one paid period, for either plan. */
     proPeriodDays: number;
   };
   merchants: {
@@ -167,6 +182,11 @@ export interface Config {
     /** Registrations across all callers per hour: the per-IP limit alone was bypassed. */
     registrationGlobalLimitPerHour: number;
     freePlanMonthlyOrders: number;
+    /** Monthly sales volume per plan, in USD cents; 0 lifts the cap. Business has none. */
+    volumeCapCents: { free: bigint; pro: bigint };
+    /** First day the volume caps apply; null keeps them off. */
+    volumeLimitsFrom: Date | null;
+    volumeGraceDays: number;
   };
   price: {
     cacheTtlSeconds: number;
@@ -313,6 +333,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): Config {
     billing: {
       merchantId: env.BILLING_MERCHANT_ID,
       proPriceUsdCents: Math.round(env.PRO_PRICE_USD * 100),
+      businessPriceUsdCents: Math.round(env.BUSINESS_PRICE_USD * 100),
       proPeriodDays: env.PRO_PERIOD_DAYS,
     },
     merchants: {
@@ -321,6 +342,12 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): Config {
       registrationGlobalLimitPerHour: env.MERCHANT_REGISTRATION_GLOBAL_LIMIT_PER_HOUR,
       /** Paid orders per calendar month on the free plan; 0 lifts the cap. */
       freePlanMonthlyOrders: env.FREE_PLAN_MONTHLY_ORDERS,
+      volumeCapCents: {
+        free: BigInt(env.FREE_PLAN_MONTHLY_VOLUME_USD) * 100n,
+        pro: BigInt(env.PRO_PLAN_MONTHLY_VOLUME_USD) * 100n,
+      },
+      volumeLimitsFrom: env.VOLUME_LIMITS_FROM,
+      volumeGraceDays: env.VOLUME_GRACE_DAYS,
     },
     price: {
       cacheTtlSeconds: env.PRICE_CACHE_TTL_SECONDS,

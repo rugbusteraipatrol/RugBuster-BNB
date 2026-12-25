@@ -103,6 +103,8 @@ class StableCart_Gateway extends WC_Payment_Gateway {
 		$used  = isset( $view['usage']['paidOrders'] ) ? (int) $view['usage']['paidOrders'] : 0;
 		$limit = isset( $view['usage']['limit'] ) ? $view['usage']['limit'] : null;
 
+		$warning = StableCart_Plan::warning_text( $view );
+
 		echo '<div class="notice notice-success inline"><p>';
 		echo '<strong>' . esc_html__( 'Connected.', 'stablecart-for-woocommerce' ) . '</strong> ';
 		echo esc_html( sprintf(
@@ -116,7 +118,25 @@ class StableCart_Gateway extends WC_Payment_Gateway {
 		$price       = isset( $view['upgrade']['priceUsd'] ) ? (string) $view['upgrade']['priceUsd'] : '12.00';
 		$expires     = ! empty( $view['planExpiresAt'] ) ? strtotime( (string) $view['planExpiresAt'] ) : 0;
 
-		if ( 'pro' === $plan ) {
+		if ( 'business' === $plan ) {
+			$business = isset( $view['upgrade']['business'] ) ? $view['upgrade']['business'] : array();
+			if ( $expires ) {
+				echo esc_html( sprintf(
+					/* translators: %s: date the Business plan ends */
+					__( 'Plan: Business — no limits until %s.', 'stablecart-for-woocommerce' ),
+					wp_date( get_option( 'date_format' ), $expires )
+				) );
+				if ( ! empty( $business['url'] ) && ! empty( $business['priceUsd'] ) ) {
+					echo ' <a href="' . esc_url( $business['url'] ) . '" target="_blank" rel="noopener">' . esc_html( sprintf(
+						/* translators: %s: price in USD */
+						__( 'Add 30 days ($%s)', 'stablecart-for-woocommerce' ),
+						$business['priceUsd']
+					) ) . '</a>';
+				}
+			} else {
+				echo esc_html__( 'Plan: Business — no limits.', 'stablecart-for-woocommerce' );
+			}
+		} elseif ( 'pro' === $plan ) {
 			if ( $expires ) {
 				echo esc_html( sprintf(
 					/* translators: %s: date the Pro plan ends */
@@ -147,7 +167,8 @@ class StableCart_Gateway extends WC_Payment_Gateway {
 				$limit
 			) );
 			echo ' ' . esc_html__( 'Once the limit is reached, buyers see USDC as unavailable until next month.', 'stablecart-for-woocommerce' );
-			if ( $upgrade_url ) {
+			// A shop near its sales limit gets one button, for the right plan, in the warning below.
+			if ( $upgrade_url && '' === $warning ) {
 				echo '</p><p><a class="button button-primary" href="' . esc_url( $upgrade_url ) . '" target="_blank" rel="noopener">' . esc_html( sprintf(
 					/* translators: %s: price in USD */
 					__( 'Upgrade to Pro — $%s for 30 days', 'stablecart-for-woocommerce' ),
@@ -155,7 +176,15 @@ class StableCart_Gateway extends WC_Payment_Gateway {
 				) ) . '</a> ' . esc_html__( 'Paid in USDC; Pro switches on by itself.', 'stablecart-for-woocommerce' );
 			}
 		}
-		echo '</p></div>';
+		echo '</p>';
+		$volume = StableCart_Plan::volume_text( $view );
+		if ( '' !== $volume ) {
+			echo '<p>' . esc_html( $volume ) . '</p>';
+		}
+		echo '</div>';
+		if ( '' !== $warning ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html( $warning ) . '</p><p>' . wp_kses_post( StableCart_Plan::upgrade_link( $view, 'button button-primary' ) ) . '</p></div>';
+		}
 	}
 
 	/**

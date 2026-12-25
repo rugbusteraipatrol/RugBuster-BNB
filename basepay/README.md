@@ -484,7 +484,15 @@ by an operator have no key and cannot use these endpoints.
 paid orders per calendar month (`0` lifts the cap). Once reached, `POST /api/sessions`
 answers `PLAN_LIMIT_REACHED` and the widget tells the buyer to pick another
 method; sessions already open are untouched. An operator moves a merchant to
-`pro` with `POST /admin/merchants/:id/plan`.
+another plan with `POST /admin/merchants/:id/plan`.
+
+Plans also cap monthly sales volume: `free` and `pro` at the two
+`*_MONTHLY_VOLUME_USD` settings, `business` not at all. The caps are off until
+`VOLUME_LIMITS_FROM` is set. The payment that goes over always settles; the shop
+then has `VOLUME_GRACE_DAYS` before new checkouts are refused with the same
+`PLAN_LIMIT_REACHED`. A shop that was over last month too gets no second grace
+period. `usage.volume` in the merchant view carries the state: `ok`, `warning`
+(80%), `grace` or `blocked`.
 
 ### Admin (bearer token, `ADMIN_TOKEN`)
 
@@ -492,7 +500,7 @@ method; sessions already open are untouched. An operator moves a merchant to
 | --- | --- |
 | `GET /admin/merchants` | List merchants (secrets are never returned) |
 | `POST /admin/merchants` | Create or update a merchant |
-| `POST /admin/merchants/:id/plan` | `{ "plan": "pro" \| "free", "expiresAt": ISO date \| null }` |
+| `POST /admin/merchants/:id/plan` | `{ "plan": "free" \| "pro" \| "business", "expiresAt": ISO date \| null }` |
 | `GET /admin/payments/unmatched` | Transfers that could not be attributed |
 | `GET /admin/webhooks/dead-letters` | Deliveries that gave up |
 | `GET /admin/sessions/:id/webhooks` | Delivery history for one session |
@@ -607,6 +615,7 @@ deciding deliberately:
 | `BASE_RPC_HTTP_URL` | public endpoint | Use a dedicated provider in production |
 | `CORS_ALLOWED_ORIGINS` | `*` | Set it to your Webflow domain |
 | `FREE_PLAN_MONTHLY_ORDERS` | `20` | Paid orders a free merchant may take per month; `0` = unlimited |
+| `VOLUME_LIMITS_FROM` | off | First day (UTC) the monthly volume caps apply |
 | `LATE_PAYMENT_WINDOW_SECONDS` | `86400` | How long after expiry an exact payment still settles; `0` = off |
 | `LATE_SWEEP_RPC_URL` | `https://mainnet.base.org` | Free RPC for the late-payment sweep, kept off the metered provider |
 

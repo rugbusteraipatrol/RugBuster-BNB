@@ -313,6 +313,43 @@ export async function countBillableSessions(db: Queryable, merchantId: string, s
   return Number(rows[0]?.count ?? '0');
 }
 
+export interface VolumeUsage {
+  usedCents: bigint;
+  /** When this month's sales first went over the cap; null if they have not. */
+  exceededAt: Date | null;
+  exceededLastMonthAt: Date | null;
+}
+
+/** Monthly sales volume in quoted USD, over the same sales `countBillableSessions` counts. */
+export async function getVolumeUsage(
+  db: Queryable,
+  merchantId: string,
+  capCents: bigint,
+  month: Date,
+  lastMonth: Date,
+): Promise<VolumeUsage> {
+  const { rows } = await db.query<{ used: string; exceeded_at: Date | null; exceeded_last_month_at: Date | null }>(
+    `WITH sales AS (
+       SELECT first_seen_at,
+              first_seen_at >= $3 AS this_month,
+              sum(amount_usd_cents) OVER (PARTITION BY first_seen_at >= $3 ORDER BY first_seen_at, id) AS running
+         FROM sessions
+        WHERE merchant_id = $1 AND status IN ('confirming', 'paid') AND first_seen_at >= $4
+     )
+     SELECT coalesce(max(running) FILTER (WHERE this_month), 0)::text AS used,
+            min(first_seen_at) FILTER (WHERE this_month AND running > $2) AS exceeded_at,
+            min(first_seen_at) FILTER (WHERE NOT this_month AND running > $2) AS exceeded_last_month_at
+       FROM sales`,
+    [merchantId, capCents.toString(), month, lastMonth],
+  );
+  const row = rows[0];
+  return {
+    usedCents: BigInt(row?.used ?? '0'),
+    exceededAt: row?.exceeded_at ?? null,
+    exceededLastMonthAt: row?.exceeded_last_month_at ?? null,
+  };
+}
+
 /**
  * Expires pending sessions past their deadline, releasing their reserved amounts.
  * `confirming` sessions are deliberately excluded: money is already on the way.

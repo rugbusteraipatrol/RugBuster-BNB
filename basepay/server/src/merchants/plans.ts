@@ -1,14 +1,13 @@
 import type { Merchant, MerchantPlan } from '../db/types.js';
 
 /**
- * The plan a merchant is actually on right now. A `pro` row whose
+ * The plan a merchant is actually on right now. A paid row whose
  * `plan_expires_at` has passed is treated as free again; the row is left alone
  * so an operator can see what lapsed.
  */
 export function effectivePlan(merchant: Pick<Merchant, 'plan' | 'planExpiresAt'>, now = new Date()): MerchantPlan {
-  if (merchant.plan !== 'pro') return 'free';
   if (merchant.planExpiresAt && merchant.planExpiresAt.getTime() <= now.getTime()) return 'free';
-  return 'pro';
+  return merchant.plan;
 }
 
 /** First instant of the current calendar month, UTC. Usage resets here. */

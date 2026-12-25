@@ -20,7 +20,7 @@ const merchantSchema = z.object({
 });
 
 const planSchema = z.object({
-  plan: z.enum(['free', 'pro']),
+  plan: z.enum(['free', 'pro', 'business']),
   expiresAt: z.string().datetime().nullable().optional(),
 });
 

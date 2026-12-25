@@ -150,7 +150,14 @@ describe.skipIf(!hasDatabase)('merchant self-registration and plans', () => {
 
     const me = await call('GET', `/api/merchants/${merchantId}`, undefined, auth);
     expect(me.status).toBe(200);
-    expect(await json(me)).toMatchObject({ merchantId, webhookUrl: WEBHOOK_URL, plan: 'free', usage: { limit: 2 } });
+    expect(await json(me)).toMatchObject({ merchantId, webhookUrl: WEBHOOK_URL, plan: 'free', usage: { limit: 2, volume: null } });
+    const { upgrade } = await json(await call('GET', `/api/merchants/${merchantId}`, undefined, auth));
+    expect(upgrade).toMatchObject({
+      priceUsd: '12.00',
+      orderRef: `PRO-${merchantId}`,
+      business: { priceUsd: '99.00', orderRef: `BUSINESS-${merchantId}` },
+    });
+    expect(upgrade.business.url).toContain(`merchant=${merchantId}&plan=business`);
 
     const patched = await call('PATCH', `/api/merchants/${merchantId}`, { walletAddress: BUYER_ADDRESS }, auth);
     expect(patched.status).toBe(200);

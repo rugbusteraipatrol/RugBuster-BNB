@@ -3,7 +3,7 @@
  * Plugin Name:       StableCart for WooCommerce
  * Plugin URI:        https://www.stablecart.org/#woocommerce
  * Description:       Accept USDC on Base straight into your own wallet. Paste a wallet address, click Connect, done. No account, no API keys, no custody.
- * Version:           0.2.3
+ * Version:           0.3.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'STABLECART_WC_VERSION', '0.2.3' );
+define( 'STABLECART_WC_VERSION', '0.3.0' );
 define( 'STABLECART_WC_FILE', __FILE__ );
 define( 'STABLECART_WC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'STABLECART_WC_URL', plugin_dir_url( __FILE__ ) );
@@ -51,9 +51,11 @@ add_action(
 		require_once STABLECART_WC_DIR . 'includes/class-stablecart-api.php';
 		require_once STABLECART_WC_DIR . 'includes/class-stablecart-rates.php';
 		require_once STABLECART_WC_DIR . 'includes/class-stablecart-webhook.php';
+		require_once STABLECART_WC_DIR . 'includes/class-stablecart-plan.php';
 		require_once STABLECART_WC_DIR . 'includes/class-stablecart-gateway.php';
 
 		StableCart_Webhook::init();
+		StableCart_Plan::init();
 
 		add_filter(
 			'woocommerce_payment_gateways',

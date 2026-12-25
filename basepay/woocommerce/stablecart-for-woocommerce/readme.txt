@@ -4,7 +4,7 @@ Tags: crypto, usdc, stablecoin, payment gateway, base
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.3
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ StableCart lets a WooCommerce shop take **USDC** (a dollar stablecoin) on the **
 
 **Prices in any currency.** Your shop can be priced in EUR, GBP, RSD or anything else. The plugin converts the order total to US dollars at a daily market rate (or a rate you pin yourself) and the buyer pays that in USDC.
 
-**Plans.** The free plan covers 20 paid orders per calendar month. Pro is $12 for 30 days, unlimited, paid in USDC from the gateway settings with one click; it switches on by itself. There is no subscription to cancel. The gateway settings show how many orders you have used.
+**Plans.** The free plan covers up to 20 paid orders and $1,000 in sales per calendar month. Pro is $12 for 30 days: unlimited orders, up to $25,000 in sales a month. Business is $99 for 30 days with no limit. Both are paid in USDC from the gateway settings with one click and switch on by themselves. A payment is never refused for being large: a shop that goes over its sales limit is told so and has 7 days to upgrade. There is no subscription to cancel. The gateway settings show how many orders you have used.
 
 = How it stays safe =
 
@@ -95,7 +95,7 @@ Any wallet that holds USDC on the Base network and can scan a QR code or connect
 
 = What does it cost? =
 
-Nothing per sale. The buyer pays the Base network fee, usually well under a cent. The free plan includes 20 paid orders a month; Pro removes the limit for $12 per 30 days, paid in USDC from the settings page.
+Nothing per sale. The buyer pays the Base network fee, usually well under a cent. The free plan covers up to 20 paid orders and $1,000 in sales per calendar month. Pro is $12 for 30 days: unlimited orders, up to $25,000 in sales a month. Business is $99 for 30 days with no limit. No plan takes a percentage.
 
 = Can I refund? =
 
@@ -110,6 +110,9 @@ If too little arrives the order goes on hold with a note of the amount received.
 Yes, both the classic shortcode checkout and the block-based checkout are supported. High-Performance Order Storage is supported as well.
 
 == Changelog ==
+
+= 0.3.0 =
+* New Business plan, and monthly sales limits on Free and Pro. The settings page shows sales this month, and WooCommerce screens warn before a limit is reached.
 
 = 0.2.3 =
 * Corrected the ExchangeRate-API privacy policy link.

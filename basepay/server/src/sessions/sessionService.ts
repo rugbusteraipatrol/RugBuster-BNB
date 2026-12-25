@@ -5,6 +5,7 @@ import type { Config } from '../config.js';
 import { USDC_DECIMALS } from '../config.js';
 import { getMerchant } from '../db/merchants.js';
 import { effectivePlan, monthStart } from '../merchants/plans.js';
+import { getVolumeStatus } from '../merchants/volume.js';
 import { listActivePaymentsForSession } from '../db/payments.js';
 import { isUniqueViolation } from '../db/pool.js';
 import {
@@ -192,14 +193,24 @@ export class SessionService {
   }
 
   /**
-   * Free-plan cap: once a merchant has taken its monthly quota of sales, new
+   * Plan caps: once a merchant has taken its monthly quota of orders (free
+   * plan), or its grace period over the monthly volume has run out, new
    * checkouts are refused with a code the widget turns into a message for the
    * buyer. Sessions already open are untouched, so a buyer mid-payment is never
    * cut off.
    */
   private async assertWithinPlan(merchant: Merchant): Promise<void> {
+    if (merchant.id === this.config.billing.merchantId) return;
+    const plan = effectivePlan(merchant);
+    const volume = await getVolumeStatus(this.pool, this.config, merchant);
+    if (volume?.state === 'blocked') {
+      throw new AppError('PLAN_LIMIT_REACHED', 402, 'This store has reached the monthly sales volume of its plan.', {
+        plan,
+        monthlyVolumeUsd: (volume.capCents / 100n).toString(),
+      });
+    }
     const cap = this.config.merchants.freePlanMonthlyOrders;
-    if (cap === 0 || effectivePlan(merchant) === 'pro' || merchant.id === this.config.billing.merchantId) return;
+    if (cap === 0 || plan !== 'free') return;
     const used = await countBillableSessions(this.pool, merchant.id, monthStart());
     if (used >= cap) {
       throw new AppError('PLAN_LIMIT_REACHED', 402, 'This store has reached its monthly limit of payments on the free plan.', {

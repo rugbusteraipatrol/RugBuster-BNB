@@ -12,4 +12,5 @@ foreach ( array( 'stablecart_merchant_id', 'stablecart_merchant_key', 'stablecar
 	delete_option( $stablecart_option );
 }
 delete_transient( 'stablecart_merchant_view' );
+delete_transient( 'stablecart_volume_notice' );
 delete_transient( 'stablecart_usd_rates' );
