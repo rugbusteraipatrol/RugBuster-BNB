@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Shopify &amp; Webflow Store Tech Stack, Theme &amp; App Detector — Fantom Studio</title>
+    <meta name="description" content="Free live store inspector: detect Shopify themes, installed apps (Klaviyo, Recharge, Yotpo, Judge.me, Storesynk, Shopyflow), ad pixels, estimated monthly app spend, and public product catalog pricing." />
+    <link rel="canonical" href="https://www.stablecart.org/store-inspector/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.stablecart.org/store-inspector/" />
+    <meta property="og:title" content="Free Shopify &amp; Webflow Store Theme &amp; App Stack Detector" />
+    <meta property="og:description" content="Inspect any Shopify, Webflow, or WooCommerce store in 3 seconds: theme name, 40+ apps &amp; ad pixels, estimated app spend, and public catalog prices (zero signup)." />
+    <meta property="og:image" content="https://www.stablecart.org/og.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Shopify & Webflow Store Tech Stack & App Detector",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "url": "https://www.stablecart.org/store-inspector/",
+            "publisher": { "@type": "Organization", "name": "Fantom Studio", "url": "https://www.stablecart.org/tools/" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does the Shopify & Webflow Store Inspector detect apps and themes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It fetches the public storefront HTML and checks known script footprints, Shopify.theme metadata, ad pixel tags, and public /products.json catalog data without requiring any login or store credentials."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can it detect headless Webflow + Shopify stores like Shopyflow or Storesynk?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. It identifies Webflow + Shopify headless setups, sync scripts such as Shopyflow, Storesynk, Smootify, and ShopFlow Sync, plus ad pixels and analytics tags."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff; --bg-alt: #f5f5f7; --ink: #1d1d1f; --ink-2: #6e6e73;
+        --line: #d2d2d7; --accent: #4f6ef7; --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+        --grad: linear-gradient(135deg, #6d5dfc 0%, #3b82f6 55%, #22d3ee 100%);
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+        --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+
+      header.nav { position: sticky; top: 0; z-index: 20; background: rgba(250,250,252,.86); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(210,210,215,.55); }
+      header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; }
+      .wordmark { font-weight: 700; letter-spacing: -0.045em; color: var(--ink); font-size: 19px; text-decoration: none; }
+      .wordmark i { display: inline-block; width: .2em; height: .2em; border-radius: 50%; background: var(--grad); margin-left: .045em; vertical-align: baseline; }
+      nav.links { display: flex; gap: 18px; align-items: center; }
+      nav.links a { color: var(--ink); font-size: 13px; opacity: .82; white-space: nowrap; }
+      nav.links a.current { opacity: 1; font-weight: 600; color: var(--accent); }
+      .nav-cta { padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+      .nav-cta:hover { text-decoration: none; opacity: .88; }
+      @media (max-width: 760px) {
+        header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 0; row-gap: 0; }
+        header.nav nav.links { display: flex; order: 3; flex: 1 0 100%; gap: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; white-space: nowrap; padding: 9px 0 10px; margin-top: 8px; border-top: 1px solid rgba(210,210,215,.55); font-size: 13px; }
+        header.nav nav.links::-webkit-scrollbar { display: none; }
+      }
+
+      .hero { padding: 52px 0 26px; text-align: center; }
+      .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+      h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.035em; margin: 0 auto 14px; max-width: 21ch; }
+      .lede { font-size: 17.5px; color: var(--ink-2); max-width: 58ch; margin: 0 auto 24px; }
+
+      .scan-box { max-width: 720px; margin: 0 auto; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 20px; padding: 14px; }
+      .scan-form { display: flex; gap: 10px; flex-wrap: wrap; }
+      .scan-form input { flex: 1 1 260px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); font: 16px inherit; background: #fff; color: var(--ink); }
+      .scan-form input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font: 600 14.5px inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+      .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .btn-primary:hover { opacity: .92; text-decoration: none; }
+      .btn-sm { padding: 8px 14px; font-size: 13px; }
+      .examples { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; font-size: 13px; color: var(--ink-2); align-items: center; }
+      .chip { padding: 5px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 12.5px; cursor: pointer; color: var(--ink); }
+      .chip:hover { border-color: var(--accent); color: var(--accent); }
+      .status-bar { max-width: 720px; margin: 14px auto 0; text-align: center; font-size: 14.5px; color: var(--ink-2); }
+      .status-bar.error { color: var(--bad); font-weight: 600; }
+
+      .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 20px; }
+      @media (max-width: 760px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } }
+      .kpi { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 18px; padding: 16px; min-width: 0; }
+      .kpi small { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
+      .kpi strong { font-size: 19px; letter-spacing: -0.02em; word-break: break-word; }
+
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+      @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; min-width: 0; }
+      .card h2 { font-size: 19px; margin: 0 0 12px; letter-spacing: -0.02em; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      th, td { padding: 8px 6px; border-bottom: 1px solid #ececf0; text-align: left; }
+      .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #eef2ff; color: #3730a3; }
+      .pill-ok { background: #dcfce7; color: #166534; }
+
+      .rec-list { display: grid; gap: 12px; margin: 20px 0 36px; }
+      .rec-banner { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+      .rec-banner h3 { margin: 0 0 4px; font-size: 18px; }
+      .rec-banner p { margin: 0; color: var(--ink-2); font-size: 14px; max-width: 58ch; }
+
+      .faq { margin: 28px 0 56px; }
+      .faq h2 { font-size: 22px; margin-bottom: 14px; }
+      .faq-item { border-bottom: 1px solid #ececf0; padding: 14px 0; }
+      .faq-item h3 { margin: 0 0 6px; font-size: 16px; }
+      .faq-item p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+
+      footer.site { border-top: 1px solid var(--line); padding: 26px 0 42px; font-size: 12.5px; color: var(--ink-2); }
+      footer.site a { color: var(--ink-2); }
+      footer.site .wrap { display: flex; flex-direction: column; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a class="wordmark" href="/">stablecart<i></i></a>
+        <nav class="links" aria-label="Main">
+          <a href="/tools/">All Tools</a>
+          <a href="/store-inspector/" class="current">Store Inspector</a>
+          <a href="/eu-vat-calculator/">EU VAT &amp; VIES</a>
+          <a href="/ai-audit/">AI Audit</a>
+          <a href="/shopify-webflow-sync/">ShopFlow Sync</a>
+        </nav>
+        <a class="nav-cta" href="https://discord.gg/Fu7YccfRK" target="_blank" rel="noopener">Support Discord</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Free Live Tool · Zero Signup Required</p>
+        <h1>Shopify &amp; Webflow Store Tech Stack &amp; App Detector</h1>
+        <p class="lede">
+          Paste any ecommerce store URL to uncover its platform, Shopify theme, installed apps (Klaviyo, Recharge, Judge.me, Storesynk, Shopyflow &amp; 40+ more), ad pixels, estimated monthly app spend, and public catalog prices.
+        </p>
+        <div class="scan-box">
+          <form id="inspect-form" class="scan-form">
+            <input id="store-url" type="text" placeholder="Enter any store URL (e.g. gymshark.com or yourstore.com)" required />
+            <button type="submit" id="inspect-btn" class="btn btn-primary">Inspect Store</button>
+          </form>
+          <div class="examples">
+            <span>Try live:</span>
+            <button type="button" class="chip" data-example="https://wakeupwater-2.webflow.io/products/citrus-energy-blend-new">Webflow + Shopify store</button>
+            <button type="button" class="chip" data-example="https://www.allbirds.com/">allbirds.com</button>
+            <button type="button" class="chip" data-example="https://www.stablecart.org/">stablecart.org</button>
+          </div>
+        </div>
+        <div id="status-bar" class="status-bar"></div>
+      </section>
+
+      <section id="results" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <h2 id="res-title" style="margin:0 0 2px;font-size:22px"></h2>
+            <div id="res-url" style="font-size:13.5px;color:var(--ink-2);word-break:break-all"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a id="run-ai-audit-link" class="btn btn-sm" href="/ai-audit/">Run AI Search Audit &rarr;</a>
+            <button type="button" id="copy-link-btn" class="btn btn-sm">Copy Shareable Link</button>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="kpi"><small>Platform</small><strong id="kpi-platform">—</strong></div>
+          <div class="kpi"><small>Theme / Domain</small><strong id="kpi-theme">—</strong></div>
+          <div class="kpi"><small>Apps &amp; Pixels Found</small><strong id="kpi-apps">—</strong></div>
+          <div class="kpi"><small>Est. App Spend</small><strong id="kpi-spend">—</strong></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Detected Apps, Payments &amp; Ad Pixels</h2>
+            <table>
+              <thead><tr><th>Tool</th><th>Category</th><th>Est. Cost</th></tr></thead>
+              <tbody id="apps-body"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h2>Store Metadata &amp; Public Catalog Sample</h2>
+            <table>
+              <tbody id="meta-body"></tbody>
+            </table>
+            <div id="catalog-wrap" style="margin-top:14px"></div>
+          </div>
+        </div>
+
+        <div id="recs-wrap" class="rec-list"></div>
+      </section>
+
+      <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>How does the Shopify &amp; Webflow Store Inspector detect apps and themes?</h3>
+          <p>It fetches the public storefront HTML and checks known script footprints, Shopify.theme metadata, ad pixel tags, and public /products.json catalog data without requiring any login or store credentials.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can it detect headless Webflow + Shopify stores like Shopyflow or Storesynk?</h3>
+          <p>Yes. It identifies Webflow + Shopify headless setups, sync scripts such as Shopyflow, Storesynk, Smootify, and ShopFlow Sync, plus ad pixels and analytics tags.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <span><span class="wordmark" style="font-size:15px;margin-right:10px">stablecart<i></i></span>&copy; 2026 Fantom Studio · Belgrade, Serbia.</span>
+        <span>
+          <a href="/">StableCart for WooCommerce</a> ·
+          <a href="/tools/">All Tools</a> ·
+          <a href="/store-inspector/">Store Inspector</a> ·
+          <a href="/eu-vat-calculator/">EU VAT &amp; VIES</a> ·
+          <a href="/ai-audit/">AI Shopping Audit</a> ·
+          <a href="https://discord.gg/Fu7YccfRK" target="_blank" rel="noopener">Support Discord</a> ·
+          <a href="mailto:fedja@rugbuster.io">fedja@rugbuster.io</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const API_URL = 'https://shopflow-sync-web-production.up.railway.app/api/public/store-inspect';
+        const $ = (id) => document.getElementById(id);
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        function render(r) {
+          $('results').hidden = false;
+          $('res-title').textContent = r.title || r.hostname;
+          $('res-url').textContent = r.url;
+          $('run-ai-audit-link').href = '/ai-audit/?url=' + encodeURIComponent(r.url);
+          $('kpi-platform').textContent = (r.platforms || []).join(', ');
+          $('kpi-theme').textContent = r.shopify ? r.shopify.themeName : r.hostname;
+          $('kpi-apps').textContent = String(r.appsCount || 0);
+          $('kpi-spend').textContent = r.estimatedMonthlySpend > 0 ? `~$${r.estimatedMonthlySpend}/mo` : 'Free / Native';
+
+          $('apps-body').innerHTML = (r.apps && r.apps.length)
+            ? r.apps.map((a) => `<tr><td><strong>${esc(a.name)}</strong></td><td><span class="pill">${esc(a.category)}</span></td><td>${a.estMonthly > 0 ? `~$${a.estMonthly}/mo` : 'Free / Usage'}</td></tr>`).join('')
+            : '<tr><td colspan="3" style="color:var(--ink-2)">No common third-party storefront scripts detected on this URL.</td></tr>';
+
+          const metaRows = [
+            ['Platforms', (r.platforms || []).join(', ')],
+            ['Ad Pixels', (r.adPixels && r.adPixels.length) ? r.adPixels.join(', ') : 'None detected'],
+          ];
+          if (r.shopify) {
+            if (r.shopify.themeName) metaRows.push(['Shopify Theme', `${r.shopify.themeName}${r.shopify.themeId ? ' (#' + r.shopify.themeId + ')' : ''}`]);
+            if (r.shopify.myshopifyDomain) metaRows.push(['MyShopify Domain', r.shopify.myshopifyDomain]);
+            if (r.shopify.currency) metaRows.push(['Active Currency', r.shopify.currency]);
+          }
+          $('meta-body').innerHTML = metaRows.map(([k, v]) => `<tr><td><strong>${esc(k)}</strong></td><td>${esc(v)}</td></tr>`).join('');
+
+          if (r.catalog && r.catalog.items && r.catalog.items.length) {
+            const c = r.catalog;
+            const range = (c.minPrice !== null && c.maxPrice !== null) ? `${c.minPrice.toFixed(2)} – ${c.maxPrice.toFixed(2)}` : 'N/A';
+            $('catalog-wrap').innerHTML = `
+              <div style="font-size:13px;font-weight:600;margin-bottom:8px">Public Catalog Sample (Price range: ${esc(range)})</div>
+              <table>
+                <thead><tr><th>Product</th><th>Price</th><th>Status</th></tr></thead>
+                <tbody>${c.items.map((it) => `<tr><td>${esc(it.title)}</td><td>${it.price !== null ? it.price.toFixed(2) : '—'}</td><td><span class="pill ${it.available ? 'pill-ok' : ''}">${it.available ? 'In stock' : 'Sold out'}</span></td></tr>`).join('')}</tbody>
+              </table>`;
+          } else {
+            $('catalog-wrap').innerHTML = '<div style="font-size:13px;color:var(--ink-2)">Public <code>/products.json</code> catalog endpoint not exposed on this domain.</div>';
+          }
+
+          $('recs-wrap').innerHTML = (r.recommendations || []).map((rec) => `
+            <div class="rec-banner">
+              <div><h3>${esc(rec.title)}</h3><p>${esc(rec.summary)}</p></div>
+              <a class="btn btn-primary btn-sm" href="${esc(rec.url)}">Open Tool &rarr;</a>
+            </div>`).join('');
+
+          $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        async function runInspect(url) {
+          const clean = String(url || '').trim();
+          if (!clean) return;
+          $('store-url').value = clean;
+          const btn = $('inspect-btn');
+          const status = $('status-bar');
+          btn.disabled = true;
+          btn.textContent = 'Inspecting…';
+          status.className = 'status-bar';
+          status.textContent = 'Analyzing storefront platform, theme metadata, installed apps, pixels & public catalog…';
+          try {
+            const resp = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url: clean }),
+            });
+            const data = await resp.json().catch(() => null);
+            if (!resp.ok || !data) throw new Error((data && data.error) || 'Inspection failed (' + resp.status + ')');
+            status.textContent = '';
+            render(data);
+            const nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('url', data.url);
+            history.replaceState({}, '', nextUrl.toString());
+          } catch (err) {
+            status.className = 'status-bar error';
+            status.textContent = err.message || 'Could not inspect that store URL.';
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Inspect Store';
+          }
+        }
+
+        $('inspect-form').addEventListener('submit', (e) => { e.preventDefault(); runInspect($('store-url').value); });
+        document.querySelectorAll('.chip[data-example]').forEach((c) => c.addEventListener('click', () => runInspect(c.getAttribute('data-example'))));
+        $('copy-link-btn').addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(window.location.href); $('copy-link-btn').textContent = 'Link Copied!'; setTimeout(() => { $('copy-link-btn').textContent = 'Copy Shareable Link'; }, 1800); } catch {}
+        });
+
+        const initial = new URLSearchParams(window.location.search).get('url');
+        if (initial) runInspect(initial);
+      })();
+    </script>
+  </body>
+</html>

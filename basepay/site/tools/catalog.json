@@ -1,0 +1,296 @@
+{
+  "studio": {
+    "name": "Fantom Studio",
+    "brand": "StableCart",
+    "email": "fedja@rugbuster.io",
+    "apifyProfileUrl": "https://apify.com/fantom_studio",
+    "apifyReferralCode": "",
+    "n8nRepoUrl": "https://github.com/rugbusteraipatrol/fantom-apify-n8n-workflows"
+  },
+  "products": [
+    {
+      "id": "chatgpt-shopping-feed-validator",
+      "title": "Free ChatGPT Shopping Product Feed Validator & Converter",
+      "platform": "n8n",
+      "category": "AI & SEO",
+      "status": "Free Live Tool",
+      "pricing": "Free · 100% Local Browser Tool (Zero Upload)",
+      "summary": "Validate Shopify, WooCommerce, and Google Merchant feeds (CSV, TSV, JSONL, XML) against OpenAI ChatGPT Shopping rules locally in your browser — verifies GS1 GTIN check digits, ISO currencies, and exports clean products.jsonl in 1 click.",
+      "outputs": [
+        "100% Local Privacy",
+        "Google XML → JSONL",
+        "GS1 GTIN Check-Digit",
+        "Silent Failure Detector",
+        "Error Report CSV"
+      ],
+      "url": "https://www.stablecart.org/chatgpt-feed-validator/",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "eu-einvoice-xrechnung-zugferd-viewer",
+      "title": "Free XRechnung, ZUGFeRD & Factur-X E-Invoice Viewer",
+      "platform": "n8n",
+      "category": "EU B2B & Tax",
+      "status": "Free Live Tool",
+      "pricing": "Free · 100% Local Browser Tool (GDPR Private)",
+      "summary": "Open, print, and validate European B2B e-invoices (German XRechnung UBL/CII XML, Peppol BIS 3.0, and hybrid ZUGFeRD/Factur-X PDF/A-3) completely locally in your browser with EN 16931 compliance checks and accountant CSV export.",
+      "outputs": [
+        "UBL 2.1 & CII XML",
+        "ZUGFeRD / Factur-X PDF",
+        "EN 16931 Math & BT Check",
+        "1-Click VIES VAT Check",
+        "Print PDF & CSV Export"
+      ],
+      "url": "https://www.stablecart.org/e-invoice-viewer/",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "eu-vat-reverse-charge-vies-calculator",
+      "title": "Free EU VAT Reverse Charge Calculator & Live VIES Checker",
+      "platform": "n8n",
+      "category": "EU B2B & Tax",
+      "status": "Free Live Tool",
+      "pricing": "Free · Live VIES API + Printable Invoice (No Signup)",
+      "summary": "Calculate 2026 EU VAT across all 27 member states, verify any EU VAT ID live against the European Commission VIES registry, check 0% B2B Reverse Charge eligibility, and print a compliant EU invoice in seconds.",
+      "outputs": [
+        "All 27 EU 2026 VAT Rates",
+        "Live EU Commission VIES API",
+        "Auto Reverse Charge Clause",
+        "Printable PDF Invoice",
+        "Zero Signup"
+      ],
+      "url": "https://www.stablecart.org/eu-vat-calculator/",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "shopify-webflow-store-inspector",
+      "title": "Free Shopify & Webflow Store Tech Stack & App Detector",
+      "platform": "n8n",
+      "category": "E-commerce Audit",
+      "status": "Free Live Tool",
+      "pricing": "Free · Instant Store Scan (No Signup)",
+      "summary": "Inspect any Shopify, Webflow, or WooCommerce store in 3 seconds: detect themes, 40+ apps (Klaviyo, Recharge, Judge.me, Storesynk, Shopyflow), ad pixels, estimated monthly app spend, and public catalog prices.",
+      "outputs": [
+        "Shopify Theme Detector",
+        "40+ Apps & Ad Pixels",
+        "Est. Monthly App Spend",
+        "Webflow Headless Detection",
+        "Public Catalog Sample"
+      ],
+      "url": "https://www.stablecart.org/store-inspector/",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "ai-shopping-readiness-audit",
+      "title": "Free AI Search & ChatGPT Shopping Readiness Checker",
+      "platform": "n8n",
+      "category": "AI & SEO",
+      "status": "Free Live Tool",
+      "pricing": "Free · Instant Live Scan (No Signup)",
+      "summary": "Check in 5 seconds if any store blocks OAI-SearchBot, GPTBot, ClaudeBot, or PerplexityBot, inspect /llms.txt, /sitemap.xml, FAQPage copy sync & Product JSON-LD for ChatGPT Shopping, and auto-generate a starter /llms.txt.",
+      "outputs": [
+        "0-100 AI Readiness Score",
+        "AI Bot robots.txt Check",
+        "FAQPage Copy Sync Check",
+        "Product JSON-LD Audit",
+        "Auto /llms.txt Generator"
+      ],
+      "url": "https://www.stablecart.org/ai-audit/",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "ffurduj-order-blacklist-for-woocommerce",
+      "title": "Order Blacklist & Allowlist for WooCommerce",
+      "platform": "wordpress",
+      "category": "WooCommerce",
+      "status": "Live on WordPress.org",
+      "pricing": "Free · $9/mo or $49/yr Pro (14-day trial)",
+      "summary": "Fail-safe WooCommerce order blacklist & allowlist for email, domain, phone, and IPv4/IPv6. Starts in log-only mode with 1-click Emergency Pause, HPOS & Block Checkout support, and Pro CIDR/regex/country rules.",
+      "outputs": [
+        "Log-Only Safe Mode",
+        "Allowlist Override",
+        "HPOS & Block Checkout",
+        "CIDR & Regex (Pro)",
+        "Masked Activity Log"
+      ],
+      "url": "https://wordpress.org/plugins/ffurduj-order-blacklist-for-woocommerce/",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "ffurduj-catalog-controls-by-role-for-woocommerce",
+      "title": "Catalog Controls by Role for WooCommerce",
+      "platform": "wordpress",
+      "category": "WooCommerce",
+      "status": "Live on WordPress.org",
+      "pricing": "Free · Pro (14-day trial, no card)",
+      "summary": "Hide WooCommerce products, categories, prices, and payment/shipping methods by user role or guest status. Fast indexed SQL table, zero admin nag banners, built-in Rule Tester, HPOS & Store API ready.",
+      "outputs": [
+        "Role & Guest Visibility",
+        "Hide Prices (Pro)",
+        "Category Rules (Pro)",
+        "Rule Tester",
+        "Zero Nag Banners"
+      ],
+      "url": "https://wordpress.org/plugins/ffurduj-catalog-controls-by-role-for-woocommerce/",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "shopflow-webflow-shopify-sync",
+      "title": "ShopFlow Sync: Shopify to Webflow CMS",
+      "platform": "shopify",
+      "category": "Shopify & Webflow",
+      "status": "Live · In Webflow Review",
+      "pricing": "Free staging (25 items) · $19/mo · $49/mo Agency (5 sites)",
+      "summary": "Real-time Shopify to Webflow CMS v2 sync with a Smart Image CDN pipeline (<4 MB resize, dedup & Direct Shopify CDN mode), native Meta Description & Google Tag fields, Subscribe & Save Selling Plans, and a zero-CSS headless cart with drop-in sf-* compatibility.",
+      "outputs": [
+        "Smart Image CDN",
+        "Meta Description & Google Tag",
+        "Zero-CSS Cart",
+        "Subscribe & Save",
+        "Drop-in sf-* Migration"
+      ],
+      "url": "https://www.stablecart.org/shopify-webflow-sync/",
+      "createdAt": "2026-12-22"
+    },
+    {
+      "id": "meta-ads-library-scraper",
+      "title": "Meta & Facebook Ads Library Scraper",
+      "platform": "apify",
+      "category": "Ad Intelligence",
+      "status": "Live & Listed",
+      "pricing": "$0.50 / 1K ads · $0 on empty",
+      "summary": "Extract active Facebook & Instagram ads from Meta Ad Library with creatives, carousel cards, video/image URLs, start dates, and EU DSA reach — optimized with CDN proxy bypass.",
+      "outputs": [
+        "adArchiveId",
+        "pageName",
+        "bodyText",
+        "images & videos",
+        "euTotalReach"
+      ],
+      "url": "https://apify.com/fantom_studio/meta-ads-library-scraper",
+      "createdAt": "2026-12-21"
+    },
+    {
+      "id": "linkedin-ad-library-scraper",
+      "title": "LinkedIn Ad Library Scraper",
+      "platform": "apify",
+      "category": "Ad Intelligence",
+      "status": "Live & Listed",
+      "pricing": "$0.50 / 1K ads · $0.50 / 1K EU details",
+      "summary": "Pure HTTP + Cheerio LinkedIn Ad Library scraper (256 MB RAM, no browser) capturing B2B ad copy, paid-by entity, destination URLs, EU impression ranges, and country splits.",
+      "outputs": [
+        "adId",
+        "advertiser",
+        "paidBy",
+        "euImpressions",
+        "countryBreakdown"
+      ],
+      "url": "https://apify.com/fantom_studio/linkedin-ad-library-scraper",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "id": "google-ads-transparency-scraper",
+      "title": "Google Ads Transparency Scraper",
+      "platform": "apify",
+      "category": "Ad Intelligence",
+      "status": "Live & Listed",
+      "pricing": "$1.00 / 1K ads · $2.00 / 1K EU details",
+      "summary": "Monitor competitor Google Search, Display, and YouTube ads by domain or advertiser ID with creative previews, ad formats, active date windows, and EU DSA targeting signals.",
+      "outputs": [
+        "advertiserId",
+        "creativeId",
+        "previewUrl",
+        "format",
+        "euImpressions"
+      ],
+      "url": "https://apify.com/fantom_studio/google-ads-transparency-scraper",
+      "createdAt": "2026-12-19"
+    },
+    {
+      "id": "shopify-app-store-scraper",
+      "title": "Shopify App Store Scraper",
+      "platform": "apify",
+      "category": "E-commerce",
+      "status": "Live & Listed",
+      "pricing": "$0.75 / 1K apps · $0.50 / 1K reviews",
+      "summary": "Fast pure-HTTP extractor (256 MB RAM, no browser) for Shopify App Store search, categories, normalized USD pricing plans, Built for Shopify badges, rating histograms, and merchant reviews.",
+      "outputs": [
+        "pricingPlans",
+        "priceMonthlyUsd",
+        "builtForShopify",
+        "ratingDistribution",
+        "merchantReviews"
+      ],
+      "url": "https://apify.com/fantom_studio/shopify-app-store-scraper",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "id": "n8n-workflow-templates",
+      "title": "Free n8n Workflow Templates (3 JSONs)",
+      "platform": "n8n",
+      "category": "Automation",
+      "status": "Free Open Source",
+      "pricing": "Free (MIT · Ready to import)",
+      "summary": "Three ready-to-import n8n workflows: weekly Meta Ads monitor, parallel LinkedIn + Google Ads competitor audit, and Shopify App Store niche opportunity finder.",
+      "outputs": [
+        "Meta Ads Weekly",
+        "LinkedIn + Google Spy",
+        "Shopify Niche Finder",
+        "Google Sheets Ready"
+      ],
+      "url": "https://github.com/rugbusteraipatrol/fantom-apify-n8n-workflows",
+      "createdAt": "2026-12-21"
+    },
+    {
+      "id": "eurob2b-vat-moq",
+      "title": "EuroB2B: VAT Toggle & MOQ",
+      "platform": "shopify",
+      "category": "Shopify B2B",
+      "status": "Ready for Shopify Review",
+      "pricing": "Free tier · $19/mo Pro (14-day trial)",
+      "summary": "Native Shopify Online Store 2.0 dual incl./excl. VAT price display, live EU VIES VAT ID verification with automatic cross-border reverse charge exemption, CSV audit log, and checkout MOQ validation via Shopify Functions.",
+      "outputs": [
+        "Dual VAT Price Block",
+        "Live EU VIES API",
+        "Auto Reverse Charge",
+        "Checkout MOQ Function"
+      ],
+      "url": "https://youtu.be/Oa1SSKkdSd0",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "id": "euroinvoice-eu-vat-pdf",
+      "title": "EuroInvoice: EU VAT & B2B PDF Invoices",
+      "platform": "shopify",
+      "category": "Shopify B2B",
+      "status": "Live Beta",
+      "pricing": "Free (15/mo) · $19/mo Pro (14-day trial)",
+      "summary": "Sequential EU VAT-compliant A4 Unicode PDF invoices for Shopify B2B & B2C stores with automatic cross-border Reverse Charge clause, live VIES checks, accountant CSV register export, and zero-PII database architecture.",
+      "outputs": [
+        "A4 Unicode PDF",
+        "Sequential EU Numbers",
+        "Auto Reverse Charge",
+        "Accountant CSV"
+      ],
+      "url": "https://euroinvoice-web-production.up.railway.app/privacy",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "id": "shopify-search-watch",
+      "title": "Shopify Search Watch",
+      "platform": "shopify",
+      "category": "Shopify E-commerce",
+      "status": "In Shopify Review",
+      "pricing": "$19/mo",
+      "summary": "Automated daily storefront search monitor for Shopify merchants — catches broken search queries, zero-result keywords, and missing top products before you lose sales.",
+      "outputs": [
+        "Daily Search Checks",
+        "Zero-Result Alerts",
+        "Catalog Drift Detection",
+        "Merchant Reports"
+      ],
+      "url": "mailto:fedja@rugbuster.io?subject=Shopify%20Search%20Watch%20Early%20Access",
+      "createdAt": "2026-12-18"
+    }
+  ]
+}

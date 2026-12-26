@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apps &amp; Scrapers — Production Apify Actors, Shopify B2B Apps &amp; n8n Templates — StableCart</title>
+    <meta name="description" content="Pay-per-event Apify web scrapers (Meta Ads, LinkedIn Ads, Google Ads Transparency, Shopify App Store), native Shopify B2B apps (EuroB2B, EuroInvoice, Search Watch), and free n8n templates by Fantom Studio." />
+    <link rel="canonical" href="https://www.stablecart.org/tools/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.stablecart.org/tools/" />
+    <meta property="og:title" content="Apps &amp; Scrapers — Production Data Pipelines &amp; Shopify B2B Apps" />
+    <meta property="og:description" content="Pay-per-event Apify Actors ($0 on empty runs), native Shopify EU B2B apps, and free ready-to-import n8n workflows by Fantom Studio." />
+    <meta property="og:image" content="https://www.stablecart.org/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --bg-alt: #f5f5f7;
+        --ink: #1d1d1f;
+        --ink-2: #6e6e73;
+        --line: #d2d2d7;
+        --card: #ffffff;
+        --accent: #4f6ef7;
+        --grad: linear-gradient(135deg, #6d5dfc 0%, #3b82f6 55%, #22d3ee 100%);
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 17px/1.47 var(--sans);
+        letter-spacing: -0.012em;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+      /* Sticky Apple-clean navigation identical to stablecart.org */
+      header.nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(250, 250, 252, .82);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid rgba(210, 210, 215, .55);
+      }
+      header.nav .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 52px;
+      }
+      .wordmark { font-weight: 700; letter-spacing: -0.045em; color: var(--ink); text-decoration: none; }
+      .wordmark:hover { text-decoration: none; }
+      .wordmark i {
+        display: inline-block;
+        width: .2em;
+        height: .2em;
+        border-radius: 50%;
+        background: var(--grad);
+        margin-left: .045em;
+        vertical-align: baseline;
+      }
+      .brand { font-size: 19px; }
+      nav.links { display: flex; align-items: center; gap: 22px; }
+      nav.links a { color: var(--ink); font-size: 13px; opacity: .82; }
+      nav.links a.current { opacity: 1; font-weight: 600; color: var(--accent); }
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 12.5px;
+        font-weight: 500;
+      }
+      .nav-cta:hover { text-decoration: none; opacity: .88; }
+      @media (max-width: 680px) {
+        nav.links a.hide-sm { display: none; }
+      }
+
+      /* Hero */
+      .hero { padding: 68px 0 36px; }
+      .eyebrow {
+        display: inline-block;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-size: clamp(36px, 5.4vw, 58px);
+        line-height: 1.06;
+        letter-spacing: -0.036em;
+        font-weight: 700;
+        margin: 0 0 16px;
+        max-width: 18ch;
+      }
+      .lede {
+        font-size: 19.5px;
+        line-height: 1.48;
+        color: var(--ink-2);
+        max-width: 56ch;
+        margin: 0 0 26px;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 600;
+        transition: opacity .15s ease, transform .15s ease;
+      }
+      .btn:hover { text-decoration: none; opacity: .9; }
+      .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 14px 32px -16px rgba(79, 110, 247, .65); }
+      .btn-secondary { background: var(--bg-alt); color: var(--ink); border: 1px solid var(--line); }
+
+      /* Stats strip */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+      .stat {
+        background: var(--bg-alt);
+        border: 1px solid rgba(210, 210, 215, .65);
+        border-radius: 20px;
+        padding: 18px 20px;
+      }
+      .stat strong { display: block; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+      .stat span { font-size: 13.5px; color: var(--ink-2); }
+
+      /* Catalog controls */
+      .catalog { padding: 24px 0 64px; }
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 190px;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      @media (max-width: 620px) { .controls { grid-template-columns: 1fr; } }
+      .controls input, .controls select {
+        width: 100%;
+        font: 15.5px var(--sans);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 15px;
+        background: #fff;
+        color: var(--ink);
+      }
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+      .pill {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink-2);
+        font: 13.5px/1 var(--sans);
+        font-weight: 500;
+        padding: 9px 15px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all .15s ease;
+      }
+      .pill:hover { border-color: var(--ink); color: var(--ink); }
+      .pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+      /* Product cards */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      @media (max-width: 940px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 22px;
+        transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(79, 110, 247, .55);
+        box-shadow: 0 24px 56px -36px rgba(29, 29, 31, .35);
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+      .badge-apify { background: rgba(79, 110, 247, .1); color: #3652d9; }
+      .badge-shopify { background: rgba(16, 185, 129, .12); color: #047857; }
+      .badge-n8n { background: rgba(245, 158, 11, .14); color: #b45309; }
+      .status { font-size: 12px; color: var(--ink-2); font-weight: 500; }
+      .card h3 {
+        font-size: 19px;
+        line-height: 1.24;
+        letter-spacing: -0.022em;
+        margin: 0 0 6px;
+        color: var(--ink);
+      }
+      .price {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--accent);
+        margin: 0 0 10px;
+      }
+      .summary {
+        font-size: 14.5px;
+        line-height: 1.5;
+        color: var(--ink-2);
+        margin: 0 0 16px;
+        flex-grow: 1;
+      }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+      .tag {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--ink-2);
+        background: var(--bg-alt);
+        border-radius: 8px;
+        padding: 4px 8px;
+      }
+      .card-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 14px;
+        border-top: 1px solid rgba(210, 210, 215, .6);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .empty {
+        text-align: center;
+        padding: 36px 20px;
+        color: var(--ink-2);
+        background: var(--bg-alt);
+        border-radius: 20px;
+      }
+
+      /* Custom build CTA */
+      .cta-panel {
+        background: var(--bg-alt);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-bottom: 64px;
+      }
+      .cta-panel h2 { font-size: 26px; letter-spacing: -0.028em; margin: 0 0 8px; }
+      .cta-panel p { margin: 0; color: var(--ink-2); max-width: 58ch; font-size: 15.5px; }
+
+      /* Footer matching stablecart.org */
+      footer.site {
+        border-top: 1px solid var(--line);
+        padding: 26px 0 42px;
+        font-size: 12.5px;
+        color: var(--ink-2);
+      }
+      footer.site .wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      footer.site a { color: var(--ink-2); }
+      footer.site a:hover { color: var(--ink); }
+      .affiliate-note { font-size: 12px; color: var(--ink-2); }
+      @media (max-width: 760px) {
+        header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 0; row-gap: 0; }
+        header.nav nav.links {
+          display: flex; order: 3; flex: 1 0 100%; gap: 18px;
+          overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+          white-space: nowrap; padding: 9px 0 10px; margin-top: 8px;
+          border-top: 1px solid rgba(210, 210, 215, .55); font-size: 13px;
+        }
+        header.nav nav.links::-webkit-scrollbar { display: none; }
+        header.nav nav.links a.hide-sm { display: inline-block; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand wordmark" href="/" aria-label="StableCart home">stablecart<i></i></a>
+        <nav class="links" aria-label="Main">
+          <a href="/">WooCommerce plugin</a>
+          <a href="/links/" class="hide-sm">Payment links</a>
+          <a href="/tools/" class="current">Apps &amp; Tools</a>
+          <a href="/ai-audit/">AI Shopping Audit</a>
+          <a href="https://github.com/rugbusteraipatrol/fantom-apify-n8n-workflows" target="_blank" rel="noopener" class="hide-sm">Free n8n</a>
+        </nav>
+        <a class="nav-cta" href="mailto:fedja@rugbuster.io?subject=Custom%20Scraper%20or%20Shopify%20App%20Quote">Commission a build</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:14px"><img src="/tools/fantom-studio-logo.png" alt="Fantom Studio" width="44" height="44" style="border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:contain" /><p class="eyebrow" style="margin:0">Fantom Studio · Commerce &amp; Data Tools</p></div>
+          <h1>Production scrapers &amp; Shopify apps — built for reliability.</h1>
+          <p class="lede">
+            Pay-per-event Apify Actors ($0 charged on empty runs), native Shopify EU B2B apps, and free ready-to-import n8n workflows built by <strong>Fantom Studio</strong>.
+          </p>
+          <div class="actions">
+            <a id="hero-apify" class="btn btn-primary" href="https://apify.com/fantom_studio" target="_blank" rel="noopener">Browse on Apify Store</a>
+            <a class="btn btn-secondary" href="https://github.com/rugbusteraipatrol/fantom-apify-n8n-workflows" target="_blank" rel="noopener">Download free n8n templates</a>
+            <a class="btn btn-secondary" href="https://discord.gg/Fu7YccfRK" target="_blank" rel="noopener">Join Support Discord</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong id="stat-total">—</strong><span>Tools &amp; Apps</span></div>
+            <div class="stat"><strong id="stat-apify">—</strong><span>Listed on Apify</span></div>
+            <div class="stat"><strong id="stat-shopify">—</strong><span>Shopify Apps</span></div>
+            <div class="stat"><strong id="stat-n8n">—</strong><span>Free n8n Workflows</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog">
+        <div class="wrap">
+          <div class="controls">
+            <input id="search" type="search" placeholder="Search scrapers, fields, platforms (e.g. Meta, LinkedIn, VIES, PDF)…" aria-label="Search catalog" />
+            <select id="sort" aria-label="Sort products">
+              <option value="newest">Newest first</option>
+              <option value="az">A &rarr; Z</option>
+              <option value="platform">By platform</option>
+            </select>
+          </div>
+          <div class="filters" id="filters"></div>
+          <div class="grid" id="grid"></div>
+          <p class="empty" id="empty" hidden>No tools match your search. <a href="mailto:fedja@rugbuster.io?subject=Custom%20Build%20Request">Commission a custom build</a>.</p>
+        </div>
+      </section>
+
+      <section style="padding: 0;">
+        <div class="wrap">
+          <div class="cta-panel">
+            <div>
+              <h2>Need a private scraper or custom Shopify app?</h2>
+              <p>We build fast, low-memory Apify Actors (ad libraries, European B2B registries, e-commerce catalogs) and native Shopify Online Store 2.0 / Functions apps. Send your target URL and required fields for a fixed quote.</p>
+            </div>
+            <a class="btn btn-primary" href="mailto:fedja@rugbuster.io?subject=Custom%20Build%20Request">Email fedja@rugbuster.io</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <span><span class="wordmark" style="font-size:15px;margin-right:10px">stablecart<i></i></span>&copy; 2026 Fantom Studio · Belgrade, Serbia.</span>
+        <span>
+          <a href="/">StableCart for WooCommerce</a> ·
+          <a href="/links/">Payment links</a> ·
+          <a href="/tools/">Apps &amp; Tools</a> ·
+          <a href="/adspy-alternative/">AdSpy Alternative</a> ·
+          <a href="/shopify-eu-vat-b2b/">Shopify EU B2B</a> ·
+          <a href="https://apify.com/fantom_studio" target="_blank" rel="noopener">Apify Store</a> ·
+          <a href="https://github.com/rugbusteraipatrol/fantom-apify-n8n-workflows" target="_blank" rel="noopener">Free n8n Templates</a> ·
+          <a href="/privacy/">Privacy</a> ·
+          <a href="https://discord.gg/Fu7YccfRK" target="_blank" rel="noopener">Support Discord</a> ·
+          <a href="mailto:fedja@rugbuster.io">fedja@rugbuster.io</a>
+        </span>
+        <span id="affiliate-note" class="affiliate-note"></span>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free AI Search &amp; ChatGPT Shopping Readiness Checker — Fantom Studio</title>
+    <meta name="description" content="Free live audit tool: check if your store blocks OAI-SearchBot, GPTBot, ClaudeBot, or PerplexityBot, inspect /llms.txt &amp; Product JSON-LD for ChatGPT Shopping, and generate a starter /llms.txt in 5 seconds." />
+    <link rel="canonical" href="https://www.stablecart.org/ai-audit/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.stablecart.org/ai-audit/" />
+    <meta property="og:title" content="Free AI Search &amp; ChatGPT Shopping Readiness Checker" />
+    <meta property="og:description" content="Score any store 0–100 for ChatGPT Search, ChatGPT Shopping, Perplexity &amp; Claude visibility — plus auto-generate a ready-to-use /llms.txt." />
+    <meta property="og:image" content="https://www.stablecart.org/og.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff; --bg-alt: #f5f5f7; --ink: #1d1d1f; --ink-2: #6e6e73;
+        --line: #d2d2d7; --accent: #4f6ef7; --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+        --grad: linear-gradient(135deg, #6d5dfc 0%, #3b82f6 55%, #22d3ee 100%);
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+        --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+
+      header.nav { position: sticky; top: 0; z-index: 20; background: rgba(250,250,252,.86); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(210,210,215,.55); }
+      header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; }
+      .wordmark { font-weight: 700; letter-spacing: -0.045em; color: var(--ink); font-size: 19px; text-decoration: none; }
+      .wordmark i { display: inline-block; width: .2em; height: .2em; border-radius: 50%; background: var(--grad); margin-left: .045em; vertical-align: baseline; }
+      nav.links { display: flex; gap: 20px; align-items: center; }
+      nav.links a { color: var(--ink); font-size: 13px; opacity: .82; }
+      nav.links a.current { opacity: 1; font-weight: 600; color: var(--accent); }
+      .nav-cta { padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+      .nav-cta:hover { text-decoration: none; opacity: .88; }
+      @media (max-width: 760px) {
+        header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 0; row-gap: 0; }
+        header.nav nav.links { display: flex; order: 3; flex: 1 0 100%; gap: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; white-space: nowrap; padding: 9px 0 10px; margin-top: 8px; border-top: 1px solid rgba(210,210,215,.55); font-size: 13px; }
+        header.nav nav.links::-webkit-scrollbar { display: none; }
+      }
+
+      .hero { padding: 56px 0 28px; text-align: center; }
+      .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+      h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.08; letter-spacing: -0.035em; margin: 0 auto 14px; max-width: 19ch; }
+      .lede { font-size: 18px; color: var(--ink-2); max-width: 58ch; margin: 0 auto 26px; }
+
+      .scan-box { max-width: 720px; margin: 0 auto; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 20px; padding: 14px; }
+      .scan-form { display: flex; gap: 10px; flex-wrap: wrap; }
+      .scan-form input { flex: 1 1 260px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); font: 16px inherit; background: #fff; color: var(--ink); }
+      .scan-form input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font: 600 15px inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+      .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .btn-primary:hover { opacity: .92; text-decoration: none; }
+      .btn-sm { padding: 8px 14px; font-size: 13px; }
+      .examples { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; font-size: 13px; color: var(--ink-2); align-items: center; }
+      .chip { padding: 5px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 12.5px; cursor: pointer; color: var(--ink); }
+      .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+      .status-bar { max-width: 720px; margin: 16px auto 0; text-align: center; font-size: 14.5px; color: var(--ink-2); }
+      .status-bar.error { color: var(--bad); font-weight: 600; }
+
+      .results { padding: 16px 0 64px; }
+      .score-card { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 24px; padding: 28px; display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; margin-bottom: 22px; }
+      @media (max-width: 680px) { .score-card { grid-template-columns: 1fr; text-align: center; } }
+      .ring { width: 156px; height: 156px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 10px solid var(--accent); }
+      .ring strong { font-size: 46px; line-height: 1; letter-spacing: -0.04em; display: block; }
+      .ring span { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+      .ring.grade-a, .ring.grade-b { border-color: var(--ok); }
+      .ring.grade-c { border-color: var(--warn); }
+      .ring.grade-d, .ring.grade-f { border-color: var(--bad); }
+
+      .pillars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
+      @media (max-width: 760px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+      .pillar { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+      .pillar small { display: block; font-size: 11.5px; color: var(--ink-2); }
+      .pillar b { font-size: 17px; }
+
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+      @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; min-width: 0; }
+      .card h2 { font-size: 19px; margin: 0 0 12px; letter-spacing: -0.02em; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      th, td { padding: 8px 6px; border-bottom: 1px solid #ececf0; text-align: left; }
+      .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+      .pill-ok { background: #dcfce7; color: #166534; }
+      .pill-bad { background: #fee2e2; color: #991b1b; }
+      .pill-warn { background: #fef3c7; color: #92400e; }
+
+      .fix-item { padding: 12px 14px; border-radius: 12px; background: var(--bg-alt); margin-bottom: 10px; }
+      .fix-item strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+      .fix-item p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+      pre.code { background: #111827; color: #f9fafb; padding: 16px; border-radius: 14px; overflow: auto; font: 13px/1.55 var(--mono); margin: 0 0 12px; }
+
+      .rec-banner { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 22px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 22px; }
+      .rec-banner h3 { margin: 0 0 6px; font-size: 20px; }
+      .rec-banner p { margin: 0; color: var(--ink-2); max-width: 58ch; font-size: 14.5px; }
+
+      footer.site { border-top: 1px solid var(--line); padding: 26px 0 42px; font-size: 12.5px; color: var(--ink-2); }
+      footer.site a { color: var(--ink-2); }
+      footer.site .wrap { display: flex; flex-direction: column; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a class="wordmark" href="/">stablecart<i></i></a>
+        <nav class="links" aria-label="Main">
+          <a href="/tools/">All Tools</a>
+          <a href="/ai-audit/" class="current">AI Shopping Audit</a>
+          <a href="/store-inspector/">Store Inspector</a>
+          <a href="/eu-vat-calculator/">EU VAT &amp; VIES</a>
+          <a href="/shopify-webflow-sync/">ShopFlow Sync</a>
+        </nav>
+        <a class="nav-cta" href="https://discord.gg/Fu7YccfRK" target="_blank" rel="noopener">Support Discord</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">Free Live Tool · Zero Signup Required</p>
+          <h1>Can ChatGPT Shopping &amp; AI Search read your store?</h1>
+          <p class="lede">
+            Run a live 5-point audit of any website or product page: AI crawler access (<code>OAI-SearchBot</code>, <code>GPTBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>), <code>/llms.txt</code>, Product JSON-LD price &amp; stock schema, SEO metadata, and GA4 tracking.
+          </p>
+          <div class="scan-box">
+            <form id="audit-form" class="scan-form">
+              <input id="audit-url" type="text" placeholder="Enter your store or product URL (e.g. yourstore.com/products/item)" required />
+              <button type="submit" id="audit-btn" class="btn btn-primary">Run Free Audit</button>
+            </form>
+            <div class="examples">
+              <span>Try live:</span>
+              <button type="button" class="chip" data-example="https://www.stablecart.org/">stablecart.org</button>
+              <button type="button" class="chip" data-example="https://wakeupwater-2.webflow.io/products/citrus-energy-blend-new">Webflow product page</button>
+              <button type="button" class="chip" data-example="https://webflow.com/">webflow.com</button>
+            </div>
+          </div>
+          <div id="status-bar" class="status-bar"></div>
+        </div>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="wrap">
+          <div class="score-card">
+            <div id="score-ring" class="ring">
+              <div style="text-align:center">
+                <strong id="score-num">—</strong>
+                <span id="score-grade">Grade —</span>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <div>
+                  <h2 id="res-url" style="margin:0 0 4px;font-size:20px;word-break:break-all"></h2>
+                  <div id="res-stack" style="font-size:13.5px;color:var(--ink-2)"></div>
+                </div>
+                <button type="button" id="copy-share-btn" class="btn btn-sm">Copy Shareable Link</button>
+              </div>
+              <div id="pillars" class="pillars"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>AI Crawler Access (robots.txt)</h2>
+              <table>
+                <thead><tr><th>Crawler</th><th>Engine</th><th>Status</th></tr></thead>
+                <tbody id="bots-body"></tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h2>ChatGPT Shopping &amp; SEO Signals</h2>
+              <table>
+                <tbody id="signals-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>Prioritized Fixes</h2>
+              <div id="fixes-list"></div>
+            </div>
+            <div class="card">
+              <h2>Auto-Generated <code>/llms.txt</code> Starter</h2>
+              <p style="font-size:13.5px;color:var(--ink-2);margin:0 0 12px">Upload this file to your site root (<code>/llms.txt</code>) so ChatGPT, Claude, and Perplexity understand your catalog cleanly.</p>
+              <pre id="llms-starter" class="code"></pre>
+              <button type="button" id="copy-llms-btn" class="btn btn-sm btn-primary">Copy /llms.txt</button>
+            </div>
+          </div>
+
+          <div id="rec-banner" class="rec-banner">
+            <div>
+              <h3 id="rec-title"></h3>
+              <p id="rec-summary"></p>
+            </div>
+            <a id="rec-link" class="btn btn-primary" href="/tools/">Explore Tool &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <span><span class="wordmark" style="font-size:15px;margin-right:10px">stablecart<i></i></span>&copy; 2026 Fantom Studio · Belgrade, Serbia.</span>
+        <span>
+          <a href="/">StableCart for WooCommerce</a> ·
+          <a href="/tools/">All Tools</a> ·
+          <a href="/shopify-webflow-sync/">ShopFlow Sync</a> ·
+          <a href="/adspy-alternative/">AdSpy Alternative</a> ·
+          <a href="https://discord.gg/Fu7YccfRK" target="_blank" rel="noopener">Support Discord</a> ·
+          <a href="mailto:fedja@rugbuster.io">fedja@rugbuster.io</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const API_URL = 'https://shopflow-sync-web-production.up.railway.app/api/public/ai-audit';
+        const $ = (id) => document.getElementById(id);
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        let lastUrl = '';
+
+        function renderReport(r) {
+          lastUrl = r.url;
+          $('results').hidden = false;
+          $('score-num').textContent = r.score;
+          $('score-grade').textContent = 'Grade ' + r.grade + ' / 100';
+          const ring = $('score-ring');
+          ring.className = 'ring grade-' + String(r.grade || 'f').toLowerCase();
+          $('res-url').textContent = r.url;
+          $('res-stack').textContent = (r.analytics.stack && r.analytics.stack.length)
+            ? 'Detected stack: ' + r.analytics.stack.join(' · ')
+            : 'Public web page audited live';
+
+          const b = r.breakdown;
+          $('pillars').innerHTML = [
+            ['AI Crawlers', b.crawlers],
+            ['/llms.txt', b.llmsTxt],
+            ['Product Schema', b.schema],
+            ['SEO & Meta', b.seo],
+            ['GA4 Tracking', b.analytics],
+          ].map(([label, obj]) => `<div class="pillar"><small>${esc(label)}</small><b>${esc(obj.score)}/${esc(obj.max)}</b></div>`).join('');
+
+          $('bots-body').innerHTML = (r.crawlers || []).map((bot) => `
+            <tr>
+              <td><code>${esc(bot.id)}</code></td>
+              <td>${esc(bot.label)}</td>
+              <td><span class="pill ${bot.blocked ? 'pill-bad' : 'pill-ok'}">${bot.blocked ? 'Blocked' : 'Allowed'}</span></td>
+            </tr>`).join('');
+
+          const p = r.schema.product;
+          const sm = r.sitemap || { found: false, urlCount: 0 };
+          const fq = r.schema.faqDrift || { hasFaqSchema: false, totalQuestions: 0, matchedQuestions: 0, driftedQuestions: [] };
+          const rows = [
+            ['/llms.txt', r.llms.hasLlmsTxt ? `<span class="pill pill-ok">Found (${r.llms.llmsWords} words)</span>` : '<span class="pill pill-bad">Missing</span>'],
+            ['/llms-full.txt', r.llms.hasLlmsFullTxt ? '<span class="pill pill-ok">Found</span>' : '<span class="pill pill-warn">Not found</span>'],
+            ['/sitemap.xml', sm.found ? `<span class="pill pill-ok">Found (${sm.urlCount} URLs)</span>` : '<span class="pill pill-warn">Not detected</span>'],
+            ['Meta description', r.seo.metaDescription ? `<span class="pill pill-ok">${r.seo.metaDescription.length} chars</span>` : '<span class="pill pill-bad">Missing</span>'],
+            ['Indexable (no noindex)', r.seo.isNoindex ? '<span class="pill pill-bad">Blocked (noindex)</span>' : '<span class="pill pill-ok">Indexable</span>'],
+            ['JSON-LD schemas', r.schema.totalBlocks > 0 ? `<span class="pill pill-ok">${esc(r.schema.types.join(', '))}</span>` : '<span class="pill pill-warn">None found</span>'],
+            ['FAQPage Copy Sync', fq.hasFaqSchema ? (fq.driftedQuestions.length === 0 ? `<span class="pill pill-ok">Synced (${fq.matchedQuestions}/${fq.totalQuestions} Q&amp;As)</span>` : `<span class="pill pill-warn">${fq.driftedQuestions.length}/${fq.totalQuestions} drifted from copy</span>`) : '<span class="pill pill-warn">No FAQPage schema</span>'],
+            ['Product Price & Stock', (p.hasPrice && p.hasAvailability) ? '<span class="pill pill-ok">Complete</span>' : '<span class="pill pill-warn">Missing / Not a product page</span>'],
+            ['Google Tag / dataLayer', r.analytics.hasGoogleTag ? `<span class="pill pill-ok">Detected${r.analytics.hasDataLayer ? ' + dataLayer' : ''}</span>` : '<span class="pill pill-warn">Not detected</span>'],
+          ];
+          $('signals-body').innerHTML = rows.map(([k, v]) => `<tr><td><strong>${esc(k)}</strong></td><td>${v}</td></tr>`).join('');
+
+          $('fixes-list').innerHTML = (r.fixes && r.fixes.length)
+            ? r.fixes.map((f) => `<div class="fix-item"><strong>${esc(f.title)}</strong><p>${esc(f.detail)}</p></div>`).join('')
+            : '<div class="fix-item"><strong>Great job — no critical AI search blockers found!</strong><p>Keep your /llms.txt and Product Offer pricing/availability synced as your catalog changes.</p></div>';
+
+          $('llms-starter').textContent = r.starterLlmsTxt || '';
+          if (r.recommendation) {
+            $('rec-title').textContent = r.recommendation.title;
+            $('rec-summary').textContent = r.recommendation.summary;
+            $('rec-link').href = r.recommendation.url;
+          }
+          $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        async function runAudit(url) {
+          const clean = String(url || '').trim();
+          if (!clean) return;
+          $('audit-url').value = clean;
+          const btn = $('audit-btn');
+          const status = $('status-bar');
+          btn.disabled = true;
+          btn.textContent = 'Scanning live…';
+          status.className = 'status-bar';
+          status.textContent = 'Checking robots.txt, /llms.txt, JSON-LD Product Schema, SEO metadata & tracking…';
+          try {
+            const resp = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url: clean }),
+            });
+            const data = await resp.json().catch(() => null);
+            if (!resp.ok || !data) throw new Error((data && data.error) || 'Audit failed (' + resp.status + ')');
+            status.textContent = '';
+            renderReport(data);
+            const nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('url', data.url);
+            history.replaceState({}, '', nextUrl.toString());
+          } catch (err) {
+            status.className = 'status-bar error';
+            status.textContent = err.message || 'Could not audit that URL.';
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Run Free Audit';
+          }
+        }
+
+        $('audit-form').addEventListener('submit', (e) => { e.preventDefault(); runAudit($('audit-url').value); });
+        document.querySelectorAll('.chip[data-example]').forEach((chip) => {
+          chip.addEventListener('click', () => runAudit(chip.getAttribute('data-example')));
+        });
+        $('copy-llms-btn').addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText($('llms-starter').textContent); $('copy-llms-btn').textContent = 'Copied!'; setTimeout(() => { $('copy-llms-btn').textContent = 'Copy /llms.txt'; }, 2000); } catch {}
+        });
+        $('copy-share-btn').addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(window.location.href); $('copy-share-btn').textContent = 'Link Copied!'; setTimeout(() => { $('copy-share-btn').textContent = 'Copy Shareable Link'; }, 2000); } catch {}
+        });
+
+        const initial = new URLSearchParams(window.location.search).get('url');
+        if (initial) runAudit(initial);
+      })();
+    </script>
+  </body>
+</html>
