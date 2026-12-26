@@ -523,6 +523,8 @@
           try { await navigator.clipboard.writeText($('invoice-note').textContent); $('copy-note-btn').textContent = 'Copied!'; setTimeout(() => { $('copy-note-btn').textContent = 'Copy Legal VAT Clause'; }, 1800); } catch {}
         });
         recalc();
+        const urlVat = new URLSearchParams(window.location.search).get('vat');
+        if (urlVat) verifyVies(urlVat);
       })();
     </script>
   </body>

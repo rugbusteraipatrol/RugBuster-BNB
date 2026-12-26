@@ -9,6 +9,42 @@
   },
   "products": [
     {
+      "id": "chatgpt-shopping-feed-validator",
+      "title": "Free ChatGPT Shopping Product Feed Validator & Converter",
+      "platform": "n8n",
+      "category": "AI & SEO",
+      "status": "Free Live Tool",
+      "pricing": "Free · 100% Local Browser Tool (Zero Upload)",
+      "summary": "Validate Shopify, WooCommerce, and Google Merchant feeds (CSV, TSV, JSONL, XML) against OpenAI ChatGPT Shopping rules locally in your browser — verifies GS1 GTIN check digits, ISO currencies, and exports clean products.jsonl in 1 click.",
+      "outputs": [
+        "100% Local Privacy",
+        "Google XML → JSONL",
+        "GS1 GTIN Check-Digit",
+        "Silent Failure Detector",
+        "Error Report CSV"
+      ],
+      "url": "https://www.stablecart.org/chatgpt-feed-validator/",
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "eu-einvoice-xrechnung-zugferd-viewer",
+      "title": "Free XRechnung, ZUGFeRD & Factur-X E-Invoice Viewer",
+      "platform": "n8n",
+      "category": "EU B2B & Tax",
+      "status": "Free Live Tool",
+      "pricing": "Free · 100% Local Browser Tool (GDPR Private)",
+      "summary": "Open, print, and validate European B2B e-invoices (German XRechnung UBL/CII XML, Peppol BIS 3.0, and hybrid ZUGFeRD/Factur-X PDF/A-3) completely locally in your browser with EN 16931 compliance checks and accountant CSV export.",
+      "outputs": [
+        "UBL 2.1 & CII XML",
+        "ZUGFeRD / Factur-X PDF",
+        "EN 16931 Math & BT Check",
+        "1-Click VIES VAT Check",
+        "Print PDF & CSV Export"
+      ],
+      "url": "https://www.stablecart.org/e-invoice-viewer/",
+      "createdAt": "2026-12-26"
+    },
+    {
       "id": "eu-vat-reverse-charge-vies-calculator",
       "title": "Free EU VAT Reverse Charge Calculator & Live VIES Checker",
       "platform": "n8n",

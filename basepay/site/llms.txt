@@ -4,7 +4,9 @@
 
 ## Key Pages
 - [StableCart for WooCommerce](https://www.stablecart.org/): Accept USDC on Base straight to your own wallet with 0% sales fees (Free up to 20 orders/month).
-- [All Fantom Studio Apps & Tools](https://www.stablecart.org/tools/): Full catalog of 14 WordPress plugins, Shopify B2B apps, Apify Actors, and free live web tools.
+- [All Fantom Studio Apps & Tools](https://www.stablecart.org/tools/): Full catalog of 16 WordPress plugins, Shopify B2B apps, Apify Actors, and free live web tools.
+- [Free ChatGPT Shopping Product Feed Validator & Converter](https://www.stablecart.org/chatgpt-feed-validator/): 100% local in-browser validator for CSV, TSV, JSONL, and Google Merchant XML feeds with GS1 GTIN check-digit math and 1-click JSONL/CSV export.
+- [Free XRechnung, ZUGFeRD & Factur-X E-Invoice Viewer](https://www.stablecart.org/e-invoice-viewer/): 100% local in-browser viewer and EN 16931 compliance checker for UBL 2.1, CII XML, Peppol BIS 3.0, and hybrid ZUGFeRD/Factur-X PDF/A-3 files.
 - [Free EU VAT Reverse Charge Calculator & Live VIES Checker](https://www.stablecart.org/eu-vat-calculator/): All 27 EU 2026 VAT rates, live European Commission VIES VAT number verification, automatic 0% B2B Reverse Charge clause, and printable EU B2B invoice generator.
 - [Free Shopify & Webflow Store Tech Stack & App Detector](https://www.stablecart.org/store-inspector/): Detect Shopify themes, 40+ apps (Klaviyo, Recharge, Judge.me, Storesynk, Shopyflow), ad pixels, estimated app spend, and public catalog prices.
 - [Free AI Search & ChatGPT Shopping Audit](https://www.stablecart.org/ai-audit/): Live 0–100 score checking OAI-SearchBot/GPTBot/ClaudeBot/PerplexityBot access, /llms.txt, /sitemap.xml, FAQPage copy sync, Product JSON-LD, SEO metadata, and starter /llms.txt generation.
