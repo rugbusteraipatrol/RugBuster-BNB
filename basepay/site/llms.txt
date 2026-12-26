@@ -4,8 +4,10 @@
 
 ## Key Pages
 - [StableCart for WooCommerce](https://www.stablecart.org/): Accept USDC on Base straight to your own wallet with 0% sales fees (Free up to 20 orders/month).
-- [All Fantom Studio Apps & Tools](https://www.stablecart.org/tools/): Full catalog of 12 WordPress plugins, Shopify B2B apps, Apify Actors, and free open-source tools.
-- [Free AI Search & ChatGPT Shopping Audit](https://www.stablecart.org/ai-audit/): Live 0–100 score checking OAI-SearchBot/GPTBot/ClaudeBot/PerplexityBot access, /llms.txt, Product JSON-LD, SEO metadata, and starter /llms.txt generation.
+- [All Fantom Studio Apps & Tools](https://www.stablecart.org/tools/): Full catalog of 14 WordPress plugins, Shopify B2B apps, Apify Actors, and free live web tools.
+- [Free EU VAT Reverse Charge Calculator & Live VIES Checker](https://www.stablecart.org/eu-vat-calculator/): All 27 EU 2026 VAT rates, live European Commission VIES VAT number verification, automatic 0% B2B Reverse Charge clause, and printable EU B2B invoice generator.
+- [Free Shopify & Webflow Store Tech Stack & App Detector](https://www.stablecart.org/store-inspector/): Detect Shopify themes, 40+ apps (Klaviyo, Recharge, Judge.me, Storesynk, Shopyflow), ad pixels, estimated app spend, and public catalog prices.
+- [Free AI Search & ChatGPT Shopping Audit](https://www.stablecart.org/ai-audit/): Live 0–100 score checking OAI-SearchBot/GPTBot/ClaudeBot/PerplexityBot access, /llms.txt, /sitemap.xml, FAQPage copy sync, Product JSON-LD, SEO metadata, and starter /llms.txt generation.
 - [ShopFlow Sync — Shopify to Webflow CMS](https://www.stablecart.org/shopify-webflow-sync/): Real-time Shopify to Webflow CMS sync, Smart Image CDN (<4 MB WebP), SEO & Google Tag fields, Subscribe & Save SellingPlan, and Zero-CSS cart.
 - [Shopify EU VAT & B2B Apps](https://www.stablecart.org/shopify-eu-vat-b2b/): EuroB2B (dual VAT price toggle, EU VIES reverse charge, checkout MOQ) and EuroInvoice (A4 Unicode EU VAT PDF invoices).
 - [AdSpy Alternative (Pay-Per-Event Scrapers)](https://www.stablecart.org/adspy-alternative/): Meta, LinkedIn, and Google Ads Transparency Apify Actors starting at $0.50/1K ads ($0 on empty runs).

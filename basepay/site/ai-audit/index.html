@@ -114,8 +114,9 @@
         <nav class="links" aria-label="Main">
           <a href="/tools/">All Tools</a>
           <a href="/ai-audit/" class="current">AI Shopping Audit</a>
+          <a href="/store-inspector/">Store Inspector</a>
+          <a href="/eu-vat-calculator/">EU VAT &amp; VIES</a>
           <a href="/shopify-webflow-sync/">ShopFlow Sync</a>
-          <a href="/adspy-alternative/">AdSpy Alternative</a>
         </nav>
         <a class="nav-cta" href="https://discord.gg/Fu7YccfRK" target="_blank" rel="noopener">Support Discord</a>
       </div>
@@ -256,12 +257,16 @@
             </tr>`).join('');
 
           const p = r.schema.product;
+          const sm = r.sitemap || { found: false, urlCount: 0 };
+          const fq = r.schema.faqDrift || { hasFaqSchema: false, totalQuestions: 0, matchedQuestions: 0, driftedQuestions: [] };
           const rows = [
             ['/llms.txt', r.llms.hasLlmsTxt ? `<span class="pill pill-ok">Found (${r.llms.llmsWords} words)</span>` : '<span class="pill pill-bad">Missing</span>'],
             ['/llms-full.txt', r.llms.hasLlmsFullTxt ? '<span class="pill pill-ok">Found</span>' : '<span class="pill pill-warn">Not found</span>'],
+            ['/sitemap.xml', sm.found ? `<span class="pill pill-ok">Found (${sm.urlCount} URLs)</span>` : '<span class="pill pill-warn">Not detected</span>'],
             ['Meta description', r.seo.metaDescription ? `<span class="pill pill-ok">${r.seo.metaDescription.length} chars</span>` : '<span class="pill pill-bad">Missing</span>'],
             ['Indexable (no noindex)', r.seo.isNoindex ? '<span class="pill pill-bad">Blocked (noindex)</span>' : '<span class="pill pill-ok">Indexable</span>'],
             ['JSON-LD schemas', r.schema.totalBlocks > 0 ? `<span class="pill pill-ok">${esc(r.schema.types.join(', '))}</span>` : '<span class="pill pill-warn">None found</span>'],
+            ['FAQPage Copy Sync', fq.hasFaqSchema ? (fq.driftedQuestions.length === 0 ? `<span class="pill pill-ok">Synced (${fq.matchedQuestions}/${fq.totalQuestions} Q&amp;As)</span>` : `<span class="pill pill-warn">${fq.driftedQuestions.length}/${fq.totalQuestions} drifted from copy</span>`) : '<span class="pill pill-warn">No FAQPage schema</span>'],
             ['Product Price & Stock', (p.hasPrice && p.hasAvailability) ? '<span class="pill pill-ok">Complete</span>' : '<span class="pill pill-warn">Missing / Not a product page</span>'],
             ['Google Tag / dataLayer', r.analytics.hasGoogleTag ? `<span class="pill pill-ok">Detected${r.analytics.hasDataLayer ? ' + dataLayer' : ''}</span>` : '<span class="pill pill-warn">Not detected</span>'],
           ];
