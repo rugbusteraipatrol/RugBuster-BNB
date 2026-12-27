@@ -231,7 +231,42 @@
           if (cfg && cfg.paddlePrices) prices = { ...FALLBACK_PRICES, ...cfg.paddlePrices };
           if (cfg && cfg.paddleClientToken && window.Paddle) {
             paddleToken = cfg.paddleClientToken;
-            window.Paddle.Initialize({ token: paddleToken });
+            window.Paddle.Initialize({
+              token: paddleToken,
+              eventCallback: function (ev) {
+                if (ev && ev.name === 'checkout.completed') {
+                  const txnId = ev.data && ev.data.transaction_id;
+                  const plan = (ev.data && ev.data.custom_data && ev.data.custom_data.plan) || '';
+                  if (txnId && (plan === 'extMonthly' || plan === 'extYearly')) {
+                    showNotice('Payment confirmed! Generating your Fantom Commerce Inspector Pro license key…');
+                    let tries = 0;
+                    const poll = setInterval(async () => {
+                      tries += 1;
+                      try {
+                        const res = await fetch('https://shopflow-sync-web-production.up.railway.app/api/public/extension-license/by-transaction?transactionId=' + encodeURIComponent(txnId));
+                        const d = await res.json();
+                        if (d && d.ready && d.licenseKey) {
+                          clearInterval(poll);
+                          notice.style.background = '#ecfdf5';
+                          notice.style.borderColor = '#86efac';
+                          notice.style.color = '#14532d';
+                          notice.innerHTML = '<strong>Payment successful! Your Pro License Key:</strong><br><code style="font-size:18px;font-weight:700;display:inline-block;margin:8px 0;padding:6px 12px;background:#fff;border-radius:8px;border:1px solid #86efac">' + d.licenseKey + '</code><br>Paste this key in the <strong>Pro</strong> tab of Fantom Commerce Inspector.';
+                        } else if (tries >= 15) {
+                          clearInterval(poll);
+                          showNotice('Payment received (ref ' + txnId + '). Email fedja@rugbuster.io with this reference if your license key does not appear shortly.');
+                        }
+                      } catch {}
+                    }, 1500);
+                  } else {
+                    notice.style.background = '#ecfdf5';
+                    notice.style.borderColor = '#86efac';
+                    notice.style.color = '#14532d';
+                    notice.innerHTML = '<strong>Payment confirmed!</strong> Your ShopFlow Sync account tier updates automatically within seconds. <a href="https://shopflow-sync-web-production.up.railway.app/" style="font-weight:600">Open ShopFlow Dashboard &rarr;</a>';
+                    notice.hidden = false;
+                  }
+                }
+              },
+            });
             initialized = true;
             const qs = new URLSearchParams(window.location.search);
             if (qs.get('plan')) openCheckout(qs.get('plan'));
