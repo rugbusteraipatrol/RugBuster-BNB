@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DePay and MyCryptoCheckout alternative for WooCommerce — StableCart</title>
+    <meta name="description" content="DePay stops on December 31, 2026, and MyCryptoCheckout closed on December 1. StableCart takes USDC on Base straight into your own wallet. No fee on sales." />
+    <link rel="canonical" href="https://www.stablecart.org/depay-alternative/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.stablecart.org/depay-alternative/" />
+    <meta property="og:title" content="DePay is closing. Keep taking crypto in WooCommerce." />
+    <meta property="og:description" content="USDC on Base straight into your own wallet. No account, no fee on sales." />
+    <meta property="og:image" content="https://www.stablecart.org/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When does DePay stop working?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DePay's website says its services will be permanently discontinued on December 31, 2026. Its WooCommerce plugin has been closed on WordPress.org since December 15, 2026."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I still use MyCryptoCheckout?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Its website says the service has shut down, and the plugin was permanently closed on WordPress.org on December 1, 2026."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which coins does StableCart accept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "USDC on the Base network. It does not accept USDT, Bitcoin or other networks today. We are deciding what to add next from what shops ask for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does StableCart cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free plan covers up to 20 paid orders and $1,000 in sales a month. Pro is $12 per 30 days for up to $25,000 a month, and Business is $99 with no limit. No plan takes a percentage of sales."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my money if StableCart ever closes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nothing. Every payment goes straight to your own wallet, so there is no balance with us to lose. New orders would stop being confirmed automatically, and you would need another checkout."
+            }
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d1d1f; --ink-2: #6e6e73; --line: #d2d2d7; --accent: #4f6ef7; --bg-alt: #f5f5f7;
+        --grad: linear-gradient(135deg, #6d5dfc 0%, #3b82f6 55%, #22d3ee 100%);
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 var(--sans); letter-spacing: -0.011em; -webkit-font-smoothing: antialiased; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+      header.nav { position: sticky; top: 0; z-index: 10; background: rgba(250,250,252,.8); backdrop-filter: saturate(180%) blur(20px); }
+      header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 48px; }
+      .wordmark { font-weight: 700; letter-spacing: -0.045em; color: var(--ink); font-size: 19px; }
+      .wordmark i { display: inline-block; width: .2em; height: .2em; border-radius: 50%; background: var(--grad); margin-left: .045em; vertical-align: baseline; }
+      header.nav nav a { color: var(--ink); font-size: 12.5px; opacity: .88; }
+      main { padding: 56px 0 72px; }
+      .eyebrow { font-size: 14px; font-weight: 600; color: var(--ink-2); margin: 0 0 10px; }
+      h1 { font-size: clamp(34px, 5.4vw, 52px); letter-spacing: -0.035em; font-weight: 650; line-height: 1.07; margin: 0 0 18px; }
+      .lede { font-size: 20px; color: var(--ink-2); margin: 0 0 28px; }
+      h2 { font-size: 26px; letter-spacing: -0.025em; margin: 48px 0 12px; line-height: 1.2; }
+      p, li { color: #33333a; }
+      ul, ol { padding-left: 22px; }
+      li { margin-bottom: 6px; }
+      .cta { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin: 8px 0 0; }
+      .btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 600; border-radius: 980px; padding: 13px 24px; }
+      .btn:hover { text-decoration: none; filter: brightness(1.06); }
+      .note { font-size: 14px; color: var(--ink-2); }
+      .facts { background: var(--bg-alt); border-radius: 20px; padding: 20px 22px; margin: 28px 0 0; }
+      .facts p { margin: 0 0 8px; }
+      .facts p:last-child { margin: 0; font-size: 14px; color: var(--ink-2); }
+      .table-wrap { overflow-x: auto; margin: 14px 0 0; }
+      table { border-collapse: collapse; width: 100%;  font-size: 15.5px; }
+      th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 11px 10px 11px 0; vertical-align: top; }
+      th { font-weight: 600; color: var(--ink); }
+      td:first-child { color: var(--ink-2); width: 34%; }
+      .faq h3 { font-size: 18px; letter-spacing: -0.015em; margin: 26px 0 6px; }
+      .faq p { margin: 0; }
+      footer { border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 12.5px; color: var(--ink-2); }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a class="wordmark" href="/">stablecart<i></i></a>
+        <nav><a href="/downloads/stablecart-for-woocommerce.zip">Download plugin</a></nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <p class="eyebrow">DePay and MyCryptoCheckout alternative for WooCommerce</p>
+        <h1>DePay is closing. Keep taking crypto in your shop.</h1>
+        <p class="lede">StableCart takes USDC on Base straight into your own wallet. There is no account to open and no percentage of your sales to pay.</p>
+        <div class="cta">
+          <a class="btn" href="/downloads/stablecart-for-woocommerce.zip">Download for WooCommerce</a>
+          <a href="/demo/">Try the live checkout ›</a>
+        </div>
+
+        <div class="facts">
+          <p><strong>DePay</strong> says its services will be permanently discontinued on December 31, 2026. Its plugin has been closed on WordPress.org since December 15.</p>
+          <p><strong>MyCryptoCheckout</strong> has already shut down. Its plugin was permanently closed on December 1.</p>
+          <p>Checked 27 December 2026 on <a href="https://www.depay.com/" rel="nofollow">depay.com</a>, <a href="https://mycryptocheckout.com/" rel="nofollow">mycryptocheckout.com</a> and WordPress.org.</p>
+        </div>
+
+        <h2>Check that it fits first</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>What you need</th><th>StableCart today</th></tr>
+            <tr><td>USDC on Base</td><td>Yes</td></tr>
+            <tr><td>USDT, Bitcoin or other networks</td><td>Not yet. <a href="mailto:hello@stablecart.org?subject=Which%20coin%20my%20shop%20needs&amp;body=My%20shop%3A%20%0ACoin%20and%20network%20my%20buyers%20use%20(for%20example%20USDT%20on%20BNB%20Chain)%3A%20%0AOrders%20paid%20in%20crypto%20per%20month%2C%20roughly%3A%20%0A">Tell us which one you need</a></td></tr>
+            <tr><td>Money goes to your own wallet</td><td>Yes, directly from the buyer</td></tr>
+            <tr><td>WooCommerce, including checkout blocks</td><td>Yes</td></tr>
+            <tr><td>Selling without a website</td><td>Yes, with <a href="/links/">payment links</a></td></tr>
+            <tr><td>Shopify or Easy Digital Downloads</td><td>No</td></tr>
+            <tr><td>Price</td><td>Free up to 20 orders and $1,000 a month, then from $12 per 30 days. No fee on sales</td></tr>
+          </table>
+        </div>
+
+        <h2>Switch your shop</h2>
+        <ol>
+          <li>Turn off the old payment method so no new orders use it.</li>
+          <li>Check your wallet for orders that are still waiting, and complete or cancel them by hand.</li>
+          <li><a href="/downloads/stablecart-for-woocommerce.zip">Download StableCart</a> and upload it under <em>Plugins → Add New → Upload Plugin</em>, or install it <a href="https://wordpress.org/plugins/stablecart-for-woocommerce/">from WordPress.org</a>.</li>
+          <li>Open <em>WooCommerce → Settings → Payments → StableCart</em>, paste the wallet address that should receive USDC on Base, and save.</li>
+          <li>Pay a small test order. It completes by itself once the payment confirms.</li>
+          <li>Replace old payment links in your emails and invoices, then remove the old plugin. Keep a copy of its order records.</li>
+        </ol>
+
+        <h2>Need USDT or another network?</h2>
+        <p>We are choosing what to add next, and shops that are moving now decide it. Send us the coin, the network and roughly how many crypto orders you get a month. If we add it, you will hear from us.</p>
+        <div class="cta">
+          <a class="btn" href="mailto:hello@stablecart.org?subject=Which%20coin%20my%20shop%20needs&amp;body=My%20shop%3A%20%0ACoin%20and%20network%20my%20buyers%20use%20(for%20example%20USDT%20on%20BNB%20Chain)%3A%20%0AOrders%20paid%20in%20crypto%20per%20month%2C%20roughly%3A%20%0A">Tell us what you need</a>
+          <span class="note">Opens an email to hello@stablecart.org</span>
+        </div>
+
+        <div class="faq">
+          <h2>Questions</h2>
+          <h3>When does DePay stop working?</h3>
+          <p>DePay's website says its services will be permanently discontinued on December 31, 2026. Its WooCommerce plugin has been closed on WordPress.org since December 15, 2026.</p>
+          <h3>Can I still use MyCryptoCheckout?</h3>
+          <p>No. Its website says the service has shut down, and the plugin was permanently closed on WordPress.org on December 1, 2026.</p>
+          <h3>Which coins does StableCart accept?</h3>
+          <p>USDC on the Base network. It does not accept USDT, Bitcoin or other networks today. We are deciding what to add next from what shops ask for.</p>
+          <h3>What does StableCart cost?</h3>
+          <p>The free plan covers up to 20 paid orders and $1,000 in sales a month. Pro is $12 per 30 days for up to $25,000 a month, and Business is $99 with no limit. No plan takes a percentage of sales.</p>
+          <h3>What happens to my money if StableCart ever closes?</h3>
+          <p>Nothing. Every payment goes straight to your own wallet, so there is no balance with us to lose. New orders would stop being confirmed automatically, and you would need another checkout.</p>
+          <h3>Who is behind this?</h3>
+          <p>StableCart is built by Fantom Studio in Serbia. Questions go to <a href="mailto:hello@stablecart.org">hello@stablecart.org</a>, answered by the person who wrote the code. StableCart is not connected to DePay or MyCryptoCheckout.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer><div class="wrap"><span class="wordmark" style="font-size:15px;margin-right:10px">stablecart<i></i></span>© 2026 Fantom Studio · <a href="/">Home</a> · <a href="/links/">Payment links</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></div></footer>
+  </body>
+</html>

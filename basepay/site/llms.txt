@@ -4,6 +4,7 @@
 
 ## Key Pages
 - [StableCart for WooCommerce](https://www.stablecart.org/): Accept USDC on Base straight to your own wallet with 0% sales fees (Free up to 20 orders/month).
+- [DePay and MyCryptoCheckout alternative for WooCommerce](https://www.stablecart.org/depay-alternative/): What changes, what StableCart supports today (USDC on Base) and how to switch a shop before DePay stops on December 31, 2026.
 - [All Fantom Studio Apps & Tools](https://www.stablecart.org/tools/): Full catalog of 16 WordPress plugins, Shopify B2B apps, Apify Actors, and free live web tools.
 - [Free ChatGPT Shopping Product Feed Validator & Converter](https://www.stablecart.org/chatgpt-feed-validator/): 100% local in-browser validator for CSV, TSV, JSONL, and Google Merchant XML feeds with GS1 GTIN check-digit math and 1-click JSONL/CSV export.
 - [Free XRechnung, ZUGFeRD & Factur-X E-Invoice Viewer](https://www.stablecart.org/e-invoice-viewer/): 100% local in-browser viewer and EN 16931 compliance checker for UBL 2.1, CII XML, Peppol BIS 3.0, and hybrid ZUGFeRD/Factur-X PDF/A-3 files.
