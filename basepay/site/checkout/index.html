@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fantom Studio Checkout &amp; Pricing — ShopFlow Sync &amp; Pro Tools</title>
+    <meta name="description" content="Subscribe securely via Paddle to ShopFlow Sync ($19/$29/$49/mo) or Fantom Commerce Inspector Pro (€9/mo or €49/yr). 14-day refund policy, instant activation, cancel anytime." />
+    <link rel="canonical" href="https://www.stablecart.org/checkout/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff; --bg-alt: #f5f5f7; --ink: #1d1d1f; --ink-2: #6e6e73;
+        --line: #d2d2d7; --accent: #4f6ef7; --ok: #15803d;
+        --grad: linear-gradient(135deg, #6d5dfc 0%, #3b82f6 55%, #22d3ee 100%);
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+      header.nav { position: sticky; top: 0; z-index: 20; background: rgba(250,250,252,.86); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(210,210,215,.55); }
+      header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; }
+      .wordmark { font-weight: 700; letter-spacing: -0.045em; color: var(--ink); font-size: 19px; text-decoration: none; }
+      .wordmark i { display: inline-block; width: .2em; height: .2em; border-radius: 50%; background: var(--grad); margin-left: .045em; vertical-align: baseline; }
+      nav.links { display: flex; gap: 18px; align-items: center; }
+      nav.links a { color: var(--ink); font-size: 13px; opacity: .82; white-space: nowrap; }
+      .nav-cta { padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+      @media (max-width: 760px) {
+        header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 0; row-gap: 0; }
+        header.nav nav.links { display: flex; order: 3; flex: 1 0 100%; gap: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; white-space: nowrap; padding: 9px 0 10px; margin-top: 8px; border-top: 1px solid rgba(210,210,215,.55); font-size: 13px; }
+        header.nav nav.links::-webkit-scrollbar { display: none; }
+      }
+
+      .hero { padding: 48px 0 24px; text-align: center; }
+      .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+      h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.08; letter-spacing: -0.035em; margin: 0 auto 12px; }
+      .lede { font-size: 17px; color: var(--ink-2); max-width: 60ch; margin: 0 auto; }
+
+      .notice { max-width: 720px; margin: 18px auto 0; padding: 12px 16px; border-radius: 14px; background: #eef2ff; border: 1px solid #c7d2fe; color: #312e81; font-size: 14px; text-align: center; }
+      .section-title { font-size: 22px; margin: 34px 0 14px; letter-spacing: -0.02em; }
+      .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .plans.two { grid-template-columns: repeat(2, 1fr); max-width: 700px; }
+      @media (max-width: 780px) { .plans, .plans.two { grid-template-columns: 1fr; } }
+
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+      .card.featured { border: 2px solid var(--accent); background: #fafbff; }
+      .card h3 { margin: 0 0 4px; font-size: 20px; }
+      .price { font-size: 34px; font-weight: 700; letter-spacing: -0.035em; margin: 6px 0 10px; }
+      .price small { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+      ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; display: grid; gap: 6px; }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font: 600 14.5px inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); width: 100%; }
+      .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .btn-primary:hover { opacity: .92; }
+
+      .policy { margin: 36px 0 48px; padding: 20px 24px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 18px; font-size: 14px; color: var(--ink-2); }
+      .policy strong { color: var(--ink); }
+
+      footer.site { border-top: 1px solid var(--line); padding: 26px 0 42px; font-size: 12.5px; color: var(--ink-2); }
+      footer.site a { color: var(--ink-2); }
+      footer.site .wrap { display: flex; flex-direction: column; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a class="wordmark" href="/">stablecart<i></i></a>
+        <nav class="links" aria-label="Main">
+          <a href="/tools/">All Tools</a>
+          <a href="/shopify-webflow-sync/">ShopFlow Sync</a>
+          <a href="/ai-audit/">AI Audit</a>
+          <a href="/eu-vat-calculator/">EU VAT &amp; VIES</a>
+        </nav>
+        <a class="nav-cta" href="https://discord.gg/Fu7YccfRK" target="_blank" rel="noopener">Support Discord</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Secure Paddle Checkout · Merchant of Record</p>
+        <h1>Simple, Transparent Pricing</h1>
+        <p class="lede">
+          All card payments, invoices, and global sales tax / EU VAT are processed securely by <strong>Paddle.com</strong>. Cancel anytime with a 14-day refund guarantee.
+        </p>
+        <div id="checkout-notice" class="notice" hidden></div>
+      </section>
+
+      <h2 class="section-title">ShopFlow Sync (Shopify &rarr; Webflow CMS)</h2>
+      <div class="plans">
+        <div class="card">
+          <div>
+            <h3>Launch</h3>
+            <div class="price">$19 <small>/ month</small></div>
+            <ul>
+              <li>1 live Shopify &harr; Webflow site</li>
+              <li>Up to 250 synced products</li>
+              <li>Smart Image CDN (&lt; 4 MB WebP)</li>
+              <li>Meta Description &amp; Google Tag sync</li>
+              <li>Zero-CSS Headless Cart SDK</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" data-plan="launch">Subscribe to Launch</button>
+        </div>
+
+        <div class="card featured">
+          <div>
+            <h3>Pro + Subscriptions</h3>
+            <div class="price">$29 <small>/ month</small></div>
+            <ul>
+              <li>1 live Shopify &harr; Webflow site</li>
+              <li>Up to 1,000 synced products</li>
+              <li>Subscribe &amp; Save Selling Plans</li>
+              <li>Real-time Shopify webhooks</li>
+              <li>Priority Discord &amp; email support</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" data-plan="pro">Subscribe to Pro</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Agency (5 Sites)</h3>
+            <div class="price">$49 <small>/ month</small></div>
+            <ul>
+              <li>Up to 5 client Webflow sites</li>
+              <li>Unlimited synced products</li>
+              <li>All Pro &amp; Subscription features</li>
+              <li>Drop-in <code>sf-*</code> migration support</li>
+              <li>Dedicated agency support</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" data-plan="agency">Subscribe to Agency</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Fantom Commerce Inspector Pro (Chrome Extension)</h2>
+      <div class="plans two">
+        <div class="card">
+          <div>
+            <h3>Pro Monthly</h3>
+            <div class="price">&euro;9 <small>/ month</small></div>
+            <ul>
+              <li>Unlimited Meta, Google &amp; LinkedIn Ad Library CSV exports</li>
+              <li>Full Shopify public catalog CSV export (up to 250 SKUs)</li>
+              <li>Store stack, theme &amp; AI Shopping audits</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" data-plan="extMonthly">Subscribe Monthly</button>
+        </div>
+
+        <div class="card featured">
+          <div>
+            <h3>Pro Annual (Save 54%)</h3>
+            <div class="price">&euro;49 <small>/ year</small></div>
+            <ul>
+              <li>Everything in Pro Monthly</li>
+              <li>Unlimited CSV exports for 12 months</li>
+              <li>Priority updates for Meta &amp; Shopify changes</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" data-plan="extYearly">Subscribe Annually</button>
+        </div>
+      </div>
+
+      <div class="policy">
+        <strong>Billing, Refunds &amp; Support:</strong> Payments are handled by Paddle.com (our Merchant of Record), which issues VAT-compliant invoices automatically. You can cancel your subscription anytime before the next renewal date, and every new plan is covered by our <strong>14-day no-questions-asked refund policy</strong>. See our <a href="/terms/">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>, or contact <a href="mailto:fedja@rugbuster.io">fedja@rugbuster.io</a>.
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <span><span class="wordmark" style="font-size:15px;margin-right:10px">stablecart<i></i></span>&copy; 2026 Fantom Studio · Belgrade, Serbia.</span>
+        <span>
+          <a href="/">Home</a> ·
+          <a href="/tools/">All Tools</a> ·
+          <a href="/terms/">Terms</a> ·
+          <a href="/privacy/">Privacy</a> ·
+          <a href="https://discord.gg/Fu7YccfRK" target="_blank" rel="noopener">Support Discord</a> ·
+          <a href="mailto:fedja@rugbuster.io">fedja@rugbuster.io</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const CONFIG_URL = 'https://shopflow-sync-web-production.up.railway.app/api/config';
+        const FALLBACK_PRICES = {
+          launch: 'pri_01mavj9x8asxs2jzyzczjg7s8a',
+          pro: 'pri_01mavjacac2kfabyjrfgwr1hyz',
+          agency: 'pri_01mavjan66kk9ckrykp0grj4ga',
+          extMonthly: 'pri_01mavjcwvvpma2dxbhnkpfxa8x',
+          extYearly: 'pri_01mavje5x8rba69ndccshdhpsr',
+        };
+        let paddleToken = '';
+        let prices = { ...FALLBACK_PRICES };
+        let initialized = false;
+        const notice = document.getElementById('checkout-notice');
+
+        function showNotice(msg) {
+          notice.hidden = false;
+          notice.textContent = msg;
+        }
+
+        function openCheckout(planKey) {
+          const mapAlias = { ext_monthly: 'extMonthly', ext_yearly: 'extYearly' };
+          const key = mapAlias[planKey] || planKey;
+          const priceId = prices[key];
+          if (!initialized || !window.Paddle || !priceId) {
+            showNotice('Live Paddle checkout is finalizing domain approval. Email fedja@rugbuster.io or join our Support Discord for instant manual activation.');
+            return;
+          }
+          window.Paddle.Checkout.open({
+            items: [{ priceId, quantity: 1 }],
+            customData: { plan: key },
+          });
+        }
+
+        document.querySelectorAll('[data-plan]').forEach((btn) => {
+          btn.addEventListener('click', () => openCheckout(btn.getAttribute('data-plan')));
+        });
+
+        fetch(CONFIG_URL).then((r) => r.json()).then((cfg) => {
+          if (cfg && cfg.paddlePrices) prices = { ...FALLBACK_PRICES, ...cfg.paddlePrices };
+          if (cfg && cfg.paddleClientToken && window.Paddle) {
+            paddleToken = cfg.paddleClientToken;
+            window.Paddle.Initialize({ token: paddleToken });
+            initialized = true;
+            const qs = new URLSearchParams(window.location.search);
+            if (qs.get('plan')) openCheckout(qs.get('plan'));
+          }
+        }).catch(() => {});
+      })();
+    </script>
+  </body>
+</html>
