@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free WebMCP, MerchantReturnPolicy JSON-LD &amp; UCP Agent Builder — Fantom Studio</title>
+    <meta name="description" content="Make any Shopify, WooCommerce, Webflow, or Framer store ready for AI shopping agents. Generate Chrome WebMCP document.modelContext.registerTool() scripts, Schema.org MerchantReturnPolicy JSON-LD, and /.well-known/ucp manifests 100% locally." />
+    <link rel="canonical" href="https://www.stablecart.org/webmcp-builder/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.stablecart.org/webmcp-builder/" />
+    <meta property="og:title" content="WebMCP, MerchantReturnPolicy JSON-LD &amp; UCP Agent Readiness Studio" />
+    <meta property="og:description" content="Generate browser-native WebMCP tool scripts, MerchantReturnPolicy JSON-LD, and Google UCP discovery manifests with an interactive AI tool simulator." />
+    <meta property="og:image" content="https://www.stablecart.org/og.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "WebMCP, MerchantReturnPolicy & UCP Agent Readiness Studio",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "url": "https://www.stablecart.org/webmcp-builder/",
+            "publisher": { "@type": "Organization", "name": "Fantom Studio", "url": "https://www.stablecart.org/tools/" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is WebMCP (document.modelContext) and why do online stores need it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "WebMCP is the emerging Chrome and W3C browser standard that lets websites register structured, machine-readable tools directly for AI agents instead of relying on fragile DOM scraping. Our generated script uses safe feature detection so older browsers are unaffected."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is MerchantReturnPolicy JSON-LD important for ChatGPT Shopping and Google AI Mode?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Most SMB stores publish Product price schema but omit machine-readable return windows, restocking fees, and final-sale rules. Adding valid Schema.org MerchantReturnPolicy JSON-LD helps AI shopping agents answer return questions accurately and reduces post-purchase disputes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the generated bundle work on Webflow, Framer, Shopify, and WooCommerce?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The WebMCP runtime script and MerchantReturnPolicy JSON-LD are pure drop-in code blocks with zero external dependencies, compatible with Shopify theme.liquid, WooCommerce headers, Webflow Custom Code, and Framer Site Settings."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff; --bg-alt: #f5f5f7; --ink: #1d1d1f; --ink-2: #6e6e73;
+        --line: #d2d2d7; --accent: #4f6ef7; --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+        --grad: linear-gradient(135deg, #6d5dfc 0%, #3b82f6 55%, #22d3ee 100%);
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+        --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+      header.nav { position: sticky; top: 0; z-index: 20; background: rgba(250,250,252,.86); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(210,210,215,.55); }
+      header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; }
+      .wordmark { font-weight: 700; letter-spacing: -0.045em; color: var(--ink); font-size: 19px; text-decoration: none; }
+      .wordmark i { display: inline-block; width: .2em; height: .2em; border-radius: 50%; background: var(--grad); margin-left: .045em; vertical-align: baseline; }
+      nav.links { display: flex; gap: 18px; align-items: center; }
+      nav.links a { color: var(--ink); font-size: 13px; opacity: .82; white-space: nowrap; }
+      nav.links a.current { opacity: 1; font-weight: 600; color: var(--accent); }
+      .nav-cta { padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+      @media (max-width: 760px) {
+        header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 0; row-gap: 0; }
+        header.nav nav.links { display: flex; order: 3; flex: 1 0 100%; gap: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; white-space: nowrap; padding: 9px 0 10px; margin-top: 8px; border-top: 1px solid rgba(210,210,215,.55); font-size: 13px; }
+        header.nav nav.links::-webkit-scrollbar { display: none; }
+      }
+
+      .hero { padding: 48px 0 22px; text-align: center; }
+      .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+      h1 { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.08; letter-spacing: -0.035em; margin: 0 auto 14px; max-width: 24ch; }
+      .lede { font-size: 17px; color: var(--ink-2); max-width: 64ch; margin: 0 auto 18px; }
+      .status-pill { display: inline-block; padding: 5px 13px; border-radius: 999px; background: #eef2ff; color: #312e81; font-size: 12.5px; font-weight: 600; }
+
+      .grid-2 { display: grid; grid-template-columns: 1.05fr 1.2fr; gap: 20px; align-items: start; margin: 24px 0; }
+      @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; min-width: 0; }
+      .card.alt { background: var(--bg-alt); }
+      .card h2 { font-size: 19px; margin: 0 0 12px; letter-spacing: -0.02em; }
+      .card h3 { font-size: 14.5px; margin: 16px 0 8px; }
+
+      .field { margin-bottom: 12px; }
+      .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+      .field input, .field select, .field textarea { width: 100%; font: 14px var(--sans); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: #fff; color: var(--ink); }
+      .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 560px) { .form-2 { grid-template-columns: 1fr; } }
+
+      .code-box { background: #111827; color: #e5e7eb; border-radius: 14px; padding: 13px; font: 12px/1.5 var(--mono); overflow-x: auto; max-height: 210px; white-space: pre-wrap; word-break: break-word; margin: 0; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 999px; font: 600 13.5px var(--sans); cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+      .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .btn-sm { padding: 7px 13px; font-size: 12.5px; }
+      .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+      .sim-box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 16px; }
+      .cta-banner { margin: 28px 0; padding: 26px; border-radius: 24px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+      .cta-banner h2 { margin: 0 0 6px; font-size: 21px; color: #fff; }
+      .cta-banner p { margin: 0; color: #d1d5db; font-size: 14.5px; max-width: 58ch; }
+
+      .faq { margin: 36px 0 48px; }
+      .faq h2 { font-size: 24px; margin: 0 0 16px; letter-spacing: -0.025em; }
+      .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 820px) { .faq-grid { grid-template-columns: 1fr; } }
+      .faq-card { background: var(--bg-alt); border-radius: 18px; padding: 18px; }
+      .faq-card h3 { font-size: 15.5px; margin: 0 0 8px; }
+      .faq-card p { font-size: 14px; color: var(--ink-2); margin: 0; }
+
+      footer.site { border-top: 1px solid #ececf0; padding: 28px 0 42px; color: var(--ink-2); font-size: 13.5px; }
+      footer.site .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+      footer.site .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+      footer.site .foot-links a { color: var(--ink-2); }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a class="wordmark" href="/">StableCart<i></i></a>
+        <nav class="links" aria-label="Primary">
+          <a href="/tools/">All Tools</a>
+          <a href="/eu-ai-act-checker/">EU AI Act Art. 50</a>
+          <a href="/dpp-generator/">EU DPP Passport</a>
+          <a href="/webmcp-builder/" class="current">WebMCP Studio</a>
+          <a href="/ai-audit/">AI Audit</a>
+          <a href="/chatgpt-feed-validator/">ChatGPT Feed</a>
+        </nav>
+        <a class="nav-cta" href="/checkout/">Pro Tools</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Chrome 146+ WebMCP · Schema.org MerchantReturnPolicy · Google UCP</p>
+        <h1>WebMCP &amp; Return Policy Agent Studio</h1>
+        <p class="lede">
+          Generate a single drop-in <code>document.modelContext.registerTool()</code> runtime script, valid <code>MerchantReturnPolicy</code> JSON-LD, and a <code>/.well-known/ucp</code> manifest so AI agents can query your store cleanly without scraping.
+        </p>
+        <span class="status-pill" id="browser-webmcp-status">Checking browser WebMCP capability...</span>
+      </section>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Store &amp; Return Policy Configuration</h2>
+          <div class="form-2">
+            <div class="field">
+              <label for="m-name">Store Name</label>
+              <input id="m-name" type="text" value="Nordic Gear Studio" />
+            </div>
+            <div class="field">
+              <label for="m-url">Store Origin URL</label>
+              <input id="m-url" type="url" value="https://shop.example.eu" />
+            </div>
+          </div>
+          <div class="form-2">
+            <div class="field">
+              <label for="m-platform">Platform Adapter</label>
+              <select id="m-platform">
+                <option value="shopify">Shopify (/search/suggest.json + /products.json)</option>
+                <option value="woocommerce">WooCommerce (/wp-json/wc/store/v1/products)</option>
+                <option value="webflow">Webflow + ShopFlow Sync</option>
+                <option value="framer">Framer Custom Store</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-countries">Applicable Countries (ISO-2, comma-separated)</label>
+              <input id="m-countries" type="text" value="DE, AT, FR, NL, BE" />
+            </div>
+          </div>
+          <div class="form-2">
+            <div class="field">
+              <label for="m-days">Return Window (Days)</label>
+              <input id="m-days" type="number" min="0" max="365" value="30" />
+            </div>
+            <div class="field">
+              <label for="m-fees">Return Fees Policy</label>
+              <select id="m-fees">
+                <option value="https://schema.org/FreeReturn">Free Return</option>
+                <option value="https://schema.org/ReturnShippingFees">Customer Pays Return Shipping</option>
+                <option value="https://schema.org/RestockingFees">Restocking Fee Applies</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-2">
+            <div class="field">
+              <label for="m-method">Return Method</label>
+              <select id="m-method">
+                <option value="https://schema.org/ReturnByMail">Return by Mail</option>
+                <option value="https://schema.org/ReturnInStore">Return In Store</option>
+                <option value="https://schema.org/ReturnAtKiosk">Return at Kiosk</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-policy-url">Human Return Policy URL</label>
+              <input id="m-policy-url" type="url" value="https://shop.example.eu/policies/refund-policy" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="m-exclusions">Final-Sale / Non-Returnable Categories</label>
+            <input id="m-exclusions" type="text" value="Custom engraved items, opened hygiene products, digital gift cards" />
+          </div>
+
+          <div class="sim-box">
+            <strong style="font-size:14px;">Interactive AI Agent Tool Call Simulator</strong>
+            <p style="font-size:12.5px;color:var(--ink-2);margin:4px 0 10px;">Test the exact structured payload an AI shopping agent receives from your generated WebMCP tools.</p>
+            <div class="actions-row" style="margin-top:0;">
+              <button class="btn btn-primary btn-sm" id="btn-sim-return" type="button">Run get_return_policy()</button>
+              <button class="btn btn-sm" id="btn-sim-search" type="button">Run search_products("jacket")</button>
+              <button class="btn btn-dark btn-sm" id="btn-dl-bundle" type="button">Download Full Bundle (.json) [Pro]</button>
+            </div>
+            <pre class="code-box" id="sim-output" style="margin-top:10px;max-height:160px;">Click a tool button above to simulate an agent call.</pre>
+          </div>
+        </div>
+
+        <div class="card alt">
+          <h2>Generated Agent Commerce Outputs</h2>
+          <p id="copy-msg" style="font-size:13px;color:var(--ok);font-weight:600;min-height:18px;margin:0 0 8px;"></p>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin:0;">1. WebMCP Drop-In Script (&lt;/body&gt;)</h3>
+            <button class="btn btn-sm" id="btn-copy-webmcp" type="button">Copy Script</button>
+          </div>
+          <pre class="code-box" id="out-webmcp" style="margin-top:6px;"></pre>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+            <h3 style="margin:0;">2. Schema.org MerchantReturnPolicy JSON-LD (&lt;head&gt;)</h3>
+            <button class="btn btn-sm" id="btn-copy-return" type="button">Copy JSON-LD</button>
+          </div>
+          <pre class="code-box" id="out-return" style="margin-top:6px;"></pre>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+            <h3 style="margin:0;">3. Google UCP Discovery Manifest (/.well-known/ucp)</h3>
+            <button class="btn btn-sm" id="btn-copy-ucp" type="button">Copy UCP JSON</button>
+          </div>
+          <pre class="code-box" id="out-ucp" style="margin-top:6px;"></pre>
+        </div>
+      </div>
+
+      <section class="cta-banner">
+        <div>
+          <h2>Fantom Studio Pro All-Access License (Paddle Billing)</h2>
+          <p>Free tier generates and copies all 3 snippets for your store. Unlock 1-click full multi-file agency bundles, unlimited DPP batches, EU AI Act logs, Framer Plugin, and Chrome Inspector Pro (&#8364;9/mo or &#8364;49/yr).</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+            <input id="pro-key-input" type="text" placeholder="FCI-XXXX-XXXX-XXXX-XXXX" style="padding:9px 12px;border-radius:10px;border:1px solid #374151;background:#1f2937;color:#fff;font:13.5px var(--mono);width:240px;" />
+            <button class="btn btn-primary btn-sm" id="btn-verify-pro" type="button">Activate Pro Key</button>
+            <span id="pro-status-badge" style="font-size:12.5px;color:#93c5fd;font-weight:600;">Free Tier (single-store snippet generator)</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="/checkout/?product=fantom-pro&amp;source=webmcp-studio">Buy Pro Key (Paddle) &rarr;</a>
+          <a class="btn" href="/ai-audit/">Run Live AI Store Audit</a>
+        </div>
+      </section>
+
+      <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <div class="faq-card">
+            <h3>What is WebMCP (document.modelContext) and why do online stores need it?</h3>
+            <p>WebMCP is the emerging Chrome and W3C browser standard that lets websites register structured, machine-readable tools directly for AI agents instead of relying on fragile DOM scraping. Our generated script uses safe feature detection so older browsers are unaffected.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Why is MerchantReturnPolicy JSON-LD important for ChatGPT Shopping and Google AI Mode?</h3>
+            <p>Most SMB stores publish Product price schema but omit machine-readable return windows, restocking fees, and final-sale rules. Adding valid Schema.org MerchantReturnPolicy JSON-LD helps AI shopping agents answer return questions accurately and reduces post-purchase disputes.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Does the generated bundle work on Webflow, Framer, Shopify, and WooCommerce?</h3>
+            <p>Yes. The WebMCP runtime script and MerchantReturnPolicy JSON-LD are pure drop-in code blocks with zero external dependencies, compatible with Shopify theme.liquid, WooCommerce headers, Webflow Custom Code, and Framer Site Settings.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div>&copy; 2026 Fantom Studio &middot; Built for Chrome WebMCP, Schema.org, and UCP readiness.</div>
+        <div class="foot-links">
+          <a href="/tools/">All Tools</a>
+          <a href="/eu-ai-act-checker/">EU AI Act Art. 50</a>
+          <a href="/dpp-generator/">EU DPP Generator</a>
+          <a href="/ai-audit/">AI Audit</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="mailto:fedja@rugbuster.io">fedja@rugbuster.io</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const $ = (id) => document.getElementById(id);
+        const hasDocMc = Boolean(typeof document !== 'undefined' && document.modelContext && typeof document.modelContext.registerTool === 'function');
+        const hasNavMc = Boolean(typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function');
+        const st = $('browser-webmcp-status');
+        if (hasDocMc || hasNavMc) {
+          st.style.background = '#dcfce7';
+          st.style.color = '#166534';
+          st.textContent = 'Native Browser WebMCP API Detected (' + (hasDocMc ? 'document.modelContext' : 'navigator.modelContext') + ')';
+        } else {
+          st.textContent = 'Standard Browser Mode (Feature-Detected Fallback Active — Simulator Ready)';
+        }
+
+        const PRO_STORAGE_KEY = 'fantom_pro_license_v1';
+        let proActive = false;
+        function setProUi(active, plan) {
+          proActive = Boolean(active);
+          const b = $('pro-status-badge');
+          if (!b) return;
+          if (proActive) {
+            b.style.color = '#86efac';
+            b.textContent = 'Pro Active (' + (plan || 'All-Access') + ') — Full agency export unlocked';
+          } else {
+            b.style.color = '#93c5fd';
+            b.textContent = 'Free Tier (single-store snippet generator)';
+          }
+        }
+        try {
+          const saved = JSON.parse(localStorage.getItem(PRO_STORAGE_KEY) || 'null');
+          if (saved && saved.valid && saved.licenseKey) {
+            $('pro-key-input').value = saved.licenseKey;
+            setProUi(true, saved.planTier || 'Pro');
+          }
+        } catch {}
+
+        $('btn-verify-pro').addEventListener('click', async () => {
+          const key = $('pro-key-input').value.trim().toUpperCase();
+          const b = $('pro-status-badge');
+          if (!/^FCI-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
+            b.style.color = '#fca5a5';
+            b.textContent = 'Invalid format — expected FCI-XXXX-XXXX-XXXX-XXXX';
+            return;
+          }
+          b.style.color = '#fde68a';
+          b.textContent = 'Verifying license with Paddle backend...';
+          try {
+            const r = await fetch('https://shopflow-sync-web-production.up.railway.app/api/public/extension-license/verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ licenseKey: key })
+            });
+            const data = await r.json().catch(() => ({}));
+            if (r.ok && data.valid) {
+              localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify({ valid: true, licenseKey: key, planTier: data.planTier || 'pro', verifiedAt: Date.now() }));
+              setProUi(true, data.planTier || 'pro');
+            } else {
+              localStorage.removeItem(PRO_STORAGE_KEY);
+              setProUi(false);
+              b.style.color = '#fca5a5';
+              b.textContent = data.error || 'License key not found or inactive';
+            }
+          } catch {
+            b.style.color = '#fca5a5';
+            b.textContent = 'Network error checking license.';
+          }
+        });
+
+        function safeUrl(u, fallback) {
+          try {
+            const p = new URL(String(u || '').trim());
+            if (p.protocol === 'https:' || p.protocol === 'http:') return p.href.replace(/\/+$/, '');
+          } catch {}
+          return fallback;
+        }
+
+        function getConfig() {
+          const name = $('m-name').value.trim() || 'Online Store';
+          const origin = safeUrl($('m-url').value, 'https://shop.example.eu');
+          const platform = $('m-platform').value;
+          const countries = $('m-countries').value.split(',').map((s) => s.trim().toUpperCase()).filter((s) => /^[A-Z]{2}$/.test(s));
+          const days = Math.max(0, Math.min(365, Number($('m-days').value || 30)));
+          const fees = $('m-fees').value;
+          const method = $('m-method').value;
+          const policyUrl = safeUrl($('m-policy-url').value, origin + '/policies/refund-policy');
+          const exclusions = $('m-exclusions').value.split(',').map((s) => s.trim()).filter(Boolean);
+          const searchEndpoint = platform === 'shopify'
+            ? origin + '/search/suggest.json?q='
+            : platform === 'woocommerce'
+              ? origin + '/wp-json/wc/store/v1/products?search='
+              : origin + '/api/products?q=';
+          return { name, origin, platform, countries: countries.length ? countries : ['DE'], days, fees, method, policyUrl, exclusions, searchEndpoint };
+        }
+
+        function buildOutputs() {
+          const c = getConfig();
+          const returnPolicyObj = {
+            '@context': 'https://schema.org',
+            '@type': 'MerchantReturnPolicy',
+            name: c.name + ' Return Policy',
+            url: c.policyUrl,
+            applicableCountry: c.countries,
+            returnPolicyCategory: c.days > 0 ? 'https://schema.org/MerchantReturnFiniteReturnWindow' : 'https://schema.org/MerchantReturnNotPermitted',
+            merchantReturnDays: c.days,
+            returnMethod: c.method,
+            returnFees: c.fees,
+            additionalProperty: c.exclusions.length ? [{ '@type': 'PropertyValue', name: 'finalSaleExclusions', value: c.exclusions.join('; ') }] : undefined
+          };
+
+          const ucpManifest = {
+            ucp: {
+              version: '2026-01-11',
+              merchant: { name: c.name, origin: c.origin, platform: c.platform },
+              capabilities: [
+                { name: 'dev.ucp.shopping.catalog', version: '2026-01-11', endpoint: c.searchEndpoint },
+                { name: 'dev.ucp.shopping.return_policy', version: '2026-01-11', policyUrl: c.policyUrl, returnWindowDays: c.days, countries: c.countries }
+              ]
+            }
+          };
+
+          const webmcpScript = [
+            '<!-- Fantom Studio WebMCP Storefront Bridge (Safe Feature Detection) -->',
+            '<script>',
+            '(function(){',
+            '  var mc = (typeof document !== "undefined" && document.modelContext) || (typeof navigator !== "undefined" && navigator.modelContext);',
+            '  if (!mc || typeof mc.registerTool !== "function") return;',
+            '  var RETURN_POLICY = ' + JSON.stringify({ store: c.name, returnDays: c.days, countries: c.countries, fees: c.fees, method: c.method, exclusions: c.exclusions, policyUrl: c.policyUrl }) + ';',
+            '  mc.registerTool({',
+            '    name: "get_return_policy",',
+            '    description: "Returns structured return window days, return fees, countries, and final-sale exclusions for ' + c.name.replace(/"/g, '') + '.",',
+            '    annotations: { readOnlyHint: true },',
+            '    inputSchema: { type: "object", properties: { country: { type: "string", description: "Optional ISO-2 country code" } } },',
+            '    execute: async function(args) {',
+            '      var cc = (args && args.country || "").toUpperCase();',
+            '      return { supported: !cc || RETURN_POLICY.countries.includes(cc), policy: RETURN_POLICY };',
+            '    }',
+            '  });',
+            '  mc.registerTool({',
+            '    name: "search_products",',
+            '    description: "Searches live storefront catalog for matching products and returns titles, prices, and URLs.",',
+            '    annotations: { readOnlyHint: true },',
+            '    inputSchema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] },',
+            '    execute: async function(args) {',
+            '      var q = encodeURIComponent(String((args && args.query) || "").slice(0, 80));',
+            '      var res = await fetch(' + JSON.stringify(c.searchEndpoint) + ' + q);',
+            '      return { ok: res.ok, status: res.status, data: res.ok ? await res.json() : null };',
+            '    }',
+            '  });',
+            '})();',
+            '</' + 'script>'
+          ].join('\n');
+
+          const returnSnippet = '<script type="application/ld+json">\n' + JSON.stringify(returnPolicyObj, null, 2) + '\n</' + 'script>';
+          const ucpText = JSON.stringify(ucpManifest, null, 2);
+
+          $('out-webmcp').textContent = webmcpScript;
+          $('out-return').textContent = returnSnippet;
+          $('out-ucp').textContent = ucpText;
+          return { c, webmcpScript, returnPolicyObj, ucpManifest };
+        }
+
+        ['m-name', 'm-url', 'm-platform', 'm-countries', 'm-days', 'm-fees', 'm-method', 'm-policy-url', 'm-exclusions'].forEach((id) => {
+          $(id).addEventListener('input', buildOutputs);
+          $(id).addEventListener('change', buildOutputs);
+        });
+        buildOutputs();
+
+        function copyOut(text, label) {
+          navigator.clipboard.writeText(text).then(() => { $('copy-msg').textContent = label + ' copied.'; }).catch(() => { $('copy-msg').textContent = 'Select and copy from the code box.'; });
+        }
+        $('btn-copy-webmcp').addEventListener('click', () => copyOut($('out-webmcp').textContent, 'WebMCP script'));
+        $('btn-copy-return').addEventListener('click', () => copyOut($('out-return').textContent, 'MerchantReturnPolicy JSON-LD'));
+        $('btn-copy-ucp').addEventListener('click', () => copyOut($('out-ucp').textContent, 'UCP manifest'));
+
+        $('btn-sim-return').addEventListener('click', () => {
+          const { c } = buildOutputs();
+          $('sim-output').textContent = JSON.stringify({
+            tool: 'get_return_policy',
+            input: { country: c.countries[0] },
+            output: {
+              supported: true,
+              policy: { store: c.name, returnDays: c.days, countries: c.countries, fees: c.fees, method: c.method, exclusions: c.exclusions, policyUrl: c.policyUrl }
+            }
+          }, null, 2);
+        });
+
+        $('btn-sim-search').addEventListener('click', () => {
+          const { c } = buildOutputs();
+          $('sim-output').textContent = JSON.stringify({
+            tool: 'search_products',
+            input: { query: 'jacket' },
+            simulatedRequest: c.searchEndpoint + 'jacket',
+            annotations: { readOnlyHint: true },
+            status: 'ready_for_agent_execution'
+          }, null, 2);
+        });
+
+        $('btn-dl-bundle').addEventListener('click', () => {
+          if (!proActive) {
+            alert('Full multi-file agency bundle export requires an active Fantom Pro license key (Paddle). Activate below or copy individual snippets free above.');
+            return;
+          }
+          const built = buildOutputs();
+          const blob = new Blob([JSON.stringify({
+            schema: 'fantom-webmcp-ucp-bundle/v1',
+            exportedAt: new Date().toISOString(),
+            webmcpScript: built.webmcpScript,
+            merchantReturnPolicyJsonLd: built.returnPolicyObj,
+            ucpManifest: built.ucpManifest
+          }, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'fantom-webmcp-ucp-bundle.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        });
+      })();
+    </script>
+  </body>
+</html>

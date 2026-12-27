@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free EU AI Act Article 50 Compliance Studio, Badge Generator &amp; Audit Log — Fantom Studio</title>
+    <meta name="description" content="Comply with EU AI Act Article 50 (in force August 2, 2026). Run a live readiness check, generate a 1-line chatbot &amp; AI content disclosure widget + Schema.org/IPTC JSON-LD, and export human-review editorial logs 100% locally." />
+    <link rel="canonical" href="https://www.stablecart.org/eu-ai-act-checker/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.stablecart.org/eu-ai-act-checker/" />
+    <meta property="og:title" content="EU AI Act Article 50 Compliance Studio &amp; 1-Line Disclosure Widget" />
+    <meta property="og:description" content="Audit Article 50 obligations, generate multilingual EU AI chatbot &amp; synthetic media labels + Schema.org JSON-LD, and export editorial human-review evidence packs privately in your browser." />
+    <meta property="og:image" content="https://www.stablecart.org/og.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "EU AI Act Article 50 Compliance Studio",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "url": "https://www.stablecart.org/eu-ai-act-checker/",
+            "publisher": { "@type": "Organization", "name": "Fantom Studio", "url": "https://www.stablecart.org/tools/" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "When did EU AI Act Article 50 transparency rules take effect?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Article 50 of the EU AI Act took full effect on August 2, 2026. Websites, stores, and publishers serving EU users must clearly disclose direct AI chatbot interactions, synthetic deepfake media, and AI-generated public-interest text unless a human editor takes editorial responsibility."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the 1-line widget work on WordPress, Shopify, Webflow, and Framer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The generated snippet is pure vanilla HTML, CSS, and JavaScript with zero external dependencies or cookies. You can paste it into Webflow Custom Code, Framer Site Settings, Shopify theme.liquid, or a WordPress HTML block."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my compliance checklists or editorial review logs uploaded to any server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Everything runs 100% locally in your browser and saves only to your device localStorage. You can export your editorial human-review log as JSON, CSV, or printable PDF at any time."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff; --bg-alt: #f5f5f7; --ink: #1d1d1f; --ink-2: #6e6e73;
+        --line: #d2d2d7; --accent: #4f6ef7; --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+        --grad: linear-gradient(135deg, #6d5dfc 0%, #3b82f6 55%, #22d3ee 100%);
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+        --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+      header.nav { position: sticky; top: 0; z-index: 20; background: rgba(250,250,252,.86); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(210,210,215,.55); }
+      header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; }
+      .wordmark { font-weight: 700; letter-spacing: -0.045em; color: var(--ink); font-size: 19px; text-decoration: none; }
+      .wordmark i { display: inline-block; width: .2em; height: .2em; border-radius: 50%; background: var(--grad); margin-left: .045em; vertical-align: baseline; }
+      nav.links { display: flex; gap: 18px; align-items: center; }
+      nav.links a { color: var(--ink); font-size: 13px; opacity: .82; white-space: nowrap; }
+      nav.links a.current { opacity: 1; font-weight: 600; color: var(--accent); }
+      .nav-cta { padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+      .nav-cta:hover { text-decoration: none; opacity: .88; }
+      @media (max-width: 760px) {
+        header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 0; row-gap: 0; }
+        header.nav nav.links { display: flex; order: 3; flex: 1 0 100%; gap: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; white-space: nowrap; padding: 9px 0 10px; margin-top: 8px; border-top: 1px solid rgba(210,210,215,.55); font-size: 13px; }
+        header.nav nav.links::-webkit-scrollbar { display: none; }
+      }
+
+      .hero { padding: 48px 0 22px; text-align: center; }
+      .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+      h1 { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.08; letter-spacing: -0.035em; margin: 0 auto 14px; max-width: 24ch; }
+      .lede { font-size: 17px; color: var(--ink-2); max-width: 64ch; margin: 0 auto 20px; }
+      .privacy-pill { display: inline-block; padding: 5px 13px; border-radius: 999px; background: #ecfdf5; color: #166534; font-size: 12.5px; font-weight: 600; }
+
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 24px 0 22px; }
+      .tab-btn { appearance: none; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: 600 14px var(--sans); padding: 10px 18px; border-radius: 999px; cursor: pointer; transition: all .15s; }
+      .tab-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .tab-panel { display: none; }
+      .tab-panel.active { display: block; }
+
+      .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; margin-bottom: 26px; }
+      @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; min-width: 0; }
+      .card.alt { background: var(--bg-alt); }
+      .card h2 { font-size: 19px; margin: 0 0 12px; letter-spacing: -0.02em; }
+      .card h3 { font-size: 15px; margin: 16px 0 8px; }
+
+      .q-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #e5e5ea; border-radius: 14px; margin-bottom: 10px; background: #fff; cursor: pointer; }
+      .q-row input[type="checkbox"] { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+      .q-row strong { display: block; font-size: 14.5px; }
+      .q-row span { display: block; font-size: 13px; color: var(--ink-2); }
+
+      .score-box { display: flex; align-items: center; gap: 18px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+      .score-ring { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: #fff; background: var(--grad); flex-shrink: 0; }
+      .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+      .pill-ok { background: #dcfce7; color: #166534; }
+      .pill-warn { background: #fef3c7; color: #92400e; }
+      .pill-bad { background: #fee2e2; color: #991b1b; }
+
+      .check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+      .check-item { background: #fff; border: 1px solid #e5e5ea; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; }
+      .check-item header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--ink); }
+      .field input, .field select, .field textarea { width: 100%; font: 14.5px var(--sans); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; color: var(--ink); }
+      .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 560px) { .form-2 { grid-template-columns: 1fr; } }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font: 600 13.5px var(--sans); cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+      .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .btn-primary:hover { opacity: .92; text-decoration: none; }
+      .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .btn-sm { padding: 7px 13px; font-size: 12.5px; }
+      .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+      .preview-stage { position: relative; min-height: 170px; background: linear-gradient(180deg, #fafafa 0%, #eef2ff 100%); border: 1px solid #d7defe; border-radius: 18px; padding: 18px; overflow: hidden; margin-bottom: 14px; }
+      .code-box { background: #111827; color: #e5e7eb; border-radius: 14px; padding: 14px; font: 12.5px/1.55 var(--mono); overflow-x: auto; max-height: 240px; white-space: pre-wrap; word-break: break-word; margin: 0; }
+
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      th, td { padding: 10px 8px; border-bottom: 1px solid #ececf0; text-align: left; vertical-align: top; }
+      th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+      .table-wrap { overflow-x: auto; }
+
+      .cta-banner { margin: 28px 0; padding: 26px; border-radius: 24px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+      .cta-banner h2 { margin: 0 0 6px; font-size: 21px; color: #fff; }
+      .cta-banner p { margin: 0; color: #d1d5db; font-size: 14.5px; max-width: 58ch; }
+
+      .faq { margin: 36px 0 48px; }
+      .faq h2 { font-size: 24px; margin: 0 0 16px; letter-spacing: -0.025em; }
+      .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 820px) { .faq-grid { grid-template-columns: 1fr; } }
+      .faq-card { background: var(--bg-alt); border-radius: 18px; padding: 18px; }
+      .faq-card h3 { font-size: 15.5px; margin: 0 0 8px; }
+      .faq-card p { font-size: 14px; color: var(--ink-2); margin: 0; }
+
+      footer.site { border-top: 1px solid #ececf0; padding: 28px 0 42px; color: var(--ink-2); font-size: 13.5px; }
+      footer.site .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+      footer.site .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+      footer.site .foot-links a { color: var(--ink-2); }
+
+      @media print {
+        header.nav, .tabs, .no-print, .cta-banner, .faq, footer.site { display: none !important; }
+        .tab-panel { display: block !important; }
+        #panel-audit, #panel-widget { display: none !important; }
+        #panel-log { display: block !important; }
+        .card { border: 1px solid #ccc; box-shadow: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a class="wordmark" href="/">StableCart<i></i></a>
+        <nav class="links" aria-label="Primary">
+          <a href="/tools/">All Tools</a>
+          <a href="/eu-ai-act-checker/" class="current">EU AI Act Art. 50</a>
+          <a href="/dpp-generator/">EU DPP Passport</a>
+          <a href="/webmcp-builder/">WebMCP Studio</a>
+          <a href="/e-invoice-viewer/">E-Invoice Viewer</a>
+          <a href="/ai-audit/">AI Audit</a>
+        </nav>
+        <a class="nav-cta" href="/checkout/">Pro Tools</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">EU AI Act (Regulation 2024/1689) · In Force Since August 2, 2026</p>
+        <h1>EU AI Act Article 50 Compliance Studio</h1>
+        <p class="lede">
+          Check your exact Article 50 obligations, generate a zero-dependency 1-line chatbot &amp; AI content disclosure widget with Schema.org / IPTC metadata, and maintain an exportable human-review editorial audit log.
+        </p>
+        <span class="privacy-pill">100% Local in Browser · Zero Cookies · Works on WordPress, Shopify, Webflow &amp; Framer</span>
+      </section>
+
+      <div class="tabs no-print" role="tablist">
+        <button class="tab-btn active" data-tab="audit" role="tab" aria-selected="true">1. Article 50 Readiness Check</button>
+        <button class="tab-btn" data-tab="widget" role="tab" aria-selected="false">2. 1-Line Disclosure Widget &amp; JSON-LD</button>
+        <button class="tab-btn" data-tab="log" role="tab" aria-selected="false">3. Editorial Human-Review Log (Art. 50(4))</button>
+      </div>
+
+      <!-- TAB 1: AUDIT -->
+      <section id="panel-audit" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Select What Your Site or Store Uses</h2>
+            <p style="font-size:13.5px;color:var(--ink-2);margin-top:0;">Toggle the AI features active on your EU-facing website to compute exact Article 50 deployer rules and required proofs.</p>
+            <label class="q-row">
+              <input type="checkbox" id="q-chatbot" checked />
+              <div><strong>AI Chatbot / Support Assistant (Art. 50(1))</strong><span>Site offers live chat, AI FAQ bot, or conversational shopping assistant.</span></div>
+            </label>
+            <label class="q-row">
+              <input type="checkbox" id="q-chatbot-disclosed" />
+              <div><strong>Upfront Chatbot Disclosure Active</strong><span>Users are explicitly informed they are interacting with an AI system before or at first interaction.</span></div>
+            </label>
+            <label class="q-row">
+              <input type="checkbox" id="q-synthetic" checked />
+              <div><strong>AI-Generated Models, Product Photos, or Synthetic Video/Audio (Art. 50(2) &amp; 50(4))</strong><span>Uses synthetic spokespeople, virtual try-on deepfakes, or realistic AI media.</span></div>
+            </label>
+            <label class="q-row">
+              <input type="checkbox" id="q-synthetic-labeled" />
+              <div><strong>Visible AI Badge + Machine-Readable Metadata Present</strong><span>Visible first-exposure badge and IPTC/Schema.org metadata preserved on published assets.</span></div>
+            </label>
+            <label class="q-row">
+              <input type="checkbox" id="q-public-text" />
+              <div><strong>AI-Drafted Public-Interest Articles (Health, Finance, Policy, Safety)</strong><span>Publishes AI-generated text informing the public on matters of public interest.</span></div>
+            </label>
+            <label class="q-row">
+              <input type="checkbox" id="q-human-review" />
+              <div><strong>Documented Human Editorial Review &amp; Responsibility (Art. 50(4) Exemption)</strong><span>Named human editor reviews and approves each public-interest article with timestamped log.</span></div>
+            </label>
+          </div>
+
+          <div class="card alt">
+            <h2>Compliance Readiness Result</h2>
+            <div class="score-box">
+              <div class="score-ring" id="audit-score">0%</div>
+              <div>
+                <div id="audit-badge"><span class="pill pill-warn">Action Needed</span></div>
+                <div id="audit-summary" style="font-size:14px;color:var(--ink-2);margin-top:6px;">Select your stack to calculate obligations.</div>
+              </div>
+            </div>
+            <ul class="check-list" id="audit-actions"></ul>
+            <div class="actions-row">
+              <button class="btn btn-primary" id="btn-jump-widget" type="button">Generate Disclosure Snippet &rarr;</button>
+              <button class="btn" id="btn-jump-log" type="button">Open Editorial Audit Log</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WIDGET GENERATOR -->
+      <section id="panel-widget" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Configure Disclosure Widget &amp; Metadata</h2>
+            <div class="form-2">
+              <div class="field">
+                <label for="w-lang">EU Language Preset</label>
+                <select id="w-lang">
+                  <option value="en">English (EN)</option>
+                  <option value="de">Deutsch (DE)</option>
+                  <option value="fr">Fran&ccedil;ais (FR)</option>
+                  <option value="es">Espa&ntilde;ol (ES)</option>
+                  <option value="it">Italiano (IT)</option>
+                  <option value="sr">Srpski (SR)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="w-mode">Disclosure Mode</label>
+                <select id="w-mode">
+                  <option value="chatbot">Art. 50(1) Chatbot First-Interaction Pill</option>
+                  <option value="media">Art. 50(4) Synthetic Media / AI Content Badge</option>
+                  <option value="both">Combined Chatbot + AI Content Badge</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-2">
+              <div class="field">
+                <label for="w-org">Company / Store Name</label>
+                <input id="w-org" type="text" value="Acme EU Store GmbH" />
+              </div>
+              <div class="field">
+                <label for="w-policy">AI Transparency Policy URL</label>
+                <input id="w-policy" type="url" value="https://example.eu/ai-transparency" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="w-page-url">Canonical Page URL (for Schema.org JSON-LD)</label>
+              <input id="w-page-url" type="url" value="https://example.eu/collections/spring" />
+            </div>
+            <div class="field">
+              <label for="w-custom-text">Disclosure Copy (auto-filled per language, editable)</label>
+              <textarea id="w-custom-text" rows="2"></textarea>
+            </div>
+            <div class="actions-row">
+              <button class="btn btn-primary" id="btn-copy-widget" type="button">Copy 1-Line HTML/JS Snippet</button>
+              <button class="btn" id="btn-copy-jsonld" type="button">Copy Schema.org + IPTC JSON-LD</button>
+            </div>
+            <p id="copy-status" style="font-size:13px;color:var(--ok);font-weight:600;min-height:18px;margin:8px 0 0;"></p>
+          </div>
+
+          <div class="card alt">
+            <h2>Live Visual Preview</h2>
+            <div class="preview-stage" id="widget-preview"></div>
+            <h3>1. Drop-In HTML/JS Snippet (Paste before &lt;/body&gt;)</h3>
+            <pre class="code-box" id="code-widget"></pre>
+            <h3>2. Machine-Readable Schema.org + IPTC Metadata (&lt;head&gt;)</h3>
+            <pre class="code-box" id="code-jsonld"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EDITORIAL LOG -->
+      <section id="panel-log" class="tab-panel">
+        <div class="card" style="margin-bottom:20px;">
+          <h2>Add Editorial Human-Review Record (Art. 50(4) Evidence)</h2>
+          <p style="font-size:13.5px;color:var(--ink-2);margin-top:0;">Under Article 50(4), AI-assisted public-interest text is exempt from mandatory labeling only when a natural or legal person exercises human review and assumes editorial responsibility. Log every approved revision below.</p>
+          <div class="form-2 no-print">
+            <div class="field">
+              <label for="l-url">Page Path or CMS Slug</label>
+              <input id="l-url" type="text" placeholder="/blog/eu-battery-guide-2027" />
+            </div>
+            <div class="field">
+              <label for="l-type">Content Type</label>
+              <select id="l-type">
+                <option value="Public-interest article">Public-interest article</option>
+                <option value="Product description / health claim">Product description / health claim</option>
+                <option value="Synthetic visual / campaign media">Synthetic visual / campaign media</option>
+                <option value="Chatbot knowledge base">Chatbot knowledge base</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="l-reviewer">Human Reviewer Name &amp; Role</label>
+              <input id="l-reviewer" type="text" placeholder="Elena Novak, Managing Editor" />
+            </div>
+            <div class="field">
+              <label for="l-decision">Compliance Decision</label>
+              <select id="l-decision">
+                <option value="Human-reviewed (Art. 50(4) editorial exemption)">Human-reviewed (Art. 50(4) editorial exemption)</option>
+                <option value="Published with visible EU AI label">Published with visible EU AI label</option>
+                <option value="Rejected — requires manual rewrite">Rejected — requires manual rewrite</option>
+              </select>
+            </div>
+          </div>
+          <div class="field no-print">
+            <label for="l-notes">AI Tool Used &amp; Verification Notes</label>
+            <input id="l-notes" type="text" placeholder="Drafted with Gemini Flash; facts &amp; regulatory dates verified manually." />
+          </div>
+          <div class="actions-row no-print">
+            <button class="btn btn-primary" id="btn-add-log" type="button">+ Add Review Record</button>
+            <button class="btn" id="btn-export-csv" type="button">Export Evidence CSV</button>
+            <button class="btn" id="btn-export-json" type="button">Export Evidence JSON</button>
+            <button class="btn btn-dark" id="btn-print-log" type="button">Print / Save PDF Pack</button>
+            <button class="btn btn-sm" id="btn-load-sample-log" type="button">Load Sample Entries</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <h2 style="margin:0;">EU AI Act Article 50 Editorial Compliance Register</h2>
+            <span class="pill pill-ok" id="log-count">0 records</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date (UTC)</th>
+                  <th>Page / Slug</th>
+                  <th>Type</th>
+                  <th>Human Reviewer</th>
+                  <th>Decision</th>
+                  <th>Notes</th>
+                  <th class="no-print">Action</th>
+                </tr>
+              </thead>
+              <tbody id="log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-banner no-print">
+        <div>
+          <h2>Fantom Studio Pro License (Paddle Billing)</h2>
+          <p>Free tier covers readiness audits, 1-line widgets, and up to 3 editorial log records. Unlock unlimited agency records, white-label PDF handoff header, and all Fantom Pro tools (Chrome Inspector, EU DPP Batch, WebMCP, Framer Plugin) with one Paddle Pro key (&#8364;9/mo or &#8364;49/yr).</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+            <input id="pro-key-input" type="text" placeholder="FCI-XXXX-XXXX-XXXX-XXXX" style="padding:9px 12px;border-radius:10px;border:1px solid #374151;background:#1f2937;color:#fff;font:13.5px var(--mono);width:240px;" />
+            <button class="btn btn-primary btn-sm" id="btn-verify-pro" type="button">Activate Pro Key</button>
+            <span id="pro-status-badge" style="font-size:12.5px;color:#93c5fd;font-weight:600;">Free Tier (max 3 log records)</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="/checkout/?product=fantom-pro&amp;source=eu-ai-act">Buy Pro Key (Paddle) &rarr;</a>
+          <a class="btn" href="/dpp-generator/">Try EU DPP Passport Studio</a>
+        </div>
+      </section>
+
+      <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <div class="faq-card">
+            <h3>When did EU AI Act Article 50 transparency rules take effect?</h3>
+            <p>Article 50 of the EU AI Act took full effect on August 2, 2026. Websites, stores, and publishers serving EU users must clearly disclose direct AI chatbot interactions, synthetic deepfake media, and AI-generated public-interest text unless a human editor takes editorial responsibility.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Does the 1-line widget work on WordPress, Shopify, Webflow, and Framer?</h3>
+            <p>Yes. The generated snippet is pure vanilla HTML, CSS, and JavaScript with zero external dependencies or cookies. You can paste it into Webflow Custom Code, Framer Site Settings, Shopify theme.liquid, or a WordPress HTML block.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Are my compliance checklists or editorial review logs uploaded to any server?</h3>
+            <p>No. Everything runs 100% locally in your browser and saves only to your device localStorage. You can export your editorial human-review log as JSON, CSV, or printable PDF at any time.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div>&copy; 2026 Fantom Studio &middot; Informational engineering tool, not formal legal advice.</div>
+        <div class="foot-links">
+          <a href="/tools/">All Tools</a>
+          <a href="/dpp-generator/">EU DPP Generator</a>
+          <a href="/webmcp-builder/">WebMCP Builder</a>
+          <a href="/e-invoice-viewer/">E-Invoice Viewer</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="mailto:fedja@rugbuster.io">fedja@rugbuster.io</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const LANG_COPY = {
+          en: {
+            chatbot: 'AI Assistant Notice: You are interacting with an automated AI system (EU AI Act Art. 50).',
+            media: 'AI-Generated / Assisted Content (EU AI Act Art. 50)',
+            both: 'AI Disclosure: This page includes AI-assisted content and an automated AI assistant (EU AI Act Art. 50).',
+            more: 'Transparency details'
+          },
+          de: {
+            chatbot: 'KI-Hinweis: Sie interagieren mit einem automatisierten KI-System (EU AI Act Art. 50).',
+            media: 'KI-generierter / unterst\u00fctzter Inhalt (EU AI Act Art. 50)',
+            both: 'KI-Transparenzhinweis: Diese Seite nutzt KI-Inhalte und einen KI-Assistenten (EU AI Act Art. 50).',
+            more: 'Transparenzdetails'
+          },
+          fr: {
+            chatbot: 'Avis IA : Vous interagissez avec un syst\u00e8me d\u2019IA automatis\u00e9 (EU AI Act Art. 50).',
+            media: 'Contenu g\u00e9n\u00e9r\u00e9 ou assist\u00e9 par IA (EU AI Act Art. 50)',
+            both: 'Transparence IA : Cette page contient des contenus et un assistant IA (EU AI Act Art. 50).',
+            more: 'D\u00e9tails'
+          },
+          es: {
+            chatbot: 'Aviso de IA: Est\u00e1s interactuando con un sistema de IA automatizado (EU AI Act Art. 50).',
+            media: 'Contenido generado o asistido por IA (EU AI Act Art. 50)',
+            both: 'Aviso de IA: Esta p\u00e1gina incluye contenido y asistente de IA (EU AI Act Art. 50).',
+            more: 'M\u00e1s informaci\u00f3n'
+          },
+          it: {
+            chatbot: 'Avviso IA: Stai interagendo con un sistema di IA automatizzato (EU AI Act Art. 50).',
+            media: 'Contenuto generato o assistito da IA (EU AI Act Art. 50)',
+            both: 'Trasparenza IA: Questa pagina include contenuti e assistente IA (EU AI Act Art. 50).',
+            more: 'Dettagli'
+          },
+          sr: {
+            chatbot: 'AI obave\u0161tenje: Razgovarate sa automatizovanim AI sistemom (EU AI Act \u010dl. 50).',
+            media: 'Sadr\u017eaj generisan ili potpomognut AI-jem (EU AI Act \u010dl. 50)',
+            both: 'AI transparentnost: Ova stranica koristi AI sadr\u017eaj i AI asistenta (EU AI Act \u010dl. 50).',
+            more: 'Detalji'
+          }
+        };
+
+        const $ = (id) => document.getElementById(id);
+        function escHtml(s) {
+          return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function safeUrl(u) {
+          try {
+            const parsed = new URL(String(u || '').trim());
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+          } catch {}
+          return 'https://www.stablecart.org/privacy/';
+        }
+        function csvCell(v) {
+          let s = String(v == null ? '' : v);
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+
+        // Tabs
+        function switchTab(name) {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const on = b.dataset.tab === name;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach((p) => {
+            p.classList.toggle('active', p.id === 'panel-' + name);
+          });
+        }
+        document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+        $('btn-jump-widget').addEventListener('click', () => switchTab('widget'));
+        $('btn-jump-log').addEventListener('click', () => switchTab('log'));
+
+        // Tab 1: Readiness audit
+        function updateAudit() {
+          const chatbot = $('q-chatbot').checked;
+          const chatbotOk = $('q-chatbot-disclosed').checked;
+          const synthetic = $('q-synthetic').checked;
+          const syntheticOk = $('q-synthetic-labeled').checked;
+          const pubText = $('q-public-text').checked;
+          const humanOk = $('q-human-review').checked;
+
+          const items = [];
+          let total = 0;
+          let passed = 0;
+
+          if (chatbot) {
+            total += 1;
+            if (chatbotOk) {
+              passed += 1;
+              items.push({ title: 'Art. 50(1) Chatbot Disclosure', status: 'ok', label: 'Compliant', detail: 'First-interaction notice active before user exchanges messages with the AI assistant.' });
+            } else {
+              items.push({ title: 'Art. 50(1) Chatbot Disclosure', status: 'bad', label: 'Required', detail: 'Add a clear, accessible upfront notice informing visitors they are chatting with an AI system.' });
+            }
+          }
+          if (synthetic) {
+            total += 1;
+            if (syntheticOk) {
+              passed += 1;
+              items.push({ title: 'Art. 50(2) & 50(4) Synthetic Media Labeling', status: 'ok', label: 'Compliant', detail: 'Visible AI badge and machine-readable Schema.org / IPTC metadata are active.' });
+            } else {
+              items.push({ title: 'Art. 50(2) & 50(4) Synthetic Media Labeling', status: 'bad', label: 'Required', detail: 'Display a visible AI badge on first exposure and preserve IPTC/C2PA or Schema.org metadata on synthetic assets.' });
+            }
+          }
+          if (pubText) {
+            total += 1;
+            if (humanOk) {
+              passed += 1;
+              items.push({ title: 'Art. 50(4) Public-Interest Text Exemption', status: 'ok', label: 'Exempt (Logged)', detail: 'Human editorial review and named editorial responsibility documented in your audit log.' });
+            } else {
+              items.push({ title: 'Art. 50(4) Public-Interest Text', status: 'warn', label: 'Label or Log', detail: 'Either label the text as AI-generated OR document human editorial review & responsibility in Tab 3.' });
+            }
+          }
+          if (total === 0) {
+            items.push({ title: 'No Active Article 50 Triggers Selected', status: 'ok', label: 'Low Exposure', detail: 'Standard non-AI pages have no Article 50 labeling duty. Re-check if you add a chatbot or synthetic product media.' });
+          }
+
+          const pct = total === 0 ? 100 : Math.round((passed / total) * 100);
+          $('audit-score').textContent = pct + '%';
+          const badgeEl = $('audit-badge');
+          if (pct === 100) {
+            badgeEl.innerHTML = '<span class="pill pill-ok">Ready for EU Art. 50</span>';
+            $('audit-summary').textContent = 'All selected Article 50 obligations have active controls.';
+          } else if (pct >= 50) {
+            badgeEl.innerHTML = '<span class="pill pill-warn">Partial Coverage</span>';
+            $('audit-summary').textContent = `${total - passed} obligation(s) still require disclosure or editorial logging.`;
+          } else {
+            badgeEl.innerHTML = '<span class="pill pill-bad">Action Required</span>';
+            $('audit-summary').textContent = `${total - passed} mandatory Article 50 disclosure(s) missing.`;
+          }
+          $('audit-actions').innerHTML = items.map((it) =>
+            `<li class="check-item"><header><strong>${escHtml(it.title)}</strong><span class="pill pill-${it.status}">${escHtml(it.label)}</span></header><div style="color:var(--ink-2)">${escHtml(it.detail)}</div></li>`
+          ).join('');
+        }
+        ['q-chatbot', 'q-chatbot-disclosed', 'q-synthetic', 'q-synthetic-labeled', 'q-public-text', 'q-human-review'].forEach((id) => {
+          $(id).addEventListener('change', updateAudit);
+        });
+        updateAudit();
+
+        // Tab 2: Widget & JSON-LD generator
+        function syncDefaultCopy() {
+          const lang = $('w-lang').value;
+          const mode = $('w-mode').value;
+          $('w-custom-text').value = (LANG_COPY[lang] || LANG_COPY.en)[mode];
+          renderWidgetOutput();
+        }
+        function renderWidgetOutput() {
+          const lang = $('w-lang').value;
+          const mode = $('w-mode').value;
+          const org = $('w-org').value.trim() || 'Website Operator';
+          const policyUrl = safeUrl($('w-policy').value);
+          const pageUrl = safeUrl($('w-page-url').value);
+          const text = $('w-custom-text').value.trim() || LANG_COPY.en[mode];
+          const moreLabel = (LANG_COPY[lang] || LANG_COPY.en).more;
+
+          // Preview
+          $('widget-preview').innerHTML = `
+            <div style="font-size:12px;color:#6e6e73;margin-bottom:10px;">Simulated webpage (${escHtml(org)})</div>
+            <div style="background:#fff;border:1px solid #d2d2d7;border-radius:14px;padding:12px 14px;display:inline-flex;align-items:center;gap:10px;max-width:100%;box-shadow:0 8px 24px -12px rgba(29,29,31,.25);">
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#4f6ef7;color:#fff;font-weight:800;font-size:12px;flex-shrink:0;">AI</span>
+              <div style="font-size:13px;line-height:1.35;color:#1d1d1f;">
+                <strong>${escHtml(text)}</strong>
+                <a href="${escHtml(policyUrl)}" target="_blank" rel="noopener" style="margin-left:6px;color:#4f6ef7;font-weight:600;">${escHtml(moreLabel)} &rarr;</a>
+              </div>
+            </div>
+          `;
+
+          const snippet = [
+            '<!-- Fantom Studio EU AI Act Art. 50 Disclosure (Zero Dependencies) -->',
+            '<div id="fantom-ai50-notice" role="region" aria-label="EU AI Act Article 50 Disclosure" style="position:fixed;right:16px;bottom:16px;z-index:2147483000;max-width:360px;background:#111827;color:#fff;font:13px/1.4 -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:10px 14px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.22);display:flex;align-items:flex-start;gap:10px;">',
+            '  <span style="display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:7px;background:#4f6ef7;color:#fff;font-weight:800;font-size:11px;">AI</span>',
+            `  <span style="flex:1;">${escHtml(text)} <a href="${escHtml(policyUrl)}" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">${escHtml(moreLabel)}</a></span>`,
+            '  <button type="button" aria-label="Dismiss AI notice" onclick="this.parentElement.remove()" style="background:none;border:0;color:#9ca3af;cursor:pointer;font-size:16px;line-height:1;">&times;</button>',
+            '</div>'
+          ].join('\n');
+
+          const jsonLdObj = {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            url: pageUrl,
+            publisher: { '@type': 'Organization', name: org },
+            additionalProperty: [
+              { '@type': 'PropertyValue', name: 'euAiActArticle50Mode', value: mode },
+              { '@type': 'PropertyValue', name: 'iptcDigitalSourceType', value: 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia' },
+              { '@type': 'PropertyValue', name: 'aiTransparencyPolicy', value: policyUrl }
+            ]
+          };
+          const jsonLd = '<script type="application/ld+json">\n' + JSON.stringify(jsonLdObj, null, 2) + '\n</' + 'script>';
+
+          $('code-widget').textContent = snippet;
+          $('code-jsonld').textContent = jsonLd;
+        }
+        $('w-lang').addEventListener('change', syncDefaultCopy);
+        $('w-mode').addEventListener('change', syncDefaultCopy);
+        ['w-org', 'w-policy', 'w-page-url', 'w-custom-text'].forEach((id) => $(id).addEventListener('input', renderWidgetOutput));
+        syncDefaultCopy();
+
+        function copyText(text, label) {
+          navigator.clipboard.writeText(text).then(() => {
+            $('copy-status').textContent = label + ' copied to clipboard.';
+          }).catch(() => {
+            $('copy-status').textContent = 'Select and copy the code block on the right.';
+          });
+        }
+        $('btn-copy-widget').addEventListener('click', () => copyText($('code-widget').textContent, '1-line HTML/JS snippet'));
+        $('btn-copy-jsonld').addEventListener('click', () => copyText($('code-jsonld').textContent, 'Schema.org + IPTC JSON-LD'));
+
+        // Tab 3: Editorial Human-Review Log
+        const LOG_KEY = 'fantom_eu_ai_act_art50_log_v1';
+        let logs = [];
+        try {
+          const raw = localStorage.getItem(LOG_KEY);
+          if (raw) logs = JSON.parse(raw);
+        } catch {}
+
+        function saveLogs() {
+          try { localStorage.setItem(LOG_KEY, JSON.stringify(logs)); } catch {}
+          renderLogs();
+        }
+        function renderLogs() {
+          $('log-count').textContent = logs.length + (logs.length === 1 ? ' record' : ' records');
+          if (!logs.length) {
+            $('log-tbody').innerHTML = '<tr><td colspan="7" style="color:var(--ink-2);text-align:center;padding:22px;">No editorial review records yet. Add one above or click "Load Sample Entries".</td></tr>';
+            return;
+          }
+          $('log-tbody').innerHTML = logs.map((r, idx) => `
+            <tr>
+              <td style="white-space:nowrap;font-family:var(--mono);font-size:12px;">${escHtml(r.reviewedAt)}</td>
+              <td><code>${escHtml(r.pagePath)}</code></td>
+              <td>${escHtml(r.contentType)}</td>
+              <td><strong>${escHtml(r.humanReviewer)}</strong></td>
+              <td><span class="pill ${r.decision.startsWith('Human') ? 'pill-ok' : r.decision.startsWith('Published') ? 'pill-warn' : 'pill-bad'}">${escHtml(r.decision)}</span></td>
+              <td>${escHtml(r.notes)}</td>
+              <td class="no-print"><button class="btn btn-sm" type="button" data-del="${idx}">Remove</button></td>
+            </tr>
+          `).join('');
+          document.querySelectorAll('[data-del]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              logs.splice(Number(btn.dataset.del), 1);
+              saveLogs();
+            });
+          });
+        }
+        renderLogs();
+
+        // Live Paddle Pro license verification (shared across Fantom Pro tools)
+        const PRO_STORAGE_KEY = 'fantom_pro_license_v1';
+        let proActive = false;
+        function setProUi(active, planLabel) {
+          proActive = Boolean(active);
+          const badge = $('pro-status-badge');
+          if (!badge) return;
+          if (proActive) {
+            badge.style.color = '#86efac';
+            badge.textContent = 'Pro Active (' + (planLabel || 'All-Access') + ') — Unlimited records';
+          } else {
+            badge.style.color = '#93c5fd';
+            badge.textContent = 'Free Tier (up to 3 editorial log records)';
+          }
+        }
+        try {
+          const savedPro = JSON.parse(localStorage.getItem(PRO_STORAGE_KEY) || 'null');
+          if (savedPro && savedPro.valid && savedPro.licenseKey) {
+            $('pro-key-input').value = savedPro.licenseKey;
+            setProUi(true, savedPro.planTier || 'Pro');
+          }
+        } catch {}
+
+        $('btn-verify-pro').addEventListener('click', async () => {
+          const key = $('pro-key-input').value.trim().toUpperCase();
+          const badge = $('pro-status-badge');
+          if (!/^FCI-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
+            badge.style.color = '#fca5a5';
+            badge.textContent = 'Invalid format — expected FCI-XXXX-XXXX-XXXX-XXXX';
+            return;
+          }
+          badge.style.color = '#fde68a';
+          badge.textContent = 'Verifying license with Paddle backend...';
+          try {
+            const r = await fetch('https://shopflow-sync-web-production.up.railway.app/api/public/extension-license/verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ licenseKey: key })
+            });
+            const data = await r.json().catch(() => ({}));
+            if (r.ok && data.valid) {
+              localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify({ valid: true, licenseKey: key, planTier: data.planTier || 'pro', verifiedAt: Date.now() }));
+              setProUi(true, data.planTier || 'pro');
+            } else {
+              localStorage.removeItem(PRO_STORAGE_KEY);
+              setProUi(false);
+              badge.style.color = '#fca5a5';
+              badge.textContent = data.error || 'License key not found or inactive';
+            }
+          } catch {
+            badge.style.color = '#fca5a5';
+            badge.textContent = 'Network error checking license — try again.';
+          }
+        });
+
+        $('btn-add-log').addEventListener('click', () => {
+          const pagePath = $('l-url').value.trim();
+          const humanReviewer = $('l-reviewer').value.trim();
+          if (!pagePath || !humanReviewer) {
+            alert('Please enter both Page Path and Human Reviewer Name.');
+            return;
+          }
+          if (!proActive && logs.length >= 3) {
+            alert('Free tier supports up to 3 editorial log records. Activate a Fantom Pro key via Paddle below for unlimited agency records.');
+            return;
+          }
+          logs.unshift({
+            id: 'rev_' + Date.now(),
+            reviewedAt: new Date().toISOString().slice(0, 19).replace('T', ' ') + 'Z',
+            pagePath,
+            contentType: $('l-type').value,
+            humanReviewer,
+            decision: $('l-decision').value,
+            notes: $('l-notes').value.trim() || 'Reviewed for factual accuracy and EU AI Act Art. 50 compliance.'
+          });
+          $('l-url').value = '';
+          $('l-notes').value = '';
+          saveLogs();
+        });
+
+        $('btn-load-sample-log').addEventListener('click', () => {
+          logs = [
+            {
+              id: 'rev_sample_1',
+              reviewedAt: '2026-12-27 14:10:00Z',
+              pagePath: '/guides/eu-battery-passport-2027',
+              contentType: 'Public-interest article',
+              humanReviewer: 'Elena Novak (Managing Editor)',
+              decision: 'Human-reviewed (Art. 50(4) editorial exemption)',
+              notes: 'AI-assisted outline; all EU Regulation 2023/1542 deadlines manually verified.'
+            },
+            {
+              id: 'rev_sample_2',
+              reviewedAt: '2026-12-27 14:25:00Z',
+              pagePath: '/collections/winter-lookbook',
+              contentType: 'Synthetic visual / campaign media',
+              humanReviewer: 'Lukas Meyer (Brand Compliance Lead)',
+              decision: 'Published with visible EU AI label',
+              notes: 'AI studio background labeled on first exposure + IPTC trainedAlgorithmicMedia JSON-LD.'
+            }
+          ];
+          saveLogs();
+        });
+
+        function downloadBlob(filename, content, mime) {
+          const blob = new Blob([content], { type: mime });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        }
+
+        $('btn-export-csv').addEventListener('click', () => {
+          const header = ['reviewed_at_utc', 'page_path', 'content_type', 'human_reviewer', 'decision', 'notes'];
+          const rows = [header.join(',')].concat(logs.map((r) => [r.reviewedAt, r.pagePath, r.contentType, r.humanReviewer, r.decision, r.notes].map(csvCell).join(',')));
+          downloadBlob('eu-ai-act-article50-editorial-log.csv', '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+        });
+        $('btn-export-json').addEventListener('click', () => {
+          const payload = {
+            schema: 'fantom-eu-ai-act-art50-evidence/v1',
+            exportedAt: new Date().toISOString(),
+            recordCount: logs.length,
+            records: logs
+          };
+          downloadBlob('eu-ai-act-article50-editorial-log.json', JSON.stringify(payload, null, 2), 'application/json');
+        });
+        $('btn-print-log').addEventListener('click', () => window.print());
+      })();
+    </script>
+  </body>
+</html>

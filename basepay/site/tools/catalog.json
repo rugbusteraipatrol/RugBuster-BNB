@@ -9,6 +9,60 @@
   },
   "products": [
     {
+      "id": "eu-ai-act-article50-studio",
+      "title": "EU AI Act Article 50 Compliance Studio & 1-Line Widget",
+      "platform": "n8n",
+      "category": "EU B2B & Tax",
+      "status": "Free + Pro (Paddle)",
+      "pricing": "Free Core · Pro €9/mo or €49/yr (Paddle All-Access)",
+      "summary": "Comply with EU AI Act Article 50 (in force Aug 2, 2026): run a live readiness check, generate a 1-line multilingual chatbot & AI content disclosure widget + Schema.org/IPTC JSON-LD, and export Art. 50(4) human-review audit logs.",
+      "outputs": [
+        "Art. 50 Readiness Audit",
+        "1-Line Multilingual Widget",
+        "Schema.org + IPTC JSON-LD",
+        "Human-Review Log CSV/JSON/PDF",
+        "Paddle Pro All-Access"
+      ],
+      "url": "https://www.stablecart.org/eu-ai-act-checker/",
+      "createdAt": "2026-12-27"
+    },
+    {
+      "id": "eu-digital-product-passport-studio",
+      "title": "EU Digital Product Passport (DPP) Studio & GS1 QR Generator",
+      "platform": "n8n",
+      "category": "EU B2B & Tax",
+      "status": "Free + Pro (Paddle)",
+      "pricing": "Free Single Passport · Pro €9/mo or €49/yr (Batch & A4 Sheets)",
+      "summary": "Build EU Digital Product Passports ahead of the Feb 18, 2027 Battery Regulation deadline: real ISO/IEC 18004 GS1 Digital Link SVG QR codes, Mod-10 GTIN check, Annex XIII public/restricted split, mobile passport HTML, JSON-LD & A4 QR label sheets.",
+      "outputs": [
+        "Real GS1 Digital Link SVG QR",
+        "Battery / Textile / Electronics",
+        "Annex XIII Public/Restricted Split",
+        "A4 Printable QR Label Sheet",
+        "CSV Batch Export (Pro)"
+      ],
+      "url": "https://www.stablecart.org/dpp-generator/",
+      "createdAt": "2026-12-27"
+    },
+    {
+      "id": "webmcp-return-policy-agent-studio",
+      "title": "WebMCP, MerchantReturnPolicy & UCP Agent Studio",
+      "platform": "n8n",
+      "category": "AI & SEO",
+      "status": "Free + Pro (Paddle)",
+      "pricing": "Free Snippets · Pro €9/mo or €49/yr (Agency Bundles)",
+      "summary": "Generate Chrome 146+ WebMCP document.modelContext.registerTool() scripts, Schema.org MerchantReturnPolicy JSON-LD, and Google /.well-known/ucp manifests for Shopify, WooCommerce, Webflow, or Framer with a live agent simulator.",
+      "outputs": [
+        "WebMCP Drop-In Script",
+        "MerchantReturnPolicy JSON-LD",
+        "/.well-known/ucp Manifest",
+        "Interactive Agent Simulator",
+        "Paddle Pro All-Access"
+      ],
+      "url": "https://www.stablecart.org/webmcp-builder/",
+      "createdAt": "2026-12-27"
+    },
+    {
       "id": "chatgpt-shopping-feed-validator",
       "title": "Free ChatGPT Shopping Product Feed Validator & Converter",
       "platform": "n8n",
