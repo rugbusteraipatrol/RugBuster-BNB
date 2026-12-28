@@ -9,6 +9,24 @@
   },
   "products": [
     {
+      "id": "fantom-commerce-inspector-chrome",
+      "title": "Fantom Commerce Inspector — Chrome Extension (Store Stack, Ad Exporter & AI Audit)",
+      "platform": "n8n",
+      "category": "E-commerce Audit",
+      "status": "Live on Chrome Web Store",
+      "pricing": "Free · Pro €9/mo or €49/yr (Paddle All-Access)",
+      "summary": "Inspect any Shopify, Webflow, or WooCommerce store right in Chrome: detect 45+ apps & pixels, export Meta/Google/LinkedIn Ad Library and /products.json catalogs to CSV, and run on-page AI Shopping & FAQPage drift audits.",
+      "outputs": [
+        "Chrome Web Store Live",
+        "45+ Apps & Ad Pixels",
+        "Meta/Google/LinkedIn Ad CSV",
+        "Shopify /products.json Export",
+        "Paddle Pro All-Access"
+      ],
+      "url": "https://chromewebstore.google.com/detail/ddfjobdicghpmdmcagbobnodeodofjpj",
+      "createdAt": "2026-12-28"
+    },
+    {
       "id": "eu-ai-act-article50-studio",
       "title": "EU AI Act Article 50 Compliance Studio & 1-Line Widget",
       "platform": "n8n",

@@ -5,7 +5,7 @@
 ## Key Pages
 - [StableCart for WooCommerce](https://www.stablecart.org/): Accept USDC on Base straight to your own wallet with 0% sales fees (Free up to 20 orders/month).
 - [DePay and MyCryptoCheckout alternative for WooCommerce](https://www.stablecart.org/depay-alternative/): What changes, what StableCart supports today (USDC on Base) and how to switch a shop before DePay stops on December 31, 2026.
-- [All Fantom Studio Apps & Tools](https://www.stablecart.org/tools/): Full catalog of 19 WordPress plugins, Shopify B2B apps, Apify Actors, EU compliance studios, and free live web tools.
+- [All Fantom Studio Apps & Tools](https://www.stablecart.org/tools/): Full catalog of 20 WordPress plugins, Shopify B2B apps, Apify Actors, EU compliance studios, and free live web tools.
 - [EU AI Act Article 50 Compliance Studio](https://www.stablecart.org/eu-ai-act-checker/): Readiness check, multilingual 1-line chatbot & AI content disclosure widget + Schema.org/IPTC JSON-LD, and exportable Art. 50(4) human-review editorial audit logs (Free + Paddle Pro).
 - [EU Digital Product Passport (DPP) Studio & GS1 QR Generator](https://www.stablecart.org/dpp-generator/): Prepare EU Battery (Feb 18, 2027), Textile, and Electronics passports with real ISO/IEC 18004 GS1 Digital Link SVG QR codes, Mod-10 GTIN check, Annex XIII public/restricted split, standalone mobile HTML, JSON-LD, and A4 QR label sheets (Free + Paddle Pro).
 - [WebMCP, MerchantReturnPolicy & UCP Agent Studio](https://www.stablecart.org/webmcp-builder/): Generate drop-in Chrome WebMCP document.modelContext.registerTool() scripts, Schema.org MerchantReturnPolicy JSON-LD, and /.well-known/ucp discovery manifests with interactive agent tool simulation (Free + Paddle Pro).
@@ -17,6 +17,9 @@
 - [ShopFlow Sync — Shopify to Webflow CMS](https://www.stablecart.org/shopify-webflow-sync/): Real-time Shopify to Webflow CMS sync, Smart Image CDN (<4 MB WebP), SEO & Google Tag fields, Subscribe & Save SellingPlan, and Zero-CSS cart.
 - [Shopify EU VAT & B2B Apps](https://www.stablecart.org/shopify-eu-vat-b2b/): EuroB2B (dual VAT price toggle, EU VIES reverse charge, checkout MOQ) and EuroInvoice (A4 Unicode EU VAT PDF invoices).
 - [AdSpy Alternative (Pay-Per-Event Scrapers)](https://www.stablecart.org/adspy-alternative/): Meta, LinkedIn, and Google Ads Transparency Apify Actors starting at $0.50/1K ads ($0 on empty runs).
+
+## Live Chrome Web Store Extensions
+- [Fantom Commerce Inspector — Store Stack, Ad Exporter & AI Audit](https://chromewebstore.google.com/detail/ddfjobdicghpmdmcagbobnodeodofjpj): Free + Pro (€9/mo or €49/yr via Paddle).
 
 ## Live WordPress.org Plugins
 - [StableCart for WooCommerce](https://wordpress.org/plugins/stablecart-for-woocommerce/)
