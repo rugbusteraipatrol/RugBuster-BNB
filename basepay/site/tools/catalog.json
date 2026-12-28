@@ -208,7 +208,7 @@
     },
     {
       "id": "shopflow-webflow-shopify-sync",
-      "title": "ShopFlow Sync: Shopify to Webflow CMS",
+      "title": "BareCart: Shopify to Webflow CMS",
       "platform": "shopify",
       "category": "Shopify & Webflow",
       "status": "Live · In Webflow Review",
