@@ -9,9 +9,47 @@
   },
   "products": [
     {
+      "id": "fantom-ai-eu-ai-act-inspector-chrome",
+      "title": "Fantom AI & EU AI Act Inspector — Chrome Extension (AI Crawlers, llms.txt & Art. 50)",
+      "platform": "chrome",
+      "category": "AI & SEO",
+      "status": "Live on Chrome Web Store",
+      "pricing": "Free · Pro €9/mo or €49/yr (Paddle All-Access)",
+      "summary": "1-click browser audit for AI Search readiness (robots.txt AI crawlers, /llms.txt, JSON-LD, WebMCP, /.well-known/ucp) and EU AI Act Article 50 chatbot & synthetic content disclosures. Includes 6-language Art. 50 snippet generator and agency PDF/CSV/JSON reports in Pro.",
+      "outputs": [
+        "Chrome Web Store Live",
+        "AI Crawler robots.txt Audit",
+        "EU AI Act Art. 50 Check",
+        "WebMCP & /llms.txt",
+        "Paddle Pro All-Access"
+      ],
+      "url": "https://chromewebstore.google.com/detail/bdkgbjgfjamchhigdaoiffkpjbkipojb",
+      "proUrl": "https://shopflow-sync-web-production.up.railway.app/checkout?plan=extMonthly",
+      "proLabel": "Get Pro (€9/mo)",
+      "createdAt": "2027-01-01"
+    },
+    {
+      "id": "ffurduj-measurement-price-calculator",
+      "title": "Measurement Price Calculator for WooCommerce",
+      "platform": "wordpress",
+      "category": "WooCommerce",
+      "status": "Live on WordPress.org",
+      "pricing": "Free · $12/mo or $69/yr Pro (14-day trial)",
+      "summary": "Sell WooCommerce products by length, area (m² / sq ft), weight, or volume with independent Metric & Imperial unit conversion, base/cutting fees, minimum item charges, and tamper-proof server-side cart pricing. Pro adds 3D volume, box coverage rounding, waste %, tiered discounts & formulas.",
+      "outputs": [
+        "Metric & Imperial",
+        "Server-Side Pricing",
+        "Base Fee & Min Floor",
+        "HPOS & Cart Blocks",
+        "14-Day Pro Trial"
+      ],
+      "url": "https://wordpress.org/plugins/ffurduj-measurement-price-calculator/",
+      "createdAt": "2027-01-01"
+    },
+    {
       "id": "fantom-commerce-inspector-chrome",
       "title": "Fantom Commerce Inspector — Chrome Extension (Store Stack, Ad Exporter & AI Audit)",
-      "platform": "n8n",
+      "platform": "chrome",
       "category": "E-commerce Audit",
       "status": "Live on Chrome Web Store",
       "pricing": "Free · Pro €9/mo or €49/yr (Paddle All-Access)",
@@ -24,12 +62,14 @@
         "Paddle Pro All-Access"
       ],
       "url": "https://chromewebstore.google.com/detail/ddfjobdicghpmdmcagbobnodeodofjpj",
+      "proUrl": "https://shopflow-sync-web-production.up.railway.app/checkout?plan=extMonthly",
+      "proLabel": "Get Pro (€9/mo)",
       "createdAt": "2026-12-28"
     },
     {
       "id": "eu-ai-act-article50-studio",
       "title": "EU AI Act Article 50 Compliance Studio & 1-Line Widget",
-      "platform": "n8n",
+      "platform": "web",
       "category": "EU B2B & Tax",
       "status": "Free + Pro (Paddle)",
       "pricing": "Free Core · Pro €9/mo or €49/yr (Paddle All-Access)",
@@ -42,12 +82,14 @@
         "Paddle Pro All-Access"
       ],
       "url": "https://www.stablecart.org/eu-ai-act-checker/",
+      "proUrl": "https://shopflow-sync-web-production.up.railway.app/checkout?plan=extMonthly",
+      "proLabel": "Get Pro (€9/mo)",
       "createdAt": "2026-12-27"
     },
     {
       "id": "eu-digital-product-passport-studio",
       "title": "EU Digital Product Passport (DPP) Studio & GS1 QR Generator",
-      "platform": "n8n",
+      "platform": "web",
       "category": "EU B2B & Tax",
       "status": "Free + Pro (Paddle)",
       "pricing": "Free Single Passport · Pro €9/mo or €49/yr (Batch & A4 Sheets)",
@@ -60,12 +102,14 @@
         "CSV Batch Export (Pro)"
       ],
       "url": "https://www.stablecart.org/dpp-generator/",
+      "proUrl": "https://shopflow-sync-web-production.up.railway.app/checkout?plan=extMonthly",
+      "proLabel": "Get Pro (€9/mo)",
       "createdAt": "2026-12-27"
     },
     {
       "id": "webmcp-return-policy-agent-studio",
       "title": "WebMCP, MerchantReturnPolicy & UCP Agent Studio",
-      "platform": "n8n",
+      "platform": "web",
       "category": "AI & SEO",
       "status": "Free + Pro (Paddle)",
       "pricing": "Free Snippets · Pro €9/mo or €49/yr (Agency Bundles)",
@@ -78,12 +122,14 @@
         "Paddle Pro All-Access"
       ],
       "url": "https://www.stablecart.org/webmcp-builder/",
+      "proUrl": "https://shopflow-sync-web-production.up.railway.app/checkout?plan=extMonthly",
+      "proLabel": "Get Pro (€9/mo)",
       "createdAt": "2026-12-27"
     },
     {
       "id": "chatgpt-shopping-feed-validator",
       "title": "Free ChatGPT Shopping Product Feed Validator & Converter",
-      "platform": "n8n",
+      "platform": "web",
       "category": "AI & SEO",
       "status": "Free Live Tool",
       "pricing": "Free · 100% Local Browser Tool (Zero Upload)",
@@ -101,7 +147,7 @@
     {
       "id": "eu-einvoice-xrechnung-zugferd-viewer",
       "title": "Free XRechnung, ZUGFeRD & Factur-X E-Invoice Viewer",
-      "platform": "n8n",
+      "platform": "web",
       "category": "EU B2B & Tax",
       "status": "Free Live Tool",
       "pricing": "Free · 100% Local Browser Tool (GDPR Private)",
@@ -119,7 +165,7 @@
     {
       "id": "eu-vat-reverse-charge-vies-calculator",
       "title": "Free EU VAT Reverse Charge Calculator & Live VIES Checker",
-      "platform": "n8n",
+      "platform": "web",
       "category": "EU B2B & Tax",
       "status": "Free Live Tool",
       "pricing": "Free · Live VIES API + Printable Invoice (No Signup)",
@@ -137,7 +183,7 @@
     {
       "id": "shopify-webflow-store-inspector",
       "title": "Free Shopify & Webflow Store Tech Stack & App Detector",
-      "platform": "n8n",
+      "platform": "web",
       "category": "E-commerce Audit",
       "status": "Free Live Tool",
       "pricing": "Free · Instant Store Scan (No Signup)",
@@ -155,7 +201,7 @@
     {
       "id": "ai-shopping-readiness-audit",
       "title": "Free AI Search & ChatGPT Shopping Readiness Checker",
-      "platform": "n8n",
+      "platform": "web",
       "category": "AI & SEO",
       "status": "Free Live Tool",
       "pricing": "Free · Instant Live Scan (No Signup)",
@@ -222,6 +268,8 @@
         "Drop-in sf-* Migration"
       ],
       "url": "https://www.stablecart.org/shopify-webflow-sync/",
+      "proUrl": "https://shopflow-sync-web-production.up.railway.app/checkout?plan=launch",
+      "proLabel": "Start Launch ($19/mo)",
       "createdAt": "2026-12-22"
     },
     {

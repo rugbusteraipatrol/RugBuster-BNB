@@ -223,6 +223,8 @@
         border-radius: 999px;
       }
       .badge-apify { background: rgba(79, 110, 247, .1); color: #3652d9; }
+      .badge-chrome { background: rgba(124, 58, 237, .12); color: #6d28d9; }
+      .badge-web { background: rgba(14, 165, 233, .12); color: #0369a1; }
       .badge-shopify { background: rgba(16, 185, 129, .12); color: #047857; }
       .badge-n8n { background: rgba(245, 158, 11, .14); color: #b45309; }
       .status { font-size: 12px; color: var(--ink-2); font-weight: 500; }
@@ -255,16 +257,34 @@
         border-radius: 8px;
         padding: 4px 8px;
       }
+      .card-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(210, 210, 215, .6);
+      }
       .card-cta {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-top: 14px;
-        border-top: 1px solid rgba(210, 210, 215, .6);
         font-size: 14px;
         font-weight: 600;
         color: var(--accent);
       }
+      .card-pro {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: rgba(79, 110, 247, .09);
+        color: #3652d9;
+        font-size: 13px;
+        font-weight: 600;
+        transition: background .15s ease;
+      }
+      .card-pro:hover { background: rgba(79, 110, 247, .16); text-decoration: none; }
       .empty {
         text-align: center;
         padding: 36px 20px;
@@ -336,21 +356,21 @@
       <section class="hero">
         <div class="wrap">
           <div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:14px"><img src="/tools/fantom-studio-logo.png" alt="Fantom Studio" width="44" height="44" style="border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:contain" /><p class="eyebrow" style="margin:0">Fantom Studio · Commerce &amp; Data Tools</p></div>
-          <h1>Production scrapers &amp; Shopify apps — built for reliability.</h1>
+          <h1>Commerce plugins, Chrome extensions &amp; EU compliance tools.</h1>
           <p class="lede">
-            Pay-per-event Apify Actors ($0 charged on empty runs), native Shopify EU B2B apps, and free ready-to-import n8n workflows built by <strong>Fantom Studio</strong>.
+            Live WordPress/WooCommerce plugins, Chrome extensions, EU AI Act &amp; VAT compliance studios, and pay-per-event Apify Actors built by <strong>Fantom Studio</strong>.
           </p>
           <div class="actions">
-            <a id="hero-apify" class="btn btn-primary" href="https://apify.com/fantom_studio" target="_blank" rel="noopener">Browse on Apify Store</a>
-            <a class="btn btn-secondary" href="https://github.com/rugbusteraipatrol/fantom-apify-n8n-workflows" target="_blank" rel="noopener">Download free n8n templates</a>
+            <a class="btn btn-primary" href="https://shopflow-sync-web-production.up.railway.app/checkout?plan=extMonthly" target="_blank" rel="noopener">Get Pro All-Access (€9/mo)</a>
+            <a id="hero-apify" class="btn btn-secondary" href="https://apify.com/fantom_studio" target="_blank" rel="noopener">Browse on Apify Store</a>
             <a class="btn btn-secondary" href="https://discord.gg/BBAefuTp3r" target="_blank" rel="noopener">Join Support Discord</a>
           </div>
 
           <div class="stats">
-            <div class="stat"><strong id="stat-total">—</strong><span>Tools &amp; Apps</span></div>
-            <div class="stat"><strong id="stat-apify">—</strong><span>Listed on Apify</span></div>
-            <div class="stat"><strong id="stat-shopify">—</strong><span>Shopify Apps</span></div>
-            <div class="stat"><strong id="stat-n8n">—</strong><span>Free n8n Workflows</span></div>
+            <div class="stat"><strong id="stat-total">—</strong><span>Live Tools &amp; Apps</span></div>
+            <div class="stat"><strong id="stat-apify">—</strong><span>Chrome &amp; WP.org Live</span></div>
+            <div class="stat"><strong id="stat-shopify">—</strong><span>Apify Scrapers</span></div>
+            <div class="stat"><strong id="stat-n8n">—</strong><span>Free Web Studios</span></div>
           </div>
         </div>
       </section>

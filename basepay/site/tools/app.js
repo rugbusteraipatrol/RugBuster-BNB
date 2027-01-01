@@ -15,6 +15,8 @@
   }
 
   function platformLabel(platform) {
+    if (platform === 'chrome') return 'Chrome Extension';
+    if (platform === 'web') return 'Live Web Tool';
     if (platform === 'apify') return 'Apify Scraper';
     if (platform === 'shopify') return 'Shopify App';
     if (platform === 'n8n') return 'Free n8n';
@@ -23,6 +25,8 @@
   }
 
   function ctaLabel(item) {
+    if (item.platform === 'chrome') return 'Add to Chrome (Free)';
+    if (item.platform === 'web') return 'Open Live Tool';
     if (item.platform === 'apify') return 'Open on Apify Store';
     if (item.platform === 'n8n') return 'Get free JSON templates';
     if (item.platform === 'wordpress') return 'Install from WordPress.org';
@@ -32,7 +36,7 @@
 
   function renderFilters(categories) {
     const el = document.getElementById('filters');
-    const items = ['All', 'WordPress', 'Apify', 'Shopify', 'Free n8n', ...categories];
+    const items = ['All', 'Chrome', 'WordPress', 'Web Tools', 'Apify', 'Shopify', 'Free n8n', ...categories];
     el.innerHTML = items.map((label) => (
       `<button type="button" class="pill${state.filter === label ? ' active' : ''}" data-filter="${escapeHtml(label)}">${escapeHtml(label)}</button>`
     )).join('');
@@ -42,11 +46,13 @@
     const { products, studio } = state.data;
     const q = state.query.trim().toLowerCase();
     let list = products.filter((item) => {
+      if (state.filter === 'Chrome' && item.platform !== 'chrome') return false;
+      if (state.filter === 'Web Tools' && item.platform !== 'web') return false;
       if (state.filter === 'Apify' && item.platform !== 'apify') return false;
       if (state.filter === 'Shopify' && item.platform !== 'shopify') return false;
       if (state.filter === 'Free n8n' && item.platform !== 'n8n') return false;
       if (state.filter === 'WordPress' && item.platform !== 'wordpress') return false;
-      if (!['All', 'WordPress', 'Apify', 'Shopify', 'Free n8n'].includes(state.filter) && item.category !== state.filter) return false;
+      if (!['All', 'Chrome', 'Web Tools', 'WordPress', 'Apify', 'Shopify', 'Free n8n'].includes(state.filter) && item.category !== state.filter) return false;
       if (!q) return true;
       const hay = [item.title, item.category, item.platform, item.summary, item.pricing, ...(item.outputs || [])].join(' ').toLowerCase();
       return hay.includes(q);
@@ -66,7 +72,10 @@
     empty.hidden = true;
     grid.innerHTML = list.map((item) => {
       const href = withReferral(item.url, studio.apifyReferralCode);
-      const badgeClass = item.platform === 'apify' ? 'badge-apify' : item.platform === 'n8n' ? 'badge-n8n' : 'badge-shopify';
+      const badgeClass = item.platform === 'apify' ? 'badge-apify' : item.platform === 'chrome' ? 'badge-chrome' : item.platform === 'web' ? 'badge-web' : item.platform === 'n8n' ? 'badge-n8n' : 'badge-shopify';
+      const proBtn = item.proUrl
+        ? `<a class="card-pro" href="${escapeHtml(item.proUrl)}" target="_blank" rel="noopener">${escapeHtml(item.proLabel || 'Get Pro')} &rarr;</a>`
+        : '';
       return `
         <article class="card">
           <div class="card-top">
@@ -77,10 +86,13 @@
           <p class="price">${escapeHtml(item.pricing)}</p>
           <p class="summary">${escapeHtml(item.summary)}</p>
           <div class="tags">${(item.outputs || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
-          <a class="card-cta" href="${escapeHtml(href)}" target="_blank" rel="noopener">
-            <span>${escapeHtml(ctaLabel(item))}</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
+          <div class="card-actions">
+            <a class="card-cta" href="${escapeHtml(href)}" target="_blank" rel="noopener">
+              <span>${escapeHtml(ctaLabel(item))}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            ${proBtn}
+          </div>
         </article>`;
     }).join('');
   }
@@ -99,9 +111,9 @@
     }
 
     document.getElementById('stat-total').textContent = String(products.length);
-    document.getElementById('stat-apify').textContent = String(products.filter((p) => p.platform === 'apify').length);
-    document.getElementById('stat-shopify').textContent = String(products.filter((p) => p.platform === 'shopify').length);
-    document.getElementById('stat-n8n').textContent = '3';
+    document.getElementById('stat-apify').textContent = String(products.filter((p) => p.platform === 'wordpress' || p.platform === 'chrome').length);
+    document.getElementById('stat-shopify').textContent = String(products.filter((p) => p.platform === 'apify').length);
+    document.getElementById('stat-n8n').textContent = String(products.filter((p) => p.platform === 'web').length);
 
     const categories = [...new Set(products.map((p) => p.category))];
     renderFilters(categories);

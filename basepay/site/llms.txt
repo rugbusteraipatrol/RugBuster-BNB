@@ -19,12 +19,14 @@
 - [AdSpy Alternative (Pay-Per-Event Scrapers)](https://www.stablecart.org/adspy-alternative/): Meta, LinkedIn, and Google Ads Transparency Apify Actors starting at $0.50/1K ads ($0 on empty runs).
 
 ## Live Chrome Web Store Extensions
+- [Fantom AI & EU AI Act Inspector](https://chromewebstore.google.com/detail/bdkgbjgfjamchhigdaoiffkpjbkipojb): 1-click AI crawler (`robots.txt`), `/llms.txt`, WebMCP & EU AI Act Article 50 disclosure audit — Free + Pro (€9/mo or €49/yr via Paddle).
 - [Fantom Commerce Inspector — Store Stack, Ad Exporter & AI Audit](https://chromewebstore.google.com/detail/ddfjobdicghpmdmcagbobnodeodofjpj): Free + Pro (€9/mo or €49/yr via Paddle).
 
 ## Live WordPress.org Plugins
-- [StableCart for WooCommerce](https://wordpress.org/plugins/stablecart-for-woocommerce/)
+- [Ffurduj Measurement Price Calculator for WooCommerce](https://wordpress.org/plugins/ffurduj-measurement-price-calculator/)
 - [Ffurduj Order Blacklist for WooCommerce](https://wordpress.org/plugins/ffurduj-order-blacklist-for-woocommerce/)
 - [Ffurduj Catalog Controls by Role for WooCommerce](https://wordpress.org/plugins/ffurduj-catalog-controls-by-role-for-woocommerce/)
+- [StableCart for WooCommerce](https://wordpress.org/plugins/stablecart-for-woocommerce/)
 
 ## Support & Contact
 - Email: fedja@rugbuster.io
