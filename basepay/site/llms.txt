@@ -17,6 +17,9 @@
 - [BareCart — Shopify to Webflow CMS](https://www.stablecart.org/shopify-webflow-sync/): Real-time Shopify to Webflow CMS sync, Smart Image CDN (<4 MB WebP), SEO & Google Tag fields, Subscribe & Save SellingPlan, and Zero-CSS cart.
 - [Shopify EU VAT & B2B Apps](https://www.stablecart.org/shopify-eu-vat-b2b/): EuroB2B (dual VAT price toggle, EU VIES reverse charge, checkout MOQ) and EuroInvoice (A4 Unicode EU VAT PDF invoices).
 - [AdSpy Alternative (Pay-Per-Event Scrapers)](https://www.stablecart.org/adspy-alternative/): Meta, LinkedIn, and Google Ads Transparency Apify Actors starting at $0.50/1K ads ($0 on empty runs).
+- [WooCommerce Measurement Price Calculator Alternative](https://www.stablecart.org/woocommerce-measurement-price-calculator-alternative/): Free WordPress.org plugin ($69/yr Pro vs $149/yr official) with Metric/Imperial conversion, base fees, and server-side pricing.
+- [Koala Inspector Alternative (Fantom Commerce Inspector)](https://www.stablecart.org/koala-inspector-alternative/): Free Chrome extension for Shopify, Webflow & WooCommerce tech stack, ad library CSV export & AI audit (€9/mo Pro All-Access).
+- [EU AI Act Article 50 & AI Crawler Checker Chrome Extension](https://www.stablecart.org/eu-ai-act-article-50-chrome-extension/): 1-click robots.txt AI crawler audit, /llms.txt, WebMCP, JSON-LD & EU AI Act Article 50 chatbot disclosure checker.
 
 ## Live Chrome Web Store Extensions
 - [Fantom AI & EU AI Act Inspector](https://chromewebstore.google.com/detail/bdkgbjgfjamchhigdaoiffkpjbkipojb): 1-click AI crawler (`robots.txt`), `/llms.txt`, WebMCP & EU AI Act Article 50 disclosure audit — Free + Pro (€9/mo or €49/yr via Paddle).
