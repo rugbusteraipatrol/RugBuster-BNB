@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free EU Digital Product Passport (DPP) Studio &amp; GS1 QR Generator (2027) — Fantom Studio</title>
+    <meta name="description" content="Create EU Digital Product Passports (ESPR &amp; EU Battery Regulation Feb 18, 2027) with real GS1 Digital Link SVG QR codes, Mod-10 GTIN check, Annex XIII public/restricted split, standalone mobile passport HTML, JSON-LD, and A4 print label sheets 100% locally." />
+    <link rel="canonical" href="https://www.stablecart.org/dpp-generator/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.stablecart.org/dpp-generator/" />
+    <meta property="og:title" content="EU Digital Product Passport (DPP) Studio &amp; GS1 Digital Link QR Generator" />
+    <meta property="og:description" content="Prepare Battery (Feb 18, 2027), Textile, and Electronics Digital Product Passports with scannable GS1 Digital Link SVG QR codes, JSON-LD, Annex XIII split, and printable A4 QR label sheets." />
+    <meta property="og:image" content="https://www.stablecart.org/og.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "EU Digital Product Passport (DPP) Studio & GS1 QR Generator",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "url": "https://www.stablecart.org/dpp-generator/",
+            "publisher": { "@type": "Organization", "name": "Fantom Studio", "url": "https://www.stablecart.org/tools/" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "When does the first mandatory EU Digital Product Passport deadline take effect?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Under Article 77 of the EU Battery Regulation (EU) 2023/1542, Digital Product Passports become mandatory on February 18, 2027 for electric vehicle (EV) batteries, light means of transport (LMT) e-bike batteries, and industrial batteries above 2 kWh placed on the EU market."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the generated GS1 Digital Link QR codes truly scannable?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The studio embeds a real ISO/IEC 18004 vector SVG QR code encoder running 100% locally in your browser. Every QR code encodes your exact GS1 Digital Link URI (/01/{gtin}/21/{serial} or /10/{batch}) with error correction level M."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the Annex XIII Public vs Authority-Restricted split work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "EU Battery Regulation Annex XIII separates public consumer fields from restricted compliance documents meant for market surveillance authorities. This tool exports two distinct JSON files so restricted test-report references never leak into your public passport HTML or public JSON-LD."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff; --bg-alt: #f5f5f7; --ink: #1d1d1f; --ink-2: #6e6e73;
+        --line: #d2d2d7; --accent: #4f6ef7; --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+        --grad: linear-gradient(135deg, #6d5dfc 0%, #3b82f6 55%, #22d3ee 100%);
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+        --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+      header.nav { position: sticky; top: 0; z-index: 20; background: rgba(250,250,252,.86); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(210,210,215,.55); }
+      header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; }
+      .wordmark { font-weight: 700; letter-spacing: -0.045em; color: var(--ink); font-size: 19px; text-decoration: none; }
+      .wordmark i { display: inline-block; width: .2em; height: .2em; border-radius: 50%; background: var(--grad); margin-left: .045em; vertical-align: baseline; }
+      nav.links { display: flex; gap: 18px; align-items: center; }
+      nav.links a { color: var(--ink); font-size: 13px; opacity: .82; white-space: nowrap; }
+      nav.links a.current { opacity: 1; font-weight: 600; color: var(--accent); }
+      .nav-cta { padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+      @media (max-width: 760px) {
+        header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 0; row-gap: 0; }
+        header.nav nav.links { display: flex; order: 3; flex: 1 0 100%; gap: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; white-space: nowrap; padding: 9px 0 10px; margin-top: 8px; border-top: 1px solid rgba(210,210,215,.55); font-size: 13px; }
+        header.nav nav.links::-webkit-scrollbar { display: none; }
+      }
+
+      .hero { padding: 48px 0 22px; text-align: center; }
+      .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+      h1 { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.08; letter-spacing: -0.035em; margin: 0 auto 14px; max-width: 24ch; }
+      .lede { font-size: 17px; color: var(--ink-2); max-width: 64ch; margin: 0 auto 20px; }
+      .privacy-pill { display: inline-block; padding: 5px 13px; border-radius: 999px; background: #ecfdf5; color: #166534; font-size: 12.5px; font-weight: 600; }
+
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 22px 0; }
+      .tab-btn { appearance: none; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: 600 14px var(--sans); padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+      .tab-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .tab-panel { display: none; }
+      .tab-panel.active { display: block; }
+
+      .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; margin-bottom: 24px; }
+      @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; min-width: 0; }
+      .card.alt { background: var(--bg-alt); }
+      .card h2 { font-size: 19px; margin: 0 0 12px; letter-spacing: -0.02em; }
+      .card h3 { font-size: 15px; margin: 16px 0 8px; }
+
+      .field { margin-bottom: 12px; }
+      .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+      .field input, .field select, .field textarea { width: 100%; font: 14px var(--sans); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: #fff; color: var(--ink); }
+      .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .form-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      @media (max-width: 580px) { .form-2, .form-3 { grid-template-columns: 1fr; } }
+
+      .progress-wrap { background: #e5e7eb; height: 10px; border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+      .progress-bar { height: 100%; background: var(--grad); transition: width .2s; }
+      .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+      .pill-ok { background: #dcfce7; color: #166534; }
+      .pill-warn { background: #fef3c7; color: #92400e; }
+      .pill-bad { background: #fee2e2; color: #991b1b; }
+
+      .qr-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; text-align: center; margin-bottom: 14px; }
+      #qr-slot svg { width: 190px; height: 190px; max-width: 100%; display: block; margin: 0 auto 10px; }
+      .uri-box { font: 12px/1.4 var(--mono); background: var(--bg-alt); border: 1px solid #e5e5ea; border-radius: 10px; padding: 8px 10px; word-break: break-all; color: var(--ink); }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 999px; font: 600 13.5px var(--sans); cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+      .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .btn-primary:hover { opacity: .92; text-decoration: none; }
+      .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .btn-sm { padding: 7px 13px; font-size: 12.5px; }
+      .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+      .code-box { background: #111827; color: #e5e7eb; border-radius: 14px; padding: 13px; font: 12px/1.5 var(--mono); overflow-x: auto; max-height: 210px; white-space: pre-wrap; word-break: break-word; margin: 0; }
+      .restricted-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 14px; padding: 14px; margin-top: 14px; }
+
+      .label-sheet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .label-sheet { grid-template-columns: repeat(2, 1fr); } }
+      .label-tile { background: #fff; border: 1px dashed #9ca3af; border-radius: 12px; padding: 12px; text-align: center; page-break-inside: avoid; }
+      .label-tile svg { width: 112px; height: 112px; display: block; margin: 0 auto 6px; }
+      .label-tile strong { display: block; font-size: 12.5px; line-height: 1.25; }
+      .label-tile small { display: block; font: 11px var(--mono); color: var(--ink-2); margin-top: 2px; }
+
+      .cta-banner { margin: 28px 0; padding: 26px; border-radius: 24px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+      .cta-banner h2 { margin: 0 0 6px; font-size: 21px; color: #fff; }
+      .cta-banner p { margin: 0; color: #d1d5db; font-size: 14.5px; max-width: 58ch; }
+
+      .faq { margin: 36px 0 48px; }
+      .faq h2 { font-size: 24px; margin: 0 0 16px; letter-spacing: -0.025em; }
+      .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 820px) { .faq-grid { grid-template-columns: 1fr; } }
+      .faq-card { background: var(--bg-alt); border-radius: 18px; padding: 18px; }
+      .faq-card h3 { font-size: 15.5px; margin: 0 0 8px; }
+      .faq-card p { font-size: 14px; color: var(--ink-2); margin: 0; }
+
+      footer.site { border-top: 1px solid #ececf0; padding: 28px 0 42px; color: var(--ink-2); font-size: 13.5px; }
+      footer.site .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+      footer.site .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+      footer.site .foot-links a { color: var(--ink-2); }
+
+      @media print {
+        header.nav, .hero, .tabs, .no-print, .cta-banner, .faq, footer.site, #panel-single, #panel-batch { display: none !important; }
+        #panel-sheet { display: block !important; }
+        .label-sheet { grid-template-columns: repeat(3, 1fr); gap: 10mm; }
+        .card { border: 0; padding: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a class="wordmark" href="/">StableCart<i></i></a>
+        <nav class="links" aria-label="Primary">
+          <a href="/tools/">All Tools</a>
+          <a href="/eu-ai-act-checker/">EU AI Act Art. 50</a>
+          <a href="/dpp-generator/" class="current">EU DPP Passport</a>
+          <a href="/webmcp-builder/">WebMCP Studio</a>
+          <a href="/e-invoice-viewer/">E-Invoice Viewer</a>
+          <a href="/eu-vat-calculator/">EU VAT &amp; VIES</a>
+        </nav>
+        <a class="nav-cta" href="/checkout/">Pro Tools</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">EU ESPR 2024/1781 &amp; EU Battery Regulation 2023/1542 · Hard Deadline Feb 18, 2027</p>
+        <h1>EU Digital Product Passport (DPP) Studio</h1>
+        <p class="lede">
+          Generate scannable GS1 Digital Link QR codes, public mobile passport HTML pages, W3ID/Schema.org JSON-LD, Annex XIII authority-restricted packs, and printable A4 QR label sheets 100% locally in your browser.
+        </p>
+        <span class="privacy-pill">100% Local in Browser · Real ISO/IEC 18004 Vector SVG QR · GS1 Mod-10 GTIN Validator</span>
+      </section>
+
+      <div class="tabs no-print" role="tablist">
+        <button class="tab-btn active" data-tab="single" role="tab" aria-selected="true">1. Single Passport Builder</button>
+        <button class="tab-btn" data-tab="sheet" role="tab" aria-selected="false">2. A4 Printable QR Label Sheet</button>
+        <button class="tab-btn" data-tab="batch" role="tab" aria-selected="false">3. CSV Batch Generator (Pro)</button>
+      </div>
+
+      <!-- TAB 1: SINGLE BUILDER -->
+      <section id="panel-single" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <h2 style="margin:0;">Product &amp; Economic Operator Data</h2>
+              <select id="d-sector" style="font:600 13px var(--sans);padding:7px 11px;border-radius:999px;border:1px solid var(--line);">
+                <option value="battery">EU Battery (Mandatory Feb 18, 2027)</option>
+                <option value="textile">Textiles &amp; Apparel (ESPR)</option>
+                <option value="electronics">Electronics &amp; Hardware (ESPR)</option>
+              </select>
+            </div>
+
+            <div class="form-2">
+              <div class="field">
+                <label for="d-name">Product / Model Name</label>
+                <input id="d-name" type="text" value="VoltPack LMT-500 E-Bike Battery" />
+              </div>
+              <div class="field">
+                <label for="d-domain">Passport Base Domain (GS1 Digital Link)</label>
+                <input id="d-domain" type="url" value="https://dpp.example.eu" />
+              </div>
+            </div>
+
+            <div class="form-3">
+              <div class="field">
+                <label for="d-gtin">GTIN / EAN-13 or GTIN-14 <span id="gtin-badge" class="pill pill-ok">Valid</span></label>
+                <input id="d-gtin" type="text" value="4006381333931" />
+              </div>
+              <div class="field">
+                <label for="d-serial">Serial Number (AI 21)</label>
+                <input id="d-serial" type="text" value="VP2027-000481" />
+              </div>
+              <div class="field">
+                <label for="d-batch">Batch / Lot (AI 10)</label>
+                <input id="d-batch" type="text" value="LOT-2027Q1" />
+              </div>
+            </div>
+
+            <div class="form-2">
+              <div class="field">
+                <label for="d-operator">EU Manufacturer / Importer Legal Name</label>
+                <input id="d-operator" type="text" value="NordVolt Mobility GmbH, Berlin, DE" />
+              </div>
+              <div class="field">
+                <label for="d-vat">Operator EU VAT / EORI</label>
+                <input id="d-vat" type="text" value="DE123456789" />
+              </div>
+            </div>
+
+            <div class="form-3">
+              <div class="field">
+                <label for="d-origin">Country of Manufacture (ISO-2)</label>
+                <input id="d-origin" type="text" value="DE" maxlength="2" />
+              </div>
+              <div class="field">
+                <label for="d-carbon">Carbon Footprint (kg CO2e)</label>
+                <input id="d-carbon" type="text" value="58.4 kg CO2e / kWh" />
+              </div>
+              <div class="field">
+                <label for="d-recycled">Recycled Content / Durability</label>
+                <input id="d-recycled" type="text" value="Co 16%, Li 6%, Ni 6%, Pb 85%" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="d-materials" id="lbl-materials">Battery Chemistry, Capacity &amp; End-of-Life Instructions (Public)</label>
+              <textarea id="d-materials" rows="2">NMC 811 Lithium-Ion, 48V / 504 Wh (LMT). Return to authorized EU WEEE / battery collection point; do not dispose in municipal waste.</textarea>
+            </div>
+
+            <div class="restricted-box">
+              <strong style="font-size:13.5px;color:#9a3412;">Annex XIII Authority-Restricted Fields (NEVER exported in Public HTML/JSON-LD)</strong>
+              <div class="form-2" style="margin-top:8px;">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="d-test-report">UN 38.3 / EU Test Report Reference</label>
+                  <input id="d-test-report" type="text" value="TUV-2026-UN383-99412" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="d-authority-email">Conformity Assessment / Authority Contact</label>
+                  <input id="d-authority-email" type="email" value="compliance@example.eu" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card alt">
+            <h2>Live GS1 Digital Link QR &amp; Completeness</h2>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+              <strong>Mandatory ESPR/Battery Field Score</strong>
+              <span id="dpp-score-text" class="pill pill-ok">100%</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-bar" id="dpp-progress" style="width:100%"></div></div>
+            <p id="dpp-missing" style="font-size:12.5px;color:var(--ink-2);margin:0 0 12px;"></p>
+
+            <div class="qr-card">
+              <div id="qr-slot" aria-label="GS1 Digital Link QR Code"></div>
+              <div class="uri-box" id="gs1-uri"></div>
+            </div>
+
+            <div class="actions-row">
+              <button class="btn btn-primary btn-sm" id="btn-dl-svg" type="button">Download QR (.svg)</button>
+              <button class="btn btn-dark btn-sm" id="btn-dl-html" type="button">Download Mobile Passport (.html)</button>
+              <button class="btn btn-sm" id="btn-dl-jsonld" type="button">Public JSON-LD</button>
+              <button class="btn btn-sm" id="btn-dl-restricted" type="button">Restricted Annex XIII JSON</button>
+            </div>
+
+            <h3>Public JSON-LD Preview (Restricted Fields Stripped)</h3>
+            <pre class="code-box" id="dpp-jsonld-preview"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: A4 PRINTABLE QR LABEL SHEET -->
+      <section id="panel-sheet" class="tab-panel">
+        <div class="card">
+          <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <h2 style="margin:0;">A4 Print-Ready GS1 QR Label Sheet</h2>
+              <p style="margin:4px 0 0;font-size:13.5px;color:var(--ink-2);">Auto-increments serial numbers for packaging or hangtag printing.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label style="font-size:13px;font-weight:600;">Labels:
+                <select id="sheet-count" style="padding:7px 10px;border-radius:10px;border:1px solid var(--line);margin-left:4px;">
+                  <option value="6">6 Labels (Free)</option>
+                  <option value="12">12 Labels (Pro)</option>
+                  <option value="24">24 Labels (Pro)</option>
+                </select>
+              </label>
+              <button class="btn btn-primary btn-sm" id="btn-print-sheet" type="button">Print / Save A4 PDF</button>
+            </div>
+          </div>
+          <div class="label-sheet" id="label-sheet-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CSV BATCH GENERATOR -->
+      <section id="panel-batch" class="tab-panel">
+        <div class="card">
+          <h2>CSV Batch Passport &amp; GS1 Digital Link Exporter</h2>
+          <p style="font-size:13.5px;color:var(--ink-2);margin-top:0;">Paste CSV rows (`name,gtin,serial,batch,origin,carbon,materials`) to validate every GTIN check-digit and generate a bulk GS1 Digital Link + JSON-LD dataset. Free tier processes up to 3 rows; Pro unlocks unlimited rows.</p>
+          <div class="field">
+            <label for="batch-csv">Product CSV Input</label>
+            <textarea id="batch-csv" rows="6">name,gtin,serial,batch,origin,carbon,materials
+VoltPack LMT-500,4006381333931,VP2027-001,LOT-Q1,DE,58.4 kg CO2e/kWh,NMC 811 504Wh
+VoltPack LMT-750,4006381333931,VP2027-002,LOT-Q1,DE,71.2 kg CO2e/kWh,NMC 811 750Wh
+EcoWeave Jacket,5901234123457,EW-2027-10,BATCH-A,PL,14.1 kg CO2e,82% Organic Cotton 18% Recycled Poly</textarea>
+          </div>
+          <div class="actions-row">
+            <button class="btn btn-primary" id="btn-run-batch" type="button">Validate &amp; Build Batch</button>
+            <button class="btn" id="btn-dl-batch-json" type="button">Download Batch JSON-LD Bundle</button>
+          </div>
+          <p id="batch-summary" style="font-size:13.5px;font-weight:600;margin:12px 0 8px;"></p>
+          <pre class="code-box" id="batch-output"></pre>
+        </div>
+      </section>
+
+      <section class="cta-banner no-print">
+        <div>
+          <h2>Unlock Unlimited Batch CSV &amp; 24-Label A4 Sheets (Paddle Pro)</h2>
+          <p>One Fantom Studio Pro key (&#8364;9/mo or &#8364;49/yr via Paddle) unlocks unlimited DPP CSV batches, 24-label A4 sheets, EU AI Act Art. 50 Pro logs, WebMCP Pro, Framer Plugin, and Chrome Inspector Pro.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+            <input id="pro-key-input" type="text" placeholder="FCI-XXXX-XXXX-XXXX-XXXX" style="padding:9px 12px;border-radius:10px;border:1px solid #374151;background:#1f2937;color:#fff;font:13.5px var(--mono);width:240px;" />
+            <button class="btn btn-primary btn-sm" id="btn-verify-pro" type="button">Activate Pro Key</button>
+            <span id="pro-status-badge" style="font-size:12.5px;color:#93c5fd;font-weight:600;">Free Tier (single passport + 6 labels + 3 CSV rows)</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="/checkout/?product=fantom-pro&amp;source=dpp-studio">Buy Pro Key (Paddle) &rarr;</a>
+          <a class="btn" href="/webmcp-builder/">Open WebMCP Studio</a>
+        </div>
+      </section>
+
+      <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <div class="faq-card">
+            <h3>When does the first mandatory EU Digital Product Passport deadline take effect?</h3>
+            <p>Under Article 77 of the EU Battery Regulation (EU) 2023/1542, Digital Product Passports become mandatory on February 18, 2027 for electric vehicle (EV) batteries, light means of transport (LMT) e-bike batteries, and industrial batteries above 2 kWh placed on the EU market.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Are the generated GS1 Digital Link QR codes truly scannable?</h3>
+            <p>Yes. The studio embeds a real ISO/IEC 18004 vector SVG QR code encoder running 100% locally in your browser. Every QR code encodes your exact GS1 Digital Link URI (/01/{gtin}/21/{serial} or /10/{batch}) with error correction level M.</p>
+          </div>
+          <div class="faq-card">
+            <h3>How does the Annex XIII Public vs Authority-Restricted split work?</h3>
+            <p>EU Battery Regulation Annex XIII separates public consumer fields from restricted compliance documents meant for market surveillance authorities. This tool exports two distinct JSON files so restricted test-report references never leak into your public passport HTML or public JSON-LD.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div>&copy; 2026 Fantom Studio &middot; 100% local DPP preparation studio; verify regulatory filings with your notified body.</div>
+        <div class="foot-links">
+          <a href="/tools/">All Tools</a>
+          <a href="/eu-ai-act-checker/">EU AI Act Art. 50</a>
+          <a href="/webmcp-builder/">WebMCP Studio</a>
+          <a href="/e-invoice-viewer/">E-Invoice Viewer</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="mailto:fedja@rugbuster.io">fedja@rugbuster.io</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./qrcode.js"></script>
+    <script>
+      (function () {
+        const $ = (id) => document.getElementById(id);
+        function escHtml(s) {
+          return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function isValidGtin(raw) {
+          const digits = String(raw || '').replace(/\D/g, '');
+          if (![8, 12, 13, 14].includes(digits.length)) return false;
+          let sum = 0;
+          const body = digits.slice(0, -1);
+          const check = Number(digits.slice(-1));
+          for (let i = body.length - 1, pos = 0; i >= 0; i--, pos++) {
+            sum += Number(body[i]) * (pos % 2 === 0 ? 3 : 1);
+          }
+          return ((10 - (sum % 10)) % 10) === check;
+        }
+        function padGtin14(raw) {
+          const d = String(raw || '').replace(/\D/g, '');
+          return d ? d.padStart(14, '0') : '00000000000000';
+        }
+        function makeQrSvg(text) {
+          const qr = window.qrcode(0, 'M');
+          qr.addData(text);
+          qr.make();
+          return qr.createSvgTag({ scalable: true, margin: 2 });
+        }
+        function safeBase(u) {
+          try {
+            const p = new URL(String(u || '').trim());
+            if (p.protocol === 'https:' || p.protocol === 'http:') return p.origin + p.pathname.replace(/\/+$/, '');
+          } catch {}
+          return 'https://dpp.example.eu';
+        }
+        function downloadBlob(filename, content, mime) {
+          const blob = new Blob([content], { type: mime });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        }
+
+        // Pro license check (shared Paddle backend)
+        const PRO_STORAGE_KEY = 'fantom_pro_license_v1';
+        let proActive = false;
+        function setProUi(active, plan) {
+          proActive = Boolean(active);
+          const b = $('pro-status-badge');
+          if (!b) return;
+          if (proActive) {
+            b.style.color = '#86efac';
+            b.textContent = 'Pro Active (' + (plan || 'All-Access') + ') — Unlimited CSV & A4 sheets';
+          } else {
+            b.style.color = '#93c5fd';
+            b.textContent = 'Free Tier (single passport + 6 labels + 3 CSV rows)';
+          }
+        }
+        try {
+          const saved = JSON.parse(localStorage.getItem(PRO_STORAGE_KEY) || 'null');
+          if (saved && saved.valid && saved.licenseKey) {
+            $('pro-key-input').value = saved.licenseKey;
+            setProUi(true, saved.planTier || 'Pro');
+          }
+        } catch {}
+
+        $('btn-verify-pro').addEventListener('click', async () => {
+          const key = $('pro-key-input').value.trim().toUpperCase();
+          const b = $('pro-status-badge');
+          if (!/^FCI-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
+            b.style.color = '#fca5a5';
+            b.textContent = 'Invalid format — expected FCI-XXXX-XXXX-XXXX-XXXX';
+            return;
+          }
+          b.style.color = '#fde68a';
+          b.textContent = 'Verifying license with Paddle backend...';
+          try {
+            const r = await fetch('https://shopflow-sync-web-production.up.railway.app/api/public/extension-license/verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ licenseKey: key })
+            });
+            const data = await r.json().catch(() => ({}));
+            if (r.ok && data.valid) {
+              localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify({ valid: true, licenseKey: key, planTier: data.planTier || 'pro', verifiedAt: Date.now() }));
+              setProUi(true, data.planTier || 'pro');
+            } else {
+              localStorage.removeItem(PRO_STORAGE_KEY);
+              setProUi(false);
+              b.style.color = '#fca5a5';
+              b.textContent = data.error || 'License key not found or inactive';
+            }
+          } catch {
+            b.style.color = '#fca5a5';
+            b.textContent = 'Network error checking license.';
+          }
+        });
+
+        // Tabs
+        function switchTab(name) {
+          document.querySelectorAll('.tab-btn').forEach((btn) => {
+            const on = btn.dataset.tab === name;
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + name));
+          if (name === 'sheet') renderLabelSheet();
+        }
+        document.querySelectorAll('.tab-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        const SECTOR_PRESETS = {
+          battery: {
+            label: 'Battery Chemistry, Capacity & End-of-Life Instructions (Public)',
+            name: 'VoltPack LMT-500 E-Bike Battery',
+            carbon: '58.4 kg CO2e / kWh',
+            recycled: 'Co 16%, Li 6%, Ni 6%, Pb 85%',
+            materials: 'NMC 811 Lithium-Ion, 48V / 504 Wh (LMT). Return to authorized EU WEEE / battery collection point; do not dispose in municipal waste.'
+          },
+          textile: {
+            label: 'Fiber Composition, Care & Repairability (Public)',
+            name: 'NordicShell Recycled Parka',
+            carbon: '14.2 kg CO2e / garment',
+            recycled: '78% Recycled Nylon, 22% Organic Cotton',
+            materials: 'Wash cold 30C, line dry. Spare zipper and snap kit available for 5 years. Recyclable mono-material outer shell.'
+          },
+          electronics: {
+            label: 'Repairability Index, Spare Parts & WEEE Take-Back (Public)',
+            name: 'AeroSense Air Monitor Gen-2',
+            carbon: '19.6 kg CO2e / unit',
+            recycled: '65% PCR ABS housing, lead-free RoHS PCB',
+            materials: 'Repairability score 8.4/10. Modular USB-C and sensor pack replaceable with standard Torx T6. Free EU WEEE return.'
+          }
+        };
+
+        $('d-sector').addEventListener('change', () => {
+          const p = SECTOR_PRESETS[$('d-sector').value] || SECTOR_PRESETS.battery;
+          $('lbl-materials').textContent = p.label;
+          $('d-name').value = p.name;
+          $('d-carbon').value = p.carbon;
+          $('d-recycled').value = p.recycled;
+          $('d-materials').value = p.materials;
+          updateSingle();
+        });
+
+        function collectPassport() {
+          const sector = $('d-sector').value;
+          const name = $('d-name').value.trim();
+          const base = safeBase($('d-domain').value);
+          const gtinRaw = $('d-gtin').value.trim().replace(/\D/g, '');
+          const gtinValid = isValidGtin(gtinRaw);
+          const serial = $('d-serial').value.trim();
+          const batch = $('d-batch').value.trim();
+          const operator = $('d-operator').value.trim();
+          const vat = $('d-vat').value.trim();
+          const origin = $('d-origin').value.trim().toUpperCase();
+          const carbon = $('d-carbon').value.trim();
+          const recycled = $('d-recycled').value.trim();
+          const materials = $('d-materials').value.trim();
+          const testReport = $('d-test-report').value.trim();
+          const authorityEmail = $('d-authority-email').value.trim();
+
+          const gtin14 = padGtin14(gtinRaw);
+          let gs1Uri = `${base}/01/${gtin14}`;
+          if (serial) gs1Uri += `/21/${encodeURIComponent(serial)}`;
+          else if (batch) gs1Uri += `/10/${encodeURIComponent(batch)}`;
+
+          const publicJsonLd = {
+            '@context': ['https://schema.org', { dpp: 'https://w3id.org/dpp#' }],
+            '@type': 'Product',
+            '@id': gs1Uri,
+            name,
+            gtin: gtinRaw,
+            serialNumber: serial || undefined,
+            identifier: { '@type': 'PropertyValue', propertyID: 'GS1-Digital-Link', value: gs1Uri },
+            manufacturer: { '@type': 'Organization', name: operator, vatID: vat || undefined },
+            countryOfOrigin: origin || undefined,
+            'dpp:sector': sector,
+            'dpp:regulation': sector === 'battery' ? 'EU 2023/1542 (Art. 77)' : 'EU ESPR 2024/1781',
+            'dpp:batchLot': batch || undefined,
+            'dpp:carbonFootprint': carbon || undefined,
+            'dpp:recycledContent': recycled || undefined,
+            'dpp:materialAndEndOfLife': materials || undefined,
+            'dpp:accessTier': 'public',
+            'dpp:generatedAt': new Date().toISOString()
+          };
+
+          const restrictedJson = {
+            schema: 'eu-dpp-annex-xiii-restricted/v1',
+            passportId: gs1Uri,
+            accessTier: 'market-surveillance-authorities-only',
+            gtin: gtinRaw,
+            serialNumber: serial,
+            conformityTestReportRef: testReport,
+            authorityComplianceContact: authorityEmail,
+            generatedAt: new Date().toISOString()
+          };
+
+          const checks = [
+            ['Product Name', Boolean(name)],
+            ['Valid GS1 GTIN Check-Digit', gtinValid],
+            ['Serial or Batch Identifier', Boolean(serial || batch)],
+            ['EU Operator Legal Name', Boolean(operator)],
+            ['Country of Origin', origin.length === 2],
+            ['Carbon Footprint', Boolean(carbon)],
+            ['Recycled / Material Composition', Boolean(recycled && materials)]
+          ];
+          const passed = checks.filter((c) => c[1]).length;
+          const missing = checks.filter((c) => !c[1]).map((c) => c[0]);
+          const score = Math.round((passed / checks.length) * 100);
+
+          return { sector, name, base, gtinRaw, gtin14, gtinValid, serial, batch, operator, vat, origin, carbon, recycled, materials, gs1Uri, publicJsonLd, restrictedJson, score, missing };
+        }
+
+        let currentPassport = null;
+        let currentSvg = '';
+
+        function updateSingle() {
+          const p = collectPassport();
+          currentPassport = p;
+          const gBadge = $('gtin-badge');
+          gBadge.className = 'pill ' + (p.gtinValid ? 'pill-ok' : 'pill-bad');
+          gBadge.textContent = p.gtinValid ? 'GS1 Mod-10 Valid' : 'Invalid Check-Digit';
+
+          $('dpp-score-text').textContent = p.score + '%';
+          $('dpp-score-text').className = 'pill ' + (p.score === 100 ? 'pill-ok' : p.score >= 70 ? 'pill-warn' : 'pill-bad');
+          $('dpp-progress').style.width = p.score + '%';
+          $('dpp-missing').textContent = p.missing.length ? 'Missing: ' + p.missing.join(', ') : 'All mandatory public DPP fields complete.';
+
+          currentSvg = makeQrSvg(p.gs1Uri);
+          $('qr-slot').innerHTML = currentSvg;
+          $('gs1-uri').textContent = p.gs1Uri;
+          $('dpp-jsonld-preview').textContent = JSON.stringify(p.publicJsonLd, null, 2);
+        }
+
+        ['d-name', 'd-domain', 'd-gtin', 'd-serial', 'd-batch', 'd-operator', 'd-vat', 'd-origin', 'd-carbon', 'd-recycled', 'd-materials', 'd-test-report', 'd-authority-email'].forEach((id) => {
+          $(id).addEventListener('input', updateSingle);
+        });
+        updateSingle();
+
+        $('btn-dl-svg').addEventListener('click', () => {
+          downloadBlob(`dpp-qr-${currentPassport.gtinRaw || 'product'}.svg`, currentSvg, 'image/svg+xml');
+        });
+        $('btn-dl-jsonld').addEventListener('click', () => {
+          downloadBlob(`dpp-public-${currentPassport.gtinRaw || 'product'}.jsonld`, JSON.stringify(currentPassport.publicJsonLd, null, 2), 'application/ld+json');
+        });
+        $('btn-dl-restricted').addEventListener('click', () => {
+          downloadBlob(`dpp-restricted-annex-xiii-${currentPassport.gtinRaw || 'product'}.json`, JSON.stringify(currentPassport.restrictedJson, null, 2), 'application/json');
+        });
+        $('btn-dl-html').addEventListener('click', () => {
+          const p = currentPassport;
+          const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Digital Product Passport — ${escHtml(p.name)}</title><script type="application/ld+json">${JSON.stringify(p.publicJsonLd)}</` + `script><style>body{font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#1d1d1f;line-height:1.5}h1{font-size:24px;margin:0 0 6px}.card{border:1px solid #d2d2d7;border-radius:16px;padding:18px;margin:14px 0}dl{display:grid;grid-template-columns:1fr 1.4fr;gap:8px 12px;margin:0}dt{color:#6e6e73;font-size:13px}dd{margin:0;font-weight:600;font-size:14px}.qr svg{width:140px;height:140px}</style></head><body><p style="font-size:12px;color:#4f6ef7;font-weight:700;text-transform:uppercase;">EU Digital Product Passport · Public Record</p><h1>${escHtml(p.name)}</h1><p style="color:#6e6e73;font-size:13px;word-break:break-all;">${escHtml(p.gs1Uri)}</p><div class="card"><dl><dt>Regulation</dt><dd>${escHtml(p.publicJsonLd['dpp:regulation'])}</dd><dt>GTIN</dt><dd>${escHtml(p.gtinRaw)}</dd><dt>Serial / Batch</dt><dd>${escHtml(p.serial || p.batch)}</dd><dt>EU Operator</dt><dd>${escHtml(p.operator)} (${escHtml(p.vat)})</dd><dt>Origin</dt><dd>${escHtml(p.origin)}</dd><dt>Carbon Footprint</dt><dd>${escHtml(p.carbon)}</dd><dt>Recycled Content</dt><dd>${escHtml(p.recycled)}</dd></dl></div><div class="card"><strong>Materials &amp; End-of-Life</strong><p style="margin:6px 0 0;font-size:14px;">${escHtml(p.materials)}</p></div><div class="card qr" style="text-align:center;">${currentSvg}<div style="font-size:11px;color:#6e6e73;">Scan for GS1 Digital Link</div></div></body></html>`;
+          downloadBlob(`passport-${p.gtinRaw || 'product'}.html`, html, 'text/html;charset=utf-8');
+        });
+
+        // Tab 2: Label sheet
+        function renderLabelSheet() {
+          const p = collectPassport();
+          let count = Number($('sheet-count').value || 6);
+          if (!proActive && count > 6) {
+            alert('Free tier prints up to 6 labels per A4 sheet. Activate a Fantom Pro key via Paddle below for 12/24-label sheets.');
+            $('sheet-count').value = '6';
+            count = 6;
+          }
+          const tiles = [];
+          for (let i = 1; i <= count; i++) {
+            const ser = p.serial ? `${p.serial}-${String(i).padStart(2, '0')}` : `SN-${String(i).padStart(3, '0')}`;
+            const uri = `${p.base}/01/${p.gtin14}/21/${encodeURIComponent(ser)}`;
+            tiles.push(`<div class="label-tile">${makeQrSvg(uri)}<strong>${escHtml(p.name)}</strong><small>GTIN ${escHtml(p.gtinRaw)}</small><small>SN ${escHtml(ser)}</small></div>`);
+          }
+          $('label-sheet-grid').innerHTML = tiles.join('');
+        }
+        $('sheet-count').addEventListener('change', renderLabelSheet);
+        $('btn-print-sheet').addEventListener('click', () => { renderLabelSheet(); window.print(); });
+
+        // Tab 3: CSV Batch
+        let lastBatch = [];
+        $('btn-run-batch').addEventListener('click', () => {
+          const lines = $('batch-csv').value.trim().split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) {
+            $('batch-summary').textContent = 'Add a header row and at least one product row.';
+            return;
+          }
+          const dataLines = lines.slice(1);
+          const limit = proActive ? dataLines.length : Math.min(3, dataLines.length);
+          const base = safeBase($('d-domain').value);
+          lastBatch = [];
+          let validGtins = 0;
+          for (let i = 0; i < limit; i++) {
+            const cols = dataLines[i].split(',').map((c) => c.trim());
+            const [name, gtin, serial, batch, origin, carbon, materials] = cols;
+            const gOk = isValidGtin(gtin);
+            if (gOk) validGtins++;
+            const uri = `${base}/01/${padGtin14(gtin)}/21/${encodeURIComponent(serial || ('ROW-' + (i + 1)))}`;
+            lastBatch.push({
+              '@context': ['https://schema.org', { dpp: 'https://w3id.org/dpp#' }],
+              '@type': 'Product',
+              '@id': uri,
+              name: name || 'Unnamed Product',
+              gtin,
+              gtinValid: gOk,
+              serialNumber: serial || undefined,
+              countryOfOrigin: origin || undefined,
+              'dpp:batchLot': batch || undefined,
+              'dpp:carbonFootprint': carbon || undefined,
+              'dpp:materialAndEndOfLife': materials || undefined
+            });
+          }
+          const cappedNote = (!proActive && dataLines.length > 3) ? ` (Free tier capped at 3/${dataLines.length} rows — activate Pro for unlimited)` : '';
+          $('batch-summary').textContent = `Processed ${lastBatch.length} passport(s) · ${validGtins}/${lastBatch.length} valid GS1 GTIN check-digits.${cappedNote}`;
+          $('batch-output').textContent = JSON.stringify(lastBatch, null, 2);
+        });
+        $('btn-dl-batch-json').addEventListener('click', () => {
+          if (!lastBatch.length) $('btn-run-batch').click();
+          downloadBlob('eu-dpp-batch-bundle.jsonld', JSON.stringify(lastBatch, null, 2), 'application/ld+json');
+        });
+      })();
+    </script>
+  </body>
+</html>

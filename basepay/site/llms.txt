@@ -1,0 +1,36 @@
+# StableCart & Fantom Studio
+
+> Non-custodial USDC checkout for WooCommerce (StableCart) plus production e-commerce apps, pay-per-event Apify data scrapers, Webflow ↔ Shopify CMS sync, and free AI Search & n8n tools built by Fantom Studio.
+
+## Key Pages
+- [StableCart for WooCommerce](https://www.stablecart.org/): Accept USDC on Base straight to your own wallet with 0% sales fees (Free up to 20 orders/month).
+- [DePay and MyCryptoCheckout alternative for WooCommerce](https://www.stablecart.org/depay-alternative/): What changes, what StableCart supports today (USDC on Base) and how to switch a shop before DePay stops on December 31, 2026.
+- [All Fantom Studio Apps & Tools](https://www.stablecart.org/tools/): Full catalog of 20 WordPress plugins, Shopify B2B apps, Apify Actors, EU compliance studios, and free live web tools.
+- [EU AI Act Article 50 Compliance Studio](https://www.stablecart.org/eu-ai-act-checker/): Readiness check, multilingual 1-line chatbot & AI content disclosure widget + Schema.org/IPTC JSON-LD, and exportable Art. 50(4) human-review editorial audit logs (Free + Paddle Pro).
+- [EU Digital Product Passport (DPP) Studio & GS1 QR Generator](https://www.stablecart.org/dpp-generator/): Prepare EU Battery (Feb 18, 2027), Textile, and Electronics passports with real ISO/IEC 18004 GS1 Digital Link SVG QR codes, Mod-10 GTIN check, Annex XIII public/restricted split, standalone mobile HTML, JSON-LD, and A4 QR label sheets (Free + Paddle Pro).
+- [WebMCP, MerchantReturnPolicy & UCP Agent Studio](https://www.stablecart.org/webmcp-builder/): Generate drop-in Chrome WebMCP document.modelContext.registerTool() scripts, Schema.org MerchantReturnPolicy JSON-LD, and /.well-known/ucp discovery manifests with interactive agent tool simulation (Free + Paddle Pro).
+- [Free ChatGPT Shopping Product Feed Validator & Converter](https://www.stablecart.org/chatgpt-feed-validator/): 100% local in-browser validator for CSV, TSV, JSONL, and Google Merchant XML feeds with GS1 GTIN check-digit math and 1-click JSONL/CSV export.
+- [Free XRechnung, ZUGFeRD & Factur-X E-Invoice Viewer](https://www.stablecart.org/e-invoice-viewer/): 100% local in-browser viewer and EN 16931 compliance checker for UBL 2.1, CII XML, Peppol BIS 3.0, and hybrid ZUGFeRD/Factur-X PDF/A-3 files.
+- [Free EU VAT Reverse Charge Calculator & Live VIES Checker](https://www.stablecart.org/eu-vat-calculator/): All 27 EU 2026 VAT rates, live European Commission VIES VAT number verification, automatic 0% B2B Reverse Charge clause, and printable EU B2B invoice generator.
+- [Free Shopify & Webflow Store Tech Stack & App Detector](https://www.stablecart.org/store-inspector/): Detect Shopify themes, 40+ apps (Klaviyo, Recharge, Judge.me, Storesynk, Shopyflow), ad pixels, estimated app spend, and public catalog prices.
+- [Free AI Search & ChatGPT Shopping Audit](https://www.stablecart.org/ai-audit/): Live 0–100 score checking OAI-SearchBot/GPTBot/ClaudeBot/PerplexityBot access, /llms.txt, /sitemap.xml, FAQPage copy sync, Product JSON-LD, SEO metadata, and starter /llms.txt generation.
+- [BareCart — Shopify to Webflow CMS](https://www.stablecart.org/shopify-webflow-sync/): Real-time Shopify to Webflow CMS sync, Smart Image CDN (<4 MB WebP), SEO & Google Tag fields, Subscribe & Save SellingPlan, and Zero-CSS cart.
+- [Shopify EU VAT & B2B Apps](https://www.stablecart.org/shopify-eu-vat-b2b/): EuroB2B (dual VAT price toggle, EU VIES reverse charge, checkout MOQ) and EuroInvoice (A4 Unicode EU VAT PDF invoices).
+- [AdSpy Alternative (Pay-Per-Event Scrapers)](https://www.stablecart.org/adspy-alternative/): Meta, LinkedIn, and Google Ads Transparency Apify Actors starting at $0.50/1K ads ($0 on empty runs).
+- [WooCommerce Measurement Price Calculator Alternative](https://www.stablecart.org/woocommerce-measurement-price-calculator-alternative/): Free WordPress.org plugin ($69/yr Pro vs $149/yr official) with Metric/Imperial conversion, base fees, and server-side pricing.
+- [Koala Inspector Alternative (Fantom Commerce Inspector)](https://www.stablecart.org/koala-inspector-alternative/): Free Chrome extension for Shopify, Webflow & WooCommerce tech stack, ad library CSV export & AI audit (€9/mo Pro All-Access).
+- [EU AI Act Article 50 & AI Crawler Checker Chrome Extension](https://www.stablecart.org/eu-ai-act-article-50-chrome-extension/): 1-click robots.txt AI crawler audit, /llms.txt, WebMCP, JSON-LD & EU AI Act Article 50 chatbot disclosure checker.
+
+## Live Chrome Web Store Extensions
+- [Fantom AI & EU AI Act Inspector](https://chromewebstore.google.com/detail/bdkgbjgfjamchhigdaoiffkpjbkipojb): 1-click AI crawler (`robots.txt`), `/llms.txt`, WebMCP & EU AI Act Article 50 disclosure audit — Free + Pro (€9/mo or €49/yr via Paddle).
+- [Fantom Commerce Inspector — Store Stack, Ad Exporter & AI Audit](https://chromewebstore.google.com/detail/ddfjobdicghpmdmcagbobnodeodofjpj): Free + Pro (€9/mo or €49/yr via Paddle).
+
+## Live WordPress.org Plugins
+- [Ffurduj Measurement Price Calculator for WooCommerce](https://wordpress.org/plugins/ffurduj-measurement-price-calculator/)
+- [Ffurduj Order Blacklist for WooCommerce](https://wordpress.org/plugins/ffurduj-order-blacklist-for-woocommerce/)
+- [Ffurduj Catalog Controls by Role for WooCommerce](https://wordpress.org/plugins/ffurduj-catalog-controls-by-role-for-woocommerce/)
+- [StableCart for WooCommerce](https://wordpress.org/plugins/stablecart-for-woocommerce/)
+
+## Support & Contact
+- Email: fedja@rugbuster.io
+- Support Discord: https://discord.gg/BBAefuTp3r
